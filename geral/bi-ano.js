@@ -1,0 +1,68 @@
+/* Aba Comparativo · visao do ano, mes a mes. Dados: comparativo.json > ano. Variacao sempre pela media por dia. */
+"use strict";
+window.BIANO = (() => {
+  const MET = { views: "Visualizações", alcance: "Alcance médio por dia", interacoes: "Interações", visitas: "Visitas ao perfil", cliques: "Cliques no link", seguidores: "Novos seguidores" };
+  const M = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"], SEM = ["Botafogo", "Ilha do Governador", "Região Oceânica", "São Gonçalo"];
+  const n = v => v == null ? "–" : Math.round(v).toLocaleString("pt-BR"), c = v => v >= 1e4 ? (v / 1e3).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " mil" : n(v), d1 = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const pc = v => (v > 0 ? "+" : "") + d1(v) + "%";
+  const teto = v => { if (v <= 0) return 1; const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 4, 5, 10].map(x => x * p).find(x => x >= v); };
+  let A, root, tip, S = { rede: "ig", met: "views", uni: "todas", mes: 10 };
+  const R = () => A.redes[S.rede];
+  const dif = (a, i) => i < 1 || a[i] == null || !a[i - 1] ? null : (a[i] / a[i - 1] - 1) * 100;
+  // comparacao da rede no mes i: media por dia; em novembro, so ate 25/11 (antes dos anuncios)
+  const cmp = (k, i) => i === 10 ? [R()[k].pre, R()[k].media[9], R()[k].pretot] : [R()[k].media[i], R()[k].media[i - 1], R()[k].total[i]];
+  const pill = (a, b, baseTotal) => { if (a == null || b == null) return '<span class="bi-d neutro">sem mês anterior</span>'; if (!b || baseTotal < 30) return '<span class="bi-d neutro">base pequena</span>'; const p = (a / b - 1) * 100; return `<span class="bi-d ${p > .05 ? "sobe" : p < -.05 ? "cai" : "neutro"}">${p > .05 ? "▲" : p < -.05 ? "▼" : "="} ${pc(p)}</span>`; };
+  const larg = s => Math.max(270, Math.round(root.querySelector(s).clientWidth));
+  const barra = (x, y, w, h, cor, op = 1) => { const q = Math.min(4, w / 2, h); return h <= 0 ? "" : `<path class="bi-bar" d="M${x},${y + h}V${y + q}Q${x},${y} ${x + q},${y}H${x + w - q}Q${x + w},${y} ${x + w},${y + q}V${y + h}Z" fill="${cor}" opacity="${op}"/>`; };
+  function dica(ls, cx, cy) { tip.replaceChildren(); ls.forEach(([b, s], i) => { const l = document.createElement("div"), t = document.createElement(i ? "b" : "span"); t.textContent = b; l.append(t); if (s) { const x = document.createElement("span"); x.textContent = s; l.append(x); } tip.append(l); }); tip.hidden = false; tip.style.left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, cx + 14)) + "px"; tip.style.top = Math.max(8, cy - tip.offsetHeight - 10) + "px"; }
+  function colunas(id, v, o = {}) { // v: 11 valores; o.sup: parte de cima do ultimo mes (dias com anuncio)
+    const el = root.querySelector(id), W = larg(id), H = o.H || 270, L = 50, B = 24, T = 24, mx = o.max || teto(Math.max(...v.map(x => x || 0))), ps = (W - L) / v.length, bw = Math.min(24, ps - 5), Y = x => T + (1 - x / mx) * (H - T - B), f = o.fmt || c; let s = "";
+    [0, .25, .5, .75, 1].forEach(k => s += `<line x1="${L}" x2="${W}" y1="${Y(mx * k)}" y2="${Y(mx * k)}" class="bi-g"/><text x="${L - 7}" y="${Y(mx * k) + 4}" text-anchor="end" class="bi-t">${c(mx * k)}</text>`);
+    const alto = Math.max(...v.map(x => x || 0));
+    v.forEach((x, i) => { const X = L + i * ps + (ps - bw) / 2, sel = i === S.mes; if (x != null) { if (o.sup && i === v.length - 1) { const a = x - o.sup; s += barra(X, Y(x), bw, Math.max(0, Y(a) - Y(x) - 2), "#B98A2E") + barra(X, Y(a), bw, Y(0) - Y(a), "#D9534F"); } else s += barra(X, Y(x), bw, Y(0) - Y(x), "#D9534F", sel ? 1 : .6); if (sel || x === alto) s += `<text x="${Math.min(W - 20, X + bw / 2)}" y="${Y(x) - 7}" text-anchor="middle" class="bi-t f">${f(x)}</text>`; } else s += `<text x="${X + bw / 2}" y="${Y(0) - 6}" text-anchor="middle" class="bi-t">–</text>`;
+      s += `<text x="${X + bw / 2}" y="${H - 5}" text-anchor="middle" class="bi-t${sel ? " f" : ""}">${W < 420 ? M[i][0] : M[i]}</text><rect class="bi-h" data-mes="${i}" tabindex="0" role="button" x="${L + i * ps}" y="${T}" width="${ps}" height="${H - T}" fill="transparent" aria-label="${M[i]}: ${x == null ? "sem dado" : f(x)}"/>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${o.nome}">${s}</svg>`;
+    el.querySelectorAll(".bi-h").forEach(h => { const i = +h.dataset.mes, m = (x, y) => dica([[M[i] + "/26"], [v[i] == null ? "sem dado" : f(v[i]), o.nome], ...(o.sup && i === v.length - 1 ? [[f(v[i] - o.sup), "até 25/11"], [f(o.sup), "26 a 29/11, com anúncios"]] : [])], x, y); h.onpointermove = e => m(e.clientX, e.clientY); h.onpointerleave = h.onblur = () => tip.hidden = true; h.onfocus = () => { const r = h.getBoundingClientRect(); m(r.left, r.top + 40); }; });
+  }
+  function redes() {
+    const i = S.mes;
+    root.querySelector("#ba-per").innerHTML = i === 10 ? "<b>Novembro até 25/11 × outubro</b>, pela média por dia. De 26/11 em diante entraram os anúncios, então esses dias ficam fora da variação." : i ? `<b>${M[i]} × ${M[i - 1]}</b>, pela média por dia.` : "<b>Janeiro</b> é o primeiro mês da série.";
+    root.querySelector(".ba-kpis").innerHTML = Object.keys(MET).map(k => { const [a, b, t] = cmp(k, i), al = k === "alcance", pico = Math.max(1, ...R()[k].total); const P = R()[k].total.map((x, q) => [q * 10, 28 - x / pico * 24]); return `<button type="button" class="bi-kpi${k === S.met ? " on" : ""}" data-k="met" data-v="${k}" aria-pressed="${k === S.met}"><span class="bi-l">${MET[k]}</span><span class="bi-v">${c(al ? a : t)}</span>${pill(a, b, i ? (al ? b : R()[k].total[i - 1]) : 0)}<span class="bi-s">${i ? M[i - 1] + ": " + c(al ? b : R()[k].total[i - 1]) : "&nbsp;"}</span><svg class="bi-sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M${P.map(p => p.join(",")).join("L")}" fill="none" stroke="#D9534F" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></button>`; }).join("");
+    const k = S.met, al = k === "alcance", v = al ? R()[k].media : R()[k].total;
+    root.querySelector("#ba-t1").textContent = MET[k] + (al ? "" : " por mês");
+    root.querySelector("#ba-leg").hidden = al || !R()[k].ads;
+    colunas("#ba-col", v, { nome: MET[k], sup: al ? 0 : R()[k].ads });
+    root.querySelector("#ba-col2").closest(".card").hidden = false;
+    const pre = v.slice(0, 10).concat(al ? R()[k].pre : R()[k].pretot); colunas("#ba-col2", pre, { nome: MET[k] + " (nov até 25)", H: 270 });
+    root.querySelector("#ba-mat").innerHTML = `<thead><tr><th>Mês</th>${Object.values(MET).map(x => `<th class="n">${x}</th>`).join("")}</tr></thead><tbody>` + A.meses.map((m, q) => `<tr${q === i ? ' class="ba-sel"' : ""}><td><button type="button" class="ba-mes" data-mes="${q}">${M[q]}${q === 10 ? " (até 25)" : ""}</button></td>${Object.keys(MET).map(z => { const [a, b, t] = cmp(z, q), alc = z === "alcance"; return `<td class="n">${n(alc ? a : t)}<div>${q ? pill(a, b, alc ? b : R()[z].total[q - 1]) : ""}</div></td>`; }).join("")}</tr>`).join("") + `<tr><td><b>Nov (26 a 29)</b><div class="sub">com anúncios</div></td>${Object.keys(MET).map(z => `<td class="n">${n(z === "alcance" ? R()[z].adsmed : R()[z].ads)}</td>`).join("")}</tr></tbody>`;
+  }
+  function vendas() {
+    const V = A.vendas, i = S.mes, T = S.uni === "todas", sem = SEM.includes(S.uni), it = sem ? {} : T ? V : { "Faturamento da unidade": A.unidades[S.uni] };
+    root.querySelector("#ba-vt").textContent = T ? "total de todas as unidades (10 medidas)" : S.uni;
+    const v0 = x => x.findIndex(y => y != null);
+    root.querySelector("#ba-ven").innerHTML = sem ? `<div><span class="bi-l">Vendas da unidade</span><span class="bi-v vazio">sem medição</span></div>` : Object.entries(it).map(([k, v], q) => `<div><span class="bi-l">${k}${/Ticket/.test(k) ? "" : " por dia"} · ${i ? M[i] + " × " + M[i - 1] : M[0]}</span><span class="bi-v">${dif(v, i) == null ? "–" : pc(dif(v, i))}</span><span class="bi-s">${v[i] == null ? "sem dado no mês" : `desde ${M[v0(v)].toLowerCase()}: ${pc(v[i] - 100)}`}</span><div class="bi-c" id="ba-v${q}"></div></div>`).join("") + (T ? "" : `<div><span class="bi-l">Pedidos e ticket médio</span><span class="bi-v vazio">só no total</span></div>`);
+    Object.entries(it).forEach(([k, v], q) => colunas("#ba-v" + q, v, { nome: k + " (índice)", H: 200, fmt: d1, max: T ? A.teto : undefined }));
+    const cor = p => p == null ? "" : `background:rgba(${p >= 0 ? "76,195,138" : "255,107,94"},${Math.min(.5, Math.abs(p) / 60 * .5).toFixed(2)})`;
+    const lin = (nome, v, b) => `<tr${S.uni === nome ? ' class="ba-sel"' : ""}><td>${b ? `<b>${nome}</b>` : nome}</td>${M.slice(1, 11).map((x, q) => { const p = dif(v, q + 1); return `<td class="n" style="${cor(p)}">${p == null ? "–" : pc(p)}</td>`; }).join("")}</tr>`;
+    root.querySelector("#ba-heat").innerHTML = `<thead><tr><th>Unidade</th>${M.slice(1, 11).map(x => `<th class="n">${x}</th>`).join("")}</tr></thead><tbody>` + lin("Soma das unidades", A.soma, 1) + Object.keys(A.unidades).sort((a, b) => a.localeCompare(b, "pt")).map(u => lin(u, A.unidades[u])).join("") + SEM.map(u => `<tr><td>${u}</td><td colspan="10"><span class="k-sub">sem medição</span></td></tr>`).join("") + "</tbody>";
+  }
+  function pinta() {
+    root.querySelectorAll("[data-k]").forEach(b => { const on = String(S[b.dataset.k]) === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    if (!root.clientWidth) return; redes(); vendas();
+  }
+  function inicia(el, dados) {
+    A = dados; root = el; const sl = (k, v, t) => `<button type="button" class="chip" data-k="${k}" data-v="${v}">${t}</button>`;
+    root.innerHTML = `<div class="bi-slicer"><div class="chips"><span class="lbl2">Mês</span>${A.meses.map((m, i) => sl("mes", i, M[i])).join("")}</div><div class="chips"><span class="lbl2">Rede</span>${sl("rede", "ig", "Instagram")}${sl("rede", "fb", "Facebook")}</div></div>
+    <p class="note" id="ba-per"></p><div class="bi-kpis ba-kpis"></div>
+    <div class="bi-row bi-u"><div class="card"><div class="card-h"><h3 id="ba-t1"></h3><div class="legend" id="ba-leg"><span><i style="background:#D9534F"></i>Até 25/11</span><span><i style="background:#B98A2E"></i>26 a 29/11, com anúncios</span></div></div><div class="bi-c" id="ba-col"></div></div><div class="card"><h3>A mesma série sem os dias de anúncio</h3><div class="bi-c" id="ba-col2"></div></div></div>
+    <div class="card"><h3>Redes, mês a mês</h3><div class="tw"><table id="ba-mat"></table></div></div>
+    <div class="card"><div class="card-h"><h3>Vendas · <span id="ba-vt"></span></h3><span class="k-sub">Índice: janeiro = 100 (ou o 1º mês da unidade)</span></div><div class="chips"><span class="lbl2">Unidade</span>${sl("uni", "todas", "Todas as unidades")}${[...Object.keys(A.unidades), ...SEM].sort((a, b) => a.localeCompare(b, "pt")).map(u => sl("uni", u, u)).join("")}</div><div class="bi-ven" id="ba-ven"></div></div>
+    <div class="card"><h3>Faturamento por unidade · variação contra o mês anterior</h3><div class="tw"><table id="ba-heat"></table></div></div>
+    <p class="note">Ano lido em 30/11, de janeiro a 29/11. Redes: Meta Business Suite. "Novos seguidores" não desconta quem saiu e não tem leitura em 13/07, 12/08 e 29/11. Facebook: "alcance" é a métrica "Visualizadores". Vendas: ERP Databite, operação Ogro Steaks, todos os canais, pela média por dia porque os meses têm tamanhos diferentes. Novembro de vendas vai até 29/11 e inclui a Black. Niterói II começa a vender em julho e entra no total a partir daí. Por unidade, o valor é o da lista por loja do ERP, que varia de 9% abaixo a 5% acima do faturamento deduzido conforme o mês: leia como tendência, não como fechamento.</p>`;
+    tip = document.createElement("div"); tip.className = "bi-tip"; tip.hidden = true; document.body.append(tip);
+    const age = e => { const b = e.target.closest("[data-k]"), m = e.target.closest("[data-mes]"); if (b) S[b.dataset.k] = b.dataset.k === "mes" ? +b.dataset.v : b.dataset.v; else if (m) S.mes = +m.dataset.mes; else return; tip.hidden = true; pinta(); };
+    root.addEventListener("click", age); root.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".bi-h")) { e.preventDefault(); age(e); } });
+    let w = 0; new ResizeObserver(() => { if (root.clientWidth && root.clientWidth !== w) { w = root.clientWidth; pinta(); } }).observe(root); pinta();
+  }
+  return { inicia };
+})();
