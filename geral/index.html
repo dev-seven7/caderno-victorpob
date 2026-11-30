@@ -447,7 +447,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=7"></script><script src="bi-ano.js?v=2"></script>
+<script src="bi.js?v=7"></script><script src="bi-ano.js?v=3"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -772,6 +772,7 @@ function render() {
     ["Leads da LP de SG", "a cada cadastro (planilha)", "—", ["warn", "existe, não ligada aqui"]],
     ["Instagram e Facebook (Meta Business Suite)", "leitura manual", "30/11", ["ok", "90 dias lidos"]],
     ["Meta Ads (CA7)", "—", "—", ["muted", "não ligada"]],
+    ["Site (Google Analytics)", "leitura manual", "30/11", ["ok", "desde 17/11"]],
     ["Vendas (ERP Databite)", "leitura manual", "30/11", ["ok", "set a nov, todos os canais"]]
   ].map(([f, a, u, [c, s]]) => `<tr><td>${f}</td><td>${a}</td><td>${u}</td><td><span class="pill ${c}">${s}</span></td></tr>`).join("");
 
