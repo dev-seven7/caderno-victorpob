@@ -2,7 +2,7 @@
 """Regera geral/dados.json com as demandas do Ogro (issues de dev-seven7/cs-ogro-steaks + status do board S7).
 
 Uso (na raiz do repo caderno-victorpob):  python -I geral/atualizar.py
-Precisa do gh logado com scope project. Nao grava segredo: so titulo, numero, estado, datas, status e login de quem e dono.
+Precisa do gh logado com scope project. Nao grava segredo: so numero, frente, estado, datas, status e login de quem e dono.
 """
 import json, subprocess, sys, datetime, pathlib
 
@@ -57,7 +57,8 @@ def main():
                    "Backlog": "Backlog", "Attention": "Atenção"}.get(status, status or "No board, sem status")
         upd = datetime.date.fromisoformat(i["updatedAt"][:10])
         out.append({
-            "n": n, "titulo": i["title"].strip(), "estado": i["state"].lower(), "situacao": sit,
+            "n": n, "titulo": "Card de " + frente(" " + i["title"] + " ").lower(),  # repo PRIVADO, pagina PUBLICA: nunca publicar titulo
+            "estado": i["state"].lower(), "situacao": sit,
             "status_board": status, "prioridade": prio, "no_board": no_board, "frente": frente(" " + i["title"] + " "),
             "donos": [a["login"] for a in i["assignees"]],
             "criada": i["createdAt"][:10], "atualizada": i["updatedAt"][:10],

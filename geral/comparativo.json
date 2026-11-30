@@ -1,0 +1,19 @@
+{
+ "nota": "Leituras reais. null = sem leitura, nunca estimar. Pagina publica: em vendas, gravar so a variacao % contra o mes anterior, nunca faturamento.",
+ "meses": ["2026-09", "2026-10", "2026-11"],
+ "redes": [
+  {"nome": "Instagram · seguidores", "valores": [18293, null, 19000], "aprox": [false, false, true], "obs": "29/09: 18.293 (auditoria). 30/11: o perfil público mostra 19K, arredondado"},
+  {"nome": "Instagram · publicações no perfil", "valores": [630, null, 654], "obs": "29/09 (auditoria) e 30/11 (perfil público)"},
+  {"nome": "Instagram · alcance no mês", "valores": [null, null, null], "obs": "Falta: Postiz ou Insights"},
+  {"nome": "Instagram · interações no mês", "valores": [null, null, null], "obs": "Falta: Postiz ou Insights"},
+  {"nome": "Facebook · seguidores", "valores": [818, null, 914], "obs": "29/09 (auditoria) e 30/11 (página pública)"},
+  {"nome": "TikTok · seguidores", "valores": [4, null, null], "obs": "29/09 (auditoria). Sem número público em 30/11"}
+ ],
+ "vendas": [
+  {"nome": "Pedidos · Cardápio Digital", "variacao": [null, null, null], "falta": "Relatório mensal do Cardápio Digital"},
+  {"nome": "Faturamento · Cardápio Digital", "variacao": [null, null, null], "falta": "Relatório mensal do Cardápio Digital"},
+  {"nome": "Ticket médio · Cardápio Digital", "variacao": [null, null, null], "falta": "Relatório mensal do Cardápio Digital"},
+  {"nome": "Pedidos · iFood", "variacao": [null, null, null], "falta": "Exportação do Portal do Parceiro, por loja"},
+  {"nome": "Pedidos · 99Food", "variacao": [null, null, null], "falta": "Painel do parceiro, por loja"}
+ ]
+}
