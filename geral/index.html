@@ -181,7 +181,9 @@ footer a { color: var(--kraft); }
 .bi-bar:has(+ .bi-h:hover), .bi-bar:has(+ text + .bi-h:hover), .bi-bar:has(+ text + text + .bi-h:hover) { filter: brightness(1.18); } .bi-h:focus-visible { outline: 2px solid var(--kraft); }
 .bi-tip { position: fixed; z-index: 20; pointer-events: none; background: #0F0E0D; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font-size: 12px; display: grid; gap: 4px; } .bi-tip div { display: flex; gap: 8px; align-items: center; } .bi-tip i { width: 12px; height: 3px; border-radius: 2px; } .bi-tip span, .bi-tt { color: var(--muted); }
 .bi-db { height: 6px; border-radius: 3px; background: var(--panel-2); margin: 4px 0; min-width: 70px; } .bi-db span { display: block; height: 100%; border-radius: 3px; }
-.bi-tot, .bi-ven { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); } .bi-tot > div, .bi-ven > div { display: grid; gap: 4px; align-content: start; } .bi-ven > div { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+.bi-tot, .bi-ven { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.bi-tot { grid-template-columns: 1fr 1fr; }
+.bi-ven > div { min-width: 0; } .bi-tot > div, .bi-ven > div { display: grid; gap: 4px; align-content: start; } .bi-ven > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 @media (max-width: 1000px) { .bi-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-row { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .bi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 [hidden] { display: none !important; }
@@ -440,7 +442,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=1"></script>
+<script src="bi.js?v=3"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -765,7 +767,7 @@ function render() {
     ["Leads da LP de SG", "a cada cadastro (planilha)", "—", ["warn", "existe, não ligada aqui"]],
     ["Instagram e Facebook (Meta Business Suite)", "leitura manual", "30/11", ["ok", "90 dias lidos"]],
     ["Meta Ads (CA7)", "—", "—", ["muted", "não ligada"]],
-    ["Pedidos e vendas", "—", "—", ["muted", "não ligada · falta Purchase"]]
+    ["Vendas (ERP Databite)", "leitura manual", "30/11", ["ok", "set a nov, todos os canais"]]
   ].map(([f, a, u, [c, s]]) => `<tr><td>${f}</td><td>${a}</td><td>${u}</td><td><span class="pill ${c}">${s}</span></td></tr>`).join("");
 
   // inteligência

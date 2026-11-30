@@ -28,7 +28,7 @@ window.BI = (() => {
     root.querySelector(".bi-kpis").innerHTML = Object.keys(MET).map(k => { const a = val(k, ma), b = val(k, mb); return `<button type="button" class="bi-kpi${k === S.met ? " on" : ""}" data-met="${k}" aria-pressed="${k === S.met}"><span class="bi-l">${MET[k][0]}</span><span class="bi-v">${c(a)}</span>${pill(a, b)}<span class="bi-s">${MES[mb].toLowerCase()}: ${c(b)}</span>${spark(k)}</button>`; }).join("");
   }
   function acumulado() {
-    const el = root.querySelector("#bi-acum"), W = larg("#bi-acum"), H = 290, L = 58, B = 26, T = 14, R = 76, k = S.met, media = MET[k][1] === "media";
+    const el = root.querySelector("#bi-acum"), W = larg("#bi-acum"), H = 290, L = 58, B = 26, T = 14, R = 92, k = S.met, media = MET[k][1] === "media";
     const ss = meses.map(m => { let t = 0; return serie(k, m).map(x => media ? x.v : (t += x.v)); });
     const N = ss[0].length, mx = teto(Math.max(...ss.flat())), X = i => L + i / (N - 1) * (W - L - R), Y = v => T + (1 - v / mx) * (H - T - B);
     let o = eixo(mx, W - R, H, L, B, T); for (let i = 0; i < N; i += W < 520 ? 8 : 4) o += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" class="bi-t">dia ${i + 1}</text>`;
@@ -53,13 +53,13 @@ window.BI = (() => {
     ls.forEach(([cor, nome, v]) => { const l = document.createElement("div"), i = document.createElement("i"), b = document.createElement("b"), s = document.createElement("span"); i.style.background = cor; b.textContent = v; s.textContent = nome; l.append(i, b, s); tip.append(l); });
     tip.hidden = false; const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, cx + 14)) + "px"; tip.style.top = Math.max(8, cy - tip.offsetHeight - 10) + "px";
   }
-  function barras(id, itens, H = 290) { // itens: [rotulo, valor, cor, titulo]
-    const el = root.querySelector(id), W = larg(id), L = 52, B = 26, T = 24, mx = teto(Math.max(...itens.map(x => x[1]))), passo = (W - L) / itens.length, bw = Math.min(24, passo - 4);
+  function barras(id, itens, H = 290, nome, fv = n) { // itens: [rotulo, valor, cor, titulo]
+    const el = root.querySelector(id), W = larg(id), L = 52, B = 26, T = 24, mx = nome ? 125 : teto(Math.max(...itens.map(x => x[1]))), passo = (W - L) / itens.length, bw = Math.min(24, passo - 4);
     let o = eixo(mx, W, H, L, B, T);
     const top = Math.max(...itens.map(x => x[1]));
-    itens.forEach(([r, v, cor, t], i) => { const x = L + i * passo + (passo - bw) / 2, h = v / mx * (H - T - B), y = H - B - h, q = Math.min(4, h); o += `<path class="bi-bar" d="M${x},${H - B}V${y + q}Q${x},${y} ${x + q},${y}H${x + bw - q}Q${x + bw},${y} ${x + bw},${y + q}V${H - B}Z" fill="${cor}"/>${itens.length <= 3 || v === top ? `<text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" class="bi-t f">${c(v)}</text>` : ""}<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" class="bi-t">${r}</text><rect class="bi-h" tabindex="0" data-i="${i}" x="${L + i * passo}" y="${T}" width="${passo}" height="${H - T - B}" fill="transparent" aria-label="${t}: ${n(v)}"/>`; });
+    itens.forEach(([r, v, cor, t], i) => { const x = L + i * passo + (passo - bw) / 2, h = v / mx * (H - T - B), y = H - B - h, q = Math.min(4, h); o += `<path class="bi-bar" d="M${x},${H - B}V${y + q}Q${x},${y} ${x + q},${y}H${x + bw - q}Q${x + bw},${y} ${x + bw},${y + q}V${H - B}Z" fill="${cor}"/>${itens.length <= 3 || v === top ? `<text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" class="bi-t f">${nome ? fv(v) : c(v)}</text>` : ""}<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" class="bi-t">${r}</text><rect class="bi-h" tabindex="0" data-i="${i}" x="${L + i * passo}" y="${T}" width="${passo}" height="${H - T - B}" fill="transparent" aria-label="${t}: ${fv(v)}"/>`; });
     el.innerHTML = svg(W, H, o, "Barras");
-    el.querySelectorAll(".bi-h").forEach(h => { const it = itens[h.dataset.i], m = (x, y) => dica([it[3], [it[2], MET[S.met][0], n(it[1])]], x, y); h.onpointermove = e => m(e.clientX, e.clientY); h.onpointerleave = h.onblur = () => tip.hidden = true; h.onfocus = () => { const r = h.getBoundingClientRect(); m(r.left, r.top + 40); }; });
+    el.querySelectorAll(".bi-h").forEach(h => { const it = itens[h.dataset.i], m = (x, y) => dica([it[3], [it[2], nome || MET[S.met][0], fv(it[1])]], x, y); h.onpointermove = e => m(e.clientX, e.clientY); h.onpointerleave = h.onblur = () => tip.hidden = true; h.onfocus = () => { const r = h.getBoundingClientRect(); m(r.left, r.top + 40); }; });
   }
   function diario() {
     const el = root.querySelector("#bi-dia"), W = larg("#bi-dia"), H = 250, L = 58, B = 26, T = 26, k = S.met, v = D.redes[S.rede][k];
@@ -78,6 +78,11 @@ window.BI = (() => {
     const ks = Object.keys(MET);
     root.querySelector("#bi-mat").innerHTML = `<thead><tr><th>Indicador</th>${meses.map(m => `<th class="n">${MES[m]}</th>`).join("")}<th>Out × Set</th><th>Nov × Out</th></tr></thead><tbody>` + ks.map(k => { const v = meses.map(m => val(k, m)), mx = Math.max(1, ...v); return `<tr><td><b>${MET[k][0]}</b><div class="sub">dias 1 a ${limite(k)}</div></td>${v.map((x, j) => `<td class="n"><div class="bi-db"><span style="width:${x / mx * 100}%;background:${COR[j]}"></span></div>${n(x)}</td>`).join("")}<td>${pill(v[1], v[0])}</td><td>${pill(v[2], v[1])}</td></tr>`; }).join("") + "</tbody>";
   }
+  function vendas() {
+    const V = D.vendas[S.jan === "25" ? "25" : "todos"], el = root.querySelector("#bi-ven");
+    el.innerHTML = Object.entries(V).map(([k, v], q) => `<div><span class="bi-l">${k} · novembro × outubro</span><span class="bi-v">${pc((v[2] / v[1] - 1) * 100)}</span><span class="bi-s">dias 1 a ${ate()} · contra setembro: ${pc(v[2] - 100)}</span><div class="bi-c" id="bi-v${q}"></div></div>`).join("");
+    Object.entries(V).forEach(([k, v], q) => barras("#bi-v" + q, meses.map((m, j) => [MES[m].slice(0, 3), v[j], COR[j], MES[m]]), 190, k + " (índice)", x => x.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })));
+  }
   function leitura() {
     const [a, b] = [meses.at(-1), meses.at(-2)], k = S.met, va = val(k, a), vb = val(k, b), p = dif(va, vb), rn = S.rede === "ig" ? "Instagram" : "Facebook";
     const l = [];
@@ -91,7 +96,7 @@ window.BI = (() => {
   function pinta() {
     root.querySelectorAll("[data-s]").forEach(b => { const on = S[b.dataset.s] === b.dataset.v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     kpis(); if (!root.clientWidth) return;
-    acumulado(); barras("#bi-mes", meses.map((m, j) => [MES[m].slice(0, 3), val(S.met, m), COR[j], MES[m]])); diario(); semana(); matriz(); leitura();
+    acumulado(); barras("#bi-mes", meses.map((m, j) => [MES[m].slice(0, 3), val(S.met, m), COR[j], MES[m]])); diario(); semana(); matriz(); vendas(); leitura();
     root.querySelectorAll(".bi-met").forEach(e => e.textContent = MET[S.met][0]);
   }
   function inicia(el, dados) {
@@ -105,7 +110,7 @@ window.BI = (() => {
     <div class="bi-row"><div class="card"><div class="card-h"><h3 id="bi-acum-t"></h3><div class="legend">${leg}</div></div><div class="bi-c" id="bi-acum"></div></div><div class="card"><h3><span class="bi-met"></span> por mês</h3><div class="bi-c" id="bi-mes"></div></div></div>
     <div class="bi-row"><div class="card"><h3>Dia a dia</h3><div class="bi-c" id="bi-dia"></div></div><div class="card"><h3>Média por dia da semana</h3><div class="bi-c" id="bi-sem"></div><p class="note">1º/09 a 25/11, sem os dias com anúncio.</p></div></div>
     <div class="bi-row"><div class="card"><h3>Mês contra mês</h3><div class="tw"><table id="bi-mat"></table></div></div><div class="card"><h3>Leitura</h3><ul class="norte" id="bi-lei"></ul><h3>Total de seguidores</h3><div class="bi-tot"><div><span class="bi-l">Instagram</span><span class="bi-v">~${c(i0.at(-1))}</span><span class="bi-s">${n(i0[0])} em 29/09. O perfil mostra o total arredondado.</span></div><div><span class="bi-l">Facebook</span><span class="bi-v">${n(f0.at(-1))}</span><span class="bi-s">${n(f0[0])} em 29/09 (+${n(f0.at(-1) - f0[0])})</span></div></div></div></div>
-    <div class="card"><div class="card-h"><h3>Vendas</h3><span class="pill warn">esperando o relatório</span></div><div class="bi-ven">${["Pedidos", "Faturamento", "Ticket médio"].map(x => `<div><span class="bi-l">${x}</span><span class="bi-v vazio">sem leitura</span><span class="bi-s">Painel Databite</span></div>`).join("")}</div><p class="note">Quando o relatório entrar, aqui aparece a variação em % de um mês para o outro. Faturamento em reais não entra: a página é aberta.</p></div>
+    <div class="card"><div class="card-h"><h3>Vendas · todas as lojas e canais</h3><span class="k-sub">Índice: setembro = 100. Não muda com o filtro de rede.</span></div><div class="bi-ven" id="bi-ven"></div><p class="note">Fonte: ERP Databite, operação Ogro Steaks, lido em 30/11. Soma todos os canais (Cardápio Digital, iFood, 99Food e balcão): não separa o Cardápio Digital. A quantidade de sextas, sábados e domingos muda de um mês para o outro, então diferenças pequenas podem ser só do calendário. Valores em reais não aparecem porque a página é aberta.</p></div>
     <p class="note">Fonte: Meta Business Suite, leitura de ${D.lido_em.split("-").reverse().join("/")}, 1º/09 a ${dm(D.dias.at(-1))}. Alcance é média diária, porque a mesma pessoa pode ser alcançada em vários dias. No Facebook, a Meta chama essa métrica de "Visualizadores". Novos seguidores não desconta quem deixou de seguir. TikTok ainda sem leitura.</p>`;
     tip = document.createElement("div"); tip.className = "bi-tip"; tip.hidden = true; tip.setAttribute("role", "status"); document.body.append(tip);
     root.addEventListener("click", e => { const s = e.target.closest("[data-s]"), k = e.target.closest("[data-met]"); if (s) S[s.dataset.s] = s.dataset.v; else if (k) S.met = k.dataset.met; else return; const f = k && k.dataset.met; pinta(); if (f) root.querySelector(`[data-met=${f}]`).focus({ preventScroll: true }); });
