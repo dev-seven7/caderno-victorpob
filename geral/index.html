@@ -176,6 +176,7 @@ footer a { color: var(--kraft); }
 .bi-d { font: 800 12px/1.3 var(--sans); } .bi-d.sobe { color: var(--ok); } .bi-d.cai { color: var(--bad); } .bi-d.neutro { color: var(--muted); }
 .bi-sp { width: 100%; height: 30px; margin-top: 4px; }
 .bi-row { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.bi-u { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .bi-c svg { display: block; width: 100%; height: auto; } .bi-c svg:focus-visible { outline: 2px solid var(--kraft); }
 .bi-g { stroke: #38342F; } .bi-x { stroke: var(--concreto); } .bi-t { fill: var(--muted); font: 600 11px var(--sans); } .bi-t.f { fill: var(--fg); font-weight: 800; }
 .bi-bar:has(+ .bi-h:hover), .bi-bar:has(+ text + .bi-h:hover), .bi-bar:has(+ text + text + .bi-h:hover) { filter: brightness(1.18); } .bi-h:focus-visible { outline: 2px solid var(--kraft); }
@@ -184,7 +185,7 @@ footer a { color: var(--kraft); }
 .bi-tot, .bi-ven { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .bi-tot { grid-template-columns: 1fr 1fr; }
 .bi-ven > div { min-width: 0; } .bi-tot > div, .bi-ven > div { display: grid; gap: 4px; align-content: start; } .bi-ven > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
-@media (max-width: 1000px) { .bi-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .bi-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bi-row, .bi-u { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .bi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 [hidden] { display: none !important; }
 @media (max-width: 760px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } .tabs::-webkit-scrollbar { display: none; } .tab, .tab-grp { flex: none; } }
@@ -442,7 +443,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=4"></script>
+<script src="bi.js?v=5"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
