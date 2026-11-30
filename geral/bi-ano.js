@@ -9,8 +9,8 @@ window.BIANO = (() => {
   let A, root, tip, S = { rede: "ig", met: "views", uni: "todas", mes: 10 };
   const R = () => A.redes[S.rede];
   const dif = (a, i) => i < 1 || a[i] == null || !a[i - 1] ? null : (a[i] / a[i - 1] - 1) * 100;
-  // comparacao da rede no mes i: media por dia; em novembro, so ate 25/11 (antes dos anuncios)
-  const cmp = (k, i) => i === 10 ? [R()[k].pre, R()[k].media[9], R()[k].pretot] : [R()[k].media[i], R()[k].media[i - 1], R()[k].total[i]];
+  // comparacao da rede no mes i: media por dia, mes completo (novembro inclui os dias com anuncio)
+  const cmp = (k, i) => [R()[k].media[i], R()[k].media[i - 1], R()[k].total[i]];
   const pill = (a, b, baseTotal) => { if (a == null || b == null) return '<span class="bi-d neutro">sem mês anterior</span>'; if (!b || baseTotal < 30) return '<span class="bi-d neutro">base pequena</span>'; const p = (a / b - 1) * 100; return `<span class="bi-d ${p > .05 ? "sobe" : p < -.05 ? "cai" : "neutro"}">${p > .05 ? "▲" : p < -.05 ? "▼" : "="} ${pc(p)}</span>`; };
   const larg = s => Math.max(270, Math.round(root.querySelector(s).clientWidth));
   const barra = (x, y, w, h, cor, op = 1) => { const q = Math.min(4, w / 2, h); return h <= 0 ? "" : `<path class="bi-bar" d="M${x},${y + h}V${y + q}Q${x},${y} ${x + q},${y}H${x + w - q}Q${x + w},${y} ${x + w},${y + q}V${y + h}Z" fill="${cor}" opacity="${op}"/>`; };
@@ -26,7 +26,7 @@ window.BIANO = (() => {
   }
   function redes() {
     const i = S.mes;
-    root.querySelector("#ba-per").innerHTML = i === 10 ? "<b>Novembro até 25/11 × outubro</b>, pela média por dia. De 26/11 em diante entraram os anúncios, então esses dias ficam fora da variação." : i ? `<b>${M[i]} × ${M[i - 1]}</b>, pela média por dia.` : "<b>Janeiro</b> é o primeiro mês da série.";
+    root.querySelector("#ba-per").innerHTML = i === 10 ? "<b>Novembro completo (1 a 29) × outubro</b>. O número é o total do mês, com anúncios. A variação usa a média por dia." : i ? `<b>${M[i]} × ${M[i - 1]}</b>, pela média por dia.` : "<b>Janeiro</b> é o primeiro mês da série.";
     root.querySelector(".ba-kpis").innerHTML = Object.keys(MET).map(k => { const [a, b, t] = cmp(k, i), al = k === "alcance", pico = Math.max(1, ...R()[k].total); const P = R()[k].total.map((x, q) => [q * 10, 28 - x / pico * 24]); return `<button type="button" class="bi-kpi${k === S.met ? " on" : ""}" data-k="met" data-v="${k}" aria-pressed="${k === S.met}"><span class="bi-l">${MET[k]}</span><span class="bi-v">${c(al ? a : t)}</span>${pill(a, b, i ? (al ? b : R()[k].total[i - 1]) : 0)}<span class="bi-s">${i ? M[i - 1] + ": " + c(al ? b : R()[k].total[i - 1]) : "&nbsp;"}</span><svg class="bi-sp" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="M${P.map(p => p.join(",")).join("L")}" fill="none" stroke="#D9534F" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></button>`; }).join("");
     const k = S.met, al = k === "alcance", v = al ? R()[k].media : R()[k].total;
     root.querySelector("#ba-t1").textContent = MET[k] + (al ? "" : " por mês");
@@ -34,7 +34,7 @@ window.BIANO = (() => {
     colunas("#ba-col", v, { nome: MET[k], sup: al ? 0 : R()[k].ads });
     root.querySelector("#ba-col2").closest(".card").hidden = false;
     const pre = v.slice(0, 10).concat(al ? R()[k].pre : R()[k].pretot); colunas("#ba-col2", pre, { nome: MET[k] + " (nov até 25)", H: 270 });
-    root.querySelector("#ba-mat").innerHTML = `<thead><tr><th>Mês</th>${Object.values(MET).map(x => `<th class="n">${x}</th>`).join("")}</tr></thead><tbody>` + A.meses.map((m, q) => `<tr${q === i ? ' class="ba-sel"' : ""}><td><button type="button" class="ba-mes" data-mes="${q}">${M[q]}${q === 10 ? " (até 25)" : ""}</button></td>${Object.keys(MET).map(z => { const [a, b, t] = cmp(z, q), alc = z === "alcance"; return `<td class="n">${n(alc ? a : t)}<div>${q ? pill(a, b, alc ? b : R()[z].total[q - 1]) : ""}</div></td>`; }).join("")}</tr>`).join("") + `<tr><td><b>Nov (26 a 29)</b><div class="sub">com anúncios</div></td>${Object.keys(MET).map(z => `<td class="n">${n(z === "alcance" ? R()[z].adsmed : R()[z].ads)}</td>`).join("")}</tr></tbody>`;
+    root.querySelector("#ba-mat").innerHTML = `<thead><tr><th>Mês</th>${Object.values(MET).map(x => `<th class="n">${x}</th>`).join("")}</tr></thead><tbody>` + A.meses.map((m, q) => `<tr${q === i ? ' class="ba-sel"' : ""}><td><button type="button" class="ba-mes" data-mes="${q}">${M[q]}${q === 10 ? " (1 a 29)" : ""}</button></td>${Object.keys(MET).map(z => { const [a, b, t] = cmp(z, q), alc = z === "alcance"; return `<td class="n">${n(alc ? a : t)}<div>${q ? pill(a, b, alc ? b : R()[z].total[q - 1]) : ""}</div></td>`; }).join("")}</tr>`).join("") + `<tr><td>dos quais, 26 a 29/11<div class="sub">com anúncios</div></td>${Object.keys(MET).map(z => `<td class="n">${n(z === "alcance" ? R()[z].adsmed : R()[z].ads)}</td>`).join("")}</tr></tbody>`;
   }
   function vendas() {
     const V = A.vendas, i = S.mes, T = S.uni === "todas", sem = SEM.includes(S.uni), it = sem ? {} : T ? V : { "Faturamento da unidade": A.unidades[S.uni] };

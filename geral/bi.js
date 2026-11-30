@@ -8,7 +8,7 @@ window.BI = (() => {
   const pc = v => (v > 0 ? "+" : "") + v.toLocaleString("pt-BR", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + "%";
   const dm = s => s.slice(8) + "/" + s.slice(5, 7);
   const SEM = { "Botafogo": "sem venda relevante no Databite de setembro a novembro", "Ilha do Governador": "fora do acesso atual ao Databite", "Região Oceânica": "fora do acesso atual ao Databite", "São Gonçalo": "abre em 04/12" };
-  let D, S = { rede: "ig", jan: "25", met: "views", uni: "todas" }, meses, root, tip;
+  let D, S = { rede: "ig", jan: "todos", met: "views", uni: "todas" }, meses, root, tip;
 
   const ate = () => S.jan === "25" ? 25 : +D.dias.at(-1).slice(8);
   // mesma janela de dias nos 3 meses; se faltar o ultimo dia numa serie, encurta os 3
