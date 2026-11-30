@@ -233,7 +233,7 @@ footer a { color: var(--kraft); }
     <div class="card"><div class="goal-top"><h3>O que fazer agora</h3><button type="button" class="chip" data-ir="inteligencia">Ver o radar completo</button></div><div class="metas-lista" id="agora"></div></div>
     <div class="cols">
       <div class="card"><div class="card-h"><h3>Funil de São Gonçalo · 33 peças</h3><button type="button" class="chip" data-ir="producao">Ver produção</button></div><div class="bars" id="funil-mini"></div>
-        <div class="legend"><span><i style="background:var(--ok)"></i>Certa</span><span><i style="background:var(--warn)"></i>Ajustar</span><span><i style="background:var(--line)"></i>A produzir</span></div></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>Certa</span><span><i style="background:var(--warn)"></i>Ajustar ou conferir</span><span><i style="background:var(--line)"></i>A produzir</span></div></div>
       <div class="card"><div class="card-h"><h3>Próximas datas</h3><button type="button" class="chip" data-ir="datas">Todas</button></div><div class="dates" id="datas-mini"></div></div>
     </div>
     <div class="card"><h3>Saúde dos dados</h3>
@@ -244,10 +244,10 @@ footer a { color: var(--kraft); }
   <!-- ============ INTELIGÊNCIA ============ -->
   <section class="sec" id="inteligencia" hidden>
     <h2>Inteligência</h2>
-    <p class="note">Aqui o workspace deixa de só mostrar o que aconteceu. Ele aponta desvios e oportunidades, cada um com uma ação, um dono e um card, e questiona as decisões do plano. Leitura feita em 27/11/2026 a partir do caderno, dos cards do GitHub e do que ficou registrado nas sessões de trabalho.</p>
+    <p class="note">Aqui o workspace deixa de só mostrar o que aconteceu. Ele aponta desvios e oportunidades, cada um com uma ação, um dono e um card, e questiona as decisões do plano. Leitura de 27/11, revista em 30/11/2026, a partir do caderno, dos cards do GitHub e do que ficou registrado nas sessões de trabalho.</p>
 
     <h3 class="area-h">1 · Previsão</h3>
-    <p class="note">Ainda não dá pra prever como dezembro fecha: nenhuma fonte de resultado entra sozinha no workspace. A única referência real de uma inauguração só delivery é a Temakeria Araruama (out/26), e é dela que saem as metas de São Gonçalo.</p>
+    <p class="note">Redes, vendas e site já têm leitura (aba Comparativo), mas feita à mão. Ainda não há previsão automática de dezembro. A única referência real de uma inauguração só delivery é a Temakeria Araruama (out/26), e é dela que saem as metas de São Gonçalo.</p>
     <div class="cols">
       <div class="card"><h3>Referência · Temakeria Araruama (01 a 21/10)</h3><div class="grid" id="ref-ara"></div>
         <p class="note">Fonte: report do Celso de 22/10 (cs-temakeria-universitaria#234), citado na seção 02 do caderno. Divisão usada: 25% topo · 40% meio · 35% fundo.</p></div>
@@ -259,7 +259,7 @@ footer a { color: var(--kraft); }
     <div class="metas-lista" id="radar"></div>
 
     <h3 class="area-h">3 · Conselho da IA</h3>
-    <div class="card"><div class="goal-top"><h3>Leitura do momento</h3><span class="k-sub">27/11/2026 · AKIRA, a partir do caderno e dos cards</span></div><p class="lede" id="cons-leitura" style="margin:0"></p></div>
+    <div class="card"><div class="goal-top"><h3>Leitura do momento</h3><span class="k-sub">30/11/2026 · AKIRA, a partir das leituras e dos cards</span></div><p class="lede" id="cons-leitura" style="margin:0"></p></div>
     <h3>Perguntas que desafiam o plano</h3>
     <div class="cols" id="cons-perg"></div>
     <div class="cols">
@@ -285,7 +285,7 @@ footer a { color: var(--kraft); }
     <h3 class="area-h">6 · Mesma arquitetura do painel da Temakeria</h3>
     <p class="note">Segue o molde do <a href="https://dev-seven7.github.io/tmk-painel/" target="_blank" rel="noopener">painel do Emeric</a>: os mesmos modos e abas. Por enquanto as camadas de coleta automática não existem no Ogro, então a página é um retrato que o Victor republica.</p>
     <div class="layers">
-      <div class="layer"><b>1 · Coleta</b><span class="k-sub">Hoje: GitHub (cards e board) pelo <code>atualizar.py</code>. Falta: Postiz, Meta Ads, planilha da LP e pedidos</span></div>
+      <div class="layer"><b>1 · Coleta</b><span class="k-sub">Hoje: GitHub (cards e board) pelo <code>atualizar.py</code>. À mão: Meta, Databite e Google Analytics. Falta: gasto da CA7 e planilha da LP</span></div>
       <div class="layer"><b>2 · Dados</b><span class="k-sub"><code>dados.json</code> com as demandas e a data de geração</span></div>
       <div class="layer"><b>3 · Inteligência</b><span class="k-sub">Radar, cadeia de valor e referência da Araruama, revisados à mão</span></div>
       <div class="layer"><b>4 · Conselho</b><span class="k-sub">Leitura e perguntas escritas pelo AKIRA, citando a fonte</span></div>
@@ -296,12 +296,12 @@ footer a { color: var(--kraft); }
   <!-- ============ DESEMPENHO ============ -->
   <section class="sec" id="desempenho" hidden>
     <h2>Desempenho</h2>
-    <p class="note">Instagram, Meta Ads e pedidos ainda não entram sozinhos. Enquanto isso, esta aba mostra o que já está decidido e medido: a verba aprovada, o tracking do lançamento e o que cada fonte precisa pra ligar.</p>
+    <p class="note">Os resultados de redes, vendas e site estão na aba Comparativo. Aqui ficam a verba aprovada, o tracking do lançamento e o que falta em cada fonte.</p>
     <div class="cols">
       <div class="card"><div class="card-h"><h3>Verba de mídia · 26/11 → 17/12</h3><span class="pill brand">R$ 9.000</span></div><div class="bars" id="verba-bars"></div>
         <p class="note">Meta Ads, conta CA7, aprovado pelo Victor em 26/11. Os tetos não podem ser passados. #03 e #05 ficaram em verba diária: a Meta não troca diário por total em campanha já publicada.</p></div>
       <div class="card"><h3>Tracking do lançamento</h3><div class="tw"><table><thead><tr><th>Evento</th><th>Onde</th><th>Situação</th></tr></thead><tbody id="t-track"></tbody></table></div>
-        <p class="note">Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/45" target="_blank" rel="noopener">#45</a>: Lead até 25/11 e Purchase até 04/12. O GTM do site está na versão 6 (a 5 quebra o site).</p></div>
+        <p class="note">Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/45" target="_blank" rel="noopener">#45</a>. Cadastro e compra chegam ao Google Analytics, que mede desde 17/11. O GTM do site está na versão 6 (a 5 quebra o site).</p></div>
     </div>
     <div class="card"><h3>Campanhas montadas na CA7</h3><div class="tw"><table><thead><tr><th>Bloco</th><th>Período</th><th>Campanha · conjunto</th><th>Público ou objetivo</th><th class="n">Verba</th></tr></thead><tbody id="t-camp"></tbody></table></div>
       <p class="note">Registro de 26/11 à noite: #01 e #04 ativas, #02 no ar (Preparando), #06 programada, #03 e #05 desligadas até 04/12. Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/55" target="_blank" rel="noopener">#55</a>. Anúncio de engajamento usa post de sucesso que já existe no @ogro.steaks. Peça sem o Jimmy ou sem burger do Ogro não vira anúncio.</p></div>
@@ -368,7 +368,7 @@ footer a { color: var(--kraft); }
     <div class="card"><h3>Os quadros aprovados (valem até fev/27)</h3>
       <p class="note">A Bárbara avisou em 13/11 que os quadros aprovados na apresentação de set/26 valem até fevereiro. Os episódios novos saem dentro deles (card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/44" target="_blank" rel="noopener">#44</a>).</p>
       <div class="tw"><table><thead><tr><th>Quadro</th><th>Ritmo</th><th>O que é</th></tr></thead><tbody id="t-quadros"></tbody></table></div></div>
-    <p class="note">Avaliação de 27/11/2026: os métodos que seguimos, lidos contra as metas e contra o que já aconteceu na conta. Nota de 1 (frágil) a 5 (sólido).</p>
+    <p class="note">Avaliação de 27/11, revista em 30/11/2026: os métodos que seguimos, lidos contra as metas e contra o que já aconteceu na conta. Nota de 1 (frágil) a 5 (sólido).</p>
     <div class="cols" id="dims"></div>
   </section>
 
@@ -455,7 +455,7 @@ const GH = "https://github.com/dev-seven7/cs-ogro-steaks/issues/";
 const PESSOAS = { "dev-manoela": "Manu", "luizamenesesseven7": "Luiza", "Otavioseven7": "Otávio", "victorpobgruporobfood": "Victor" };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const card = n => `<a href="${GH}${n}" target="_blank" rel="noopener">#${n}</a>`;
+const card = n => `<a href="${GH}${n}" target="_blank" rel="noopener">#${n}${DADOS.demandas.some(x => x.n === +n && x.estado === "closed") ? " (fechado)" : ""}</a>`;
 const cards = t => esc(t).replace(/#([1-9]\d{0,2})/g, (m, n) => card(n));
 const d = s => { const [y, m, dd] = s.split("-").map(Number); return new Date(y, m - 1, dd); };
 const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -473,12 +473,12 @@ const FUNIL = [ // placar de 25/11 + estáticos de 26/11
   { etapa: "1A · Expectativa", obs: "até 04/12 · leva ao perfil", certa: 6, ajustar: 0, falta: 1 },
   { etapa: "1B · Descoberta", obs: "a partir de 04/12 · cardápio", certa: 5, ajustar: 1, falta: 0 },
   { etapa: "2 · Diferenciais", obs: "meio · LP Presente SG", certa: 10, ajustar: 0, falta: 0 },
-  { etapa: "3 · Cupom OGROSG", obs: "fundo · cardápio SG", certa: 7, ajustar: 0, falta: 3 }
+  { etapa: "3 · Cupom OGROSG", obs: "fundo · cardápio SG", certa: 7, ajustar: 1, falta: 2 }
 ];
 const FALTA = [
   ["T10", "Vídeo", "Influenciador de SG (ToFu Expectativa)", "Influs fechados (a Luiza sai em 04/12)", "Influ grava · Otávio corta"],
   ["D5", "Vídeo", "O Ogro já entrega aí · ajuste", "Bairro dentro da margem, 1080×1920, nome no padrão", "Otávio"],
-  ["F5", "Vídeo", "De um ogro pra outro (BoFu)", "Gravação com Jimmy ou Igor (01 a 03/12)", "Otávio"],
+  ["F5", "Vídeo", "De um ogro pra outro (BoFu)", "v1 no Drive desde 25/11 (9:16 e 4:5): conferir", "Victor"],
   ["F9", "Vídeo", "São Gonçalo aprovou (BoFu)", "Primeiras avaliações reais, depois de 04/12", "Otávio"],
   ["F10", "Vídeo", "A rodada do Ogro (BoFu)", "Gravação de 01 a 03/12", "Otávio"],
   ["4:5", "Todos os vídeos", "Versão 1080×1350 para o feed", "O guia pede as duas versões", "Otávio"]
@@ -531,18 +531,18 @@ const RADAR = [
   { tipo: "risco", prio: "alta", tit: "Conferir a entrega do funil de SG", ev: "Em 26/11 à noite, a campanha de engajamento estava ativa e a de leads no ar (Preparando), com o conjunto morno programado para 29/11. O workspace não lê a entrega da Meta.", acao: "Conferir gasto e cadastros e deixar #03 e #05 prontas para 04/12.", dono: "Victor", card: 55 },
   { tipo: "gargalo", prio: "alta", tit: "Testar toda oferta antes de ir ao ar", ev: "Regra de processo para cupons e preços do Cardápio Digital.", acao: "Pedido de teste com e sem o mínimo, nome do cupom e limite, com print no card.", dono: "Victor + Igor / Alline", card: 57 },
   { tipo: "risco", prio: "alta", tit: "Cupons de SG ativos e testados antes de 04/12", ev: "OGROSG (20%, mín. R$ 90), OGRO10 (10%, mín. R$ 60) e MCMANIS (brinde, mín. R$ 50) estão definidos desde 20/11, mas a confirmação de que estão ativos e com limite por CPF não está no card.", acao: "Pedido de teste de cada cupom no cardápio de SG, com print no card, até 03/12.", dono: "Igor / Alline", card: 14 },
-  { tipo: "gargalo", prio: "media", tit: "Vídeos do fundo de funil dependem da gravação de 01 a 03/12", ev: "F5 e F10 só existem depois da gravação, F9 depois das primeiras avaliações, T10 depende de influenciador. Nenhum vídeo tem versão 4:5.", acao: "Travar a gravação na pauta (dia, hora, Jimmy e Igor) e pedir a 4:5 dos vídeos que já estão certos.", dono: "Otávio / Victor", card: 37 },
+  { tipo: "gargalo", prio: "media", tit: "Vídeos que ainda faltam no fundo de funil", ev: "F5 tem v1 no Drive desde 25/11, em 9:16 e 4:5, esperando conferência. F10 depende da gravação de 01 a 03/12, F9 das primeiras avaliações e T10 de influenciador.", acao: "Conferir a F5 e travar dia e hora da gravação.", dono: "Victor / Otávio", card: 14 },
   { tipo: "risco", prio: "media", tit: "Transição da Luiza em 04/12", ev: "A Luiza sai no dia da inauguração. Influenciadores de SG, giveaway e rotina social passam para o Victor.", acao: "Handoff no card #5 até 03/12: quem recebeu, quem posta, o que foi pago e por quem.", dono: "Luiza → Victor", card: 5 },
   { tipo: "risco", prio: "media", tit: "burger novo sem receita, foto oficial, preço e cadastro", ev: "O lançamento é 09/12 e o mistério já começa em 30/11.", acao: "Sócios fecham preço, foto oficial e cadastro no Cardápio Digital até 08/12.", dono: "Sócios / Igor", card: 53 },
-  { tipo: "gargalo", prio: "media", tit: "Purchase ainda não é medido", ev: "O Lead já conta na LP (Tally → n8n → planilha, e o Pixel). A compra no Cardápio Digital ainda não chega ao Meta nem ao GA4.", acao: "Purchase no Cardápio Digital até 04/12, testado no Testar eventos.", dono: "Victor / Databite", card: 45 },
+  { tipo: "gargalo", prio: "media", tit: "Custo por cadastro e por pedido ainda não entram", ev: "O Google Analytics já recebe cadastro e compra. Falta cruzar com o gasto da conta de anúncios para saber quanto custa cada um.", acao: "Ler gasto e resultado da conta CA7 por campanha antes de 04/12.", dono: "Victor", card: 58 },
   { tipo: "processo", prio: "media", tit: "Cards fora do board", ev: "", acao: "Adicionar ao projeto S7 com status e prioridade (Lei 3).", dono: "Victor", card: null, auto: "fora" },
   { tipo: "risco", prio: "baixa", tit: "Cashback do 1º pedido sem validação técnica", ev: "Trava 04 da auditoria: falta confirmar se o crédito do 1º pedido dispara sozinho para puxar o 2º.", acao: "Rodar um pedido teste com cashback antes de comunicar.", dono: "Sistema / financeiro", card: 14 },
   { tipo: "oportunidade", prio: "media", tit: "Pontos Ogro como motor de recompra de fevereiro", ev: "A regra está pronta no protótipo (R$ 1 = 1 ponto, 100 pontos = R$ 5, até 30% do produto, níveis 5%, 6% e 7,5%).", acao: "Levar a regra à Manu, ao Igor e à Alline. Fevereiro é o mês da recompra.", dono: "Victor", card: 52 },
-  { tipo: "oportunidade", prio: "media", tit: "Lead da LP direto no CRM", ev: "Os cadastros caem na planilha. Sem CRM não dá pra saber quem cadastrou e pediu.", acao: "Pedir à DataByte endpoint, chave e campos do CRM.", dono: "Victor / DataByte", card: 56 },
+  { tipo: "oportunidade", prio: "media", tit: "Lead da LP direto no CRM", ev: "Os cadastros caem na planilha e no Google Analytics. Sem CRM não dá pra saber quem cadastrou e pediu. O card foi fechado em 29/11: confirmar se a etapa do CRM foi feita ou se precisa de card novo.", acao: "Confirmar com a Manu.", dono: "Victor / Manu", card: 56 },
   { tipo: "oportunidade", prio: "baixa", tit: "Reels de influenciador como anúncio", ev: "O pacote do maior guia gastronômico da região permite usar os Reels como anúncio por 60 dias.", acao: "Subir como anúncio de parceria na #03 de SG quando o Reels sair.", dono: "Victor", card: 5 }
 ];
 const CONSELHO = {
-  leitura: "Correção de 30/11: a versão de 27/11 dizia que as campanhas estavam em rascunho, e isso estava errado. O registro de 26/11 à noite mostra #01 e #04 ativas, #02 no ar e #06 programada (#55). A verba já roda, mas cadastros, pedidos e vendas ainda não entram no workspace. Antes de 04/12, conferir a entrega, testar os cupons e ter o Purchase medido (#45).",
+  leitura: "Novembro recuperou a queda de outubro em vendas e o Instagram cresceu antes mesmo dos anúncios (aba Comparativo). O site e o Cardápio Digital já são medidos no Google Analytics, inclusive a compra, desde 17/11. O que falta é fechar a conta da mídia: custo por cadastro e por pedido ainda não entram aqui. Antes de 04/12: testar os cupons de São Gonçalo, conferir a entrega da campanha de leads e deixar as duas campanhas de abertura prontas. Correção de 30/11: a versão de 27/11 dizia, errado, que as campanhas estavam em rascunho e que a compra não era medida.",
   perguntas: [
     { p: "O OGROSG dá 20% com mínimo de R$ 90, o dobro do teto dos outros cupons. O ticket da Araruama foi R$ 97. O 2º pedido, sem cupom, se paga?", pq: "Se o cupom puxa o ticket só até o mínimo, a margem do 1º pedido cai. A conta só fecha com recompra, e a recompra ainda não é medida (sem CRM, #56).", fonte: "Régua de cupons, seção 08; #29" },
     { p: "O calendário de dez a fev cabe na produção real?", pq: "São 3 meses de feed dia a dia, stories todo dia, TikTok, 34 disparos e 12 episódios de Vida de Ogro. A partir de 04/12, a edição é o Otávio e o resto é o Victor.", fonte: "Seção 08; #41, #49, #50" }
@@ -554,7 +554,7 @@ const CONSELHO = {
   ],
   mov: [
     ["Conferir gasto e cadastros da #02 e preparar #03 e #05 para 04/12.", 55],
-    ["Até 01/12: checklist de teste de oferta aprovado e usado no OGROSG.", 57],
+    ["Até 03/12: pedido de teste de OGROSG, OGRO10 e MCMANIS.", 14],
     ["Até 03/12: handoff da Luiza no card dos influenciadores.", 5],
     ["Até 08/12: burger novo com preço, foto e cadastro.", 53]
   ],
@@ -566,22 +566,22 @@ const CONSELHO = {
   ]
 };
 const CADEIA = [
-  { n: "Alcance no Instagram", s: "falta", v: "não medido", t: "Leitura do Postiz ou do Insights (Postiz já tem o canal do Ogro)" },
-  { n: "Visitas ao perfil", s: "falta", v: "no ar, não lido", t: "Ler a campanha de engajamento", c: 55 },
-  { n: "Cadastro na LP de SG", s: "parcial", v: "medido na planilha e no Pixel", t: "Entrar no workspace e no CRM", c: 56 },
-  { n: "Abriu o cardápio", s: "parcial", v: "view_item no GTM v6", t: "Ler o GA4 no workspace", c: 45 },
-  { n: "Pedido", s: "falta", v: "não medido", t: "Purchase no Cardápio Digital até 04/12", c: 45 },
+  { n: "Alcance no Instagram", s: "ok", v: "lido até 29/11", t: "Aba Comparativo, leitura manual da Meta" },
+  { n: "Visitas ao perfil", s: "ok", v: "lido até 29/11", t: "Aba Comparativo, leitura manual da Meta" },
+  { n: "Cadastro na LP de SG", s: "parcial", v: "planilha, Pixel e GA4", t: "Falta cruzar com o gasto e com o CRM", c: 56 },
+  { n: "Abriu o cardápio", s: "ok", v: "medido no GA4", t: "Desde 17/11" },
+  { n: "Pedido", s: "parcial", v: "ERP e GA4", t: "Falta ligar pedido a campanha" },
   { n: "Recompra", s: "falta", v: "não medido", t: "CRM DataByte + Pontos Ogro", c: 56 }
 ];
 const DEP = [
-  ["Leitura da Meta Ads", "Verba roda sem resultado no workspace", "Dar leitura da CA7 ao workspace (#55)"],
+  ["Leituras de redes, vendas e site feitas à mão", "Números param em 29/11 até a próxima leitura", "Automatizar Meta, GA4 e Databite (#58)"],
   ["Cadastro de cupom e preço no sistema", "Bug de regra, como na Black", "Checklist de teste + print no card (#57)"],
   ["Workspace atualizado à mão", "Retrato fica velho", "Rodar o atualizar.py a cada publicação do caderno"],
   ["Aval da Bárbara nas peças com IA", "M4 e F3 rodam sem aval", "Aprovação no card #37"],
   ["Acesso ao Brand Book privado", "Peça fora do padrão", "TI / sócios liberam o login do Victor"]
 ];
 const ARA = [["R$ 3,7 mil", "investidos"], ["694", "cadastros a R$ 2,46"], ["88", "pedidos no Pixel a R$ 22"], ["R$ 97", "ticket médio"], ["152", "cadastros na pré (7 dias)"], ["14 → 8,6", "pedidos/dia na 2ª semana"]];
-const PREVPEND = [["Cadastros na LP de SG", "Planilha da LP lida pelo workspace"], ["Pedidos e CPA de SG", "Purchase no Cardápio Digital + leitura do Meta Ads"], ["Seguidores e alcance", "Leitura do Postiz (dezembro vira a base)"], ["Ticket e recompra", "Relatório de pedidos do Igor ou CRM DataByte"]];
+const PREVPEND = [["Custo por cadastro em SG", "Gasto da CA7 por campanha"], ["Pedidos e CPA de SG", "Abertura em 04/12 e gasto da CA7"], ["Seguidores por post", "Leitura por publicação (hoje só por dia)"], ["Recompra", "CRM DataByte"]];
 
 const VERBA = [["SG pré-lançamento", "26/11 → 03/12", 3500], ["SG pós-inauguração", "04/12 → 17/12", 3500], ["Black", "26 e 27/11", 1000], ["Pós-Black", "28/11 → 02/12", 1000]];
 const CAMP = [
@@ -593,12 +593,13 @@ const CAMP = [
   ["Black", "26 e 27/11", "#04.1 a #04.3", "aquecimento, oferta P.C.Q e remarketing", "R$ 1.000"],
   ["Pós-Black", "28/11 → 02/12", "#06.1 a #06.3", "já pediu, clicou e assistiu (30 dias)", "R$ 1.000"]
 ];
-const TRACK = [["Lead", "LP de SG (Tally → n8n → planilha + Pixel)", "ok", "no ar desde 26/11"], ["view_item", "Site (GTM v6)", "ok", "ativo"], ["ViewContent / AddToCart", "Cardápio Digital", "warn", "parcial"], ["Purchase", "Cardápio Digital", "bad", "falta · até 04/12"], ["CAPI", "Pixel do Ogro", "warn", "token existe no cofre; falta dedup por event_id"]];
+const TRACK = [["Cadastro (generate_lead)", "LP de SG", "ok", "chega ao GA4"], ["view_item e add_to_cart", "Site e Cardápio Digital", "ok", "chegam ao GA4"], ["begin_checkout e purchase", "Cardápio Digital", "ok", "chegam ao GA4"], ["Compra no Pixel da Meta", "Cardápio Digital", "warn", "não conferido nesta leitura"], ["CAPI", "Pixel do Ogro", "warn", "não conferido nesta leitura"]];
 const DESFALTA = [
-  { n: "Instagram", s: "falta", v: "não ligado", t: "Rotina de leitura do Postiz, como na Temakeria" },
-  { n: "Meta Ads", s: "falta", v: "no ar, não lido", t: "Dar leitura da conta CA7", c: 55 },
-  { n: "Pedidos e vendas", s: "falta", v: "não ligado", t: "Relatório do Igor ou Purchase no CD", c: 45 },
-  { n: "Leads de SG", s: "parcial", v: "planilha", t: "Ler a planilha da LP", c: 56 }
+  { n: "Instagram e Facebook", s: "ok", v: "jan a 29/11", t: "Aba Comparativo" },
+  { n: "Meta Ads", s: "falta", v: "gasto não lido", t: "Ler gasto e resultado por campanha" },
+  { n: "Vendas (Databite)", s: "ok", v: "jan a 29/11", t: "10 unidades medidas, aba Comparativo" },
+  { n: "Site (Google Analytics)", s: "ok", v: "desde 17/11", t: "Aba Comparativo" },
+  { n: "Cadastros de SG", s: "parcial", v: "planilha e GA4", t: "Falta cruzar com o gasto" }
 ];
 
 const NORTE = [
@@ -614,7 +615,7 @@ const METAS = [
   { id: "cpa", area: "Mídia", nome: "Custo por pedido (CPA)", base: "R$ 22", bq: "Araruama", dez: "até R$ 25", q1: "até R$ 22", fmt: "sem", pq: "O OGROSG puxa a margem do 1º pedido para baixo. O CPA precisa caber na margem do 2º." },
   { id: "ritmo", area: "Lançamento SG", nome: "Pedidos por dia na 2ª semana", base: "8,6", bq: "Araruama, caiu de 14 com a mesma verba", dez: "10 ou mais", q1: "—", fmt: "sem", pq: "A segunda leva de criativo entra justamente na 2ª semana, quando o ritmo costuma cair." },
   { id: "ticket", area: "Negócio", nome: "Ticket médio em SG", base: "R$ 97", bq: "Araruama", dez: "R$ 95 ou mais", q1: "R$ 95 ou mais", fmt: "sem", pq: "O mínimo do OGROSG é R$ 90. Se o ticket encosta no mínimo, o cupom está segurando o pedido em vez de puxar." },
-  { id: "seguidores", area: "Instagram", nome: "Seguidores ganhos por post e por formato", base: "—", bq: "ainda não medido", dez: "vira a base", q1: "sai de dezembro", fmt: "sem", pq: "Ninguém segue marca porque ela pede. A meta de janeiro e fevereiro sai do Insights de dezembro, sem chute agora." },
+  { id: "seguidores", area: "Instagram", nome: "Novos seguidores por mês", base: "809", bq: "novembro até 28/11, com anúncios; outubro foram 221", dez: "a definir", q1: "sai de dezembro", fmt: "sem", pq: "A base está na aba Comparativo. A meta de dezembro precisa separar o que vem de anúncio do que vem sem anúncio." },
   { id: "mix", area: "Conteúdo", nome: "Mix do feed", base: "55 / 30 / 15", bq: "vídeo / carrossel / imagem", dez: "55 / 30 / 15", q1: "55 / 30 / 15", fmt: "regra", pq: "Vídeo dá alcance, carrossel dá conversa e salvamento, imagem segura a frequência sem gravação." },
   { id: "dias", area: "Conteúdo", nome: "Sexta, sábado e domingo com feed, stories e TikTok", base: "100%", bq: "regra de 27/11", dez: "100%", q1: "100%", fmt: "regra", pq: "São os dias de venda do delivery. Sexta = Já deu por hoje, sábado = Vida de Ogro, domingo = Domingo do Ogro." },
   { id: "wpp", area: "Base própria", nome: "Disparos de WhatsApp por semana", base: "2", bq: "proposta aprovada em 17/11", dez: "2 (máx. 3)", q1: "2 (máx. 3)", fmt: "regra", pq: "Mais que 3 por semana, a pessoa bloqueia. Nunca segunda nem sábado." },
@@ -627,7 +628,7 @@ const ACOES_EXTRA = { // prazo e metas por card (o resto vem do dados.json)
   44: ["2026-12-15", ["mix"]], 5: ["2026-12-03", ["pedidos"]], 30: ["2026-12-03", ["pedidos"]], 27: ["2026-12-03", ["cad_pre"]], 28: ["2026-11-25", ["cad_pre"]],
   33: ["2026-11-30", ["dias"]], 58: ["2026-11-27", []], 54: ["2026-12-18", ["pedidos"]], 6: ["2027-01-31", ["seguidores"]], 40: ["2026-11-30", ["mix", "dias"]], 48: ["2026-11-27", []]
 };
-const PASSOS = [["Norte", "Burger de verdade, só delivery, Cardápio Digital como casa do cliente, SG como modelo."], ["Metas", "11 alvos de dezembro e do 1º trimestre, cada um com a base escrita."], ["Ações", "Cards no board com dono, prazo e a meta que cada um move."], ["Medição", "Hoje à mão. Próximo: Postiz, Meta Ads e Purchase entrando sozinhos."]];
+const PASSOS = [["Norte", "Burger de verdade, só delivery, Cardápio Digital como casa do cliente, SG como modelo."], ["Metas", "11 alvos de dezembro e do 1º trimestre, cada um com a base escrita."], ["Ações", "Cards no board com dono, prazo e a meta que cada um move."], ["Medição", "Redes, vendas e site lidos à mão. Próximo: gasto dos anúncios e leitura automática."]];
 const MELHORIAS = [
   ["LP de SG pelo Tally", "Cadastro → n8n → planilha, com o Lead no Pixel. No ar desde 26/11.", 56],
   ["GTM do site na versão 6", "view_item ativo. A v5 quebra o site: exportar e comparar antes de publicar.", 45],
@@ -654,9 +655,9 @@ const QUADROS = [
 ];
 const DIMS = [
   { n: 4, t: "Conteúdo e criativo", txt: "Quadros aprovados até fev/27, régua do topo da pirâmide, voz da Bárbara revisada em todas as copies e revisão de vídeo quadro a quadro.", li: [["", "Lacuna: o vídeo de lançamento do burger novo precisou de 5 versões para ter impacto"], ["feito", "Régua de vídeo: até 25 s, gancho nos 2 primeiros segundos, corte a cada 1 a 2 s"], ["feito", "Jimmy em toda peça, take diferente por peça"]] },
-  { n: 2, t: "Medição e aprendizado", txt: "O Lead da LP já é medido. Alcance, pedido e recompra ainda não entram em lugar nenhum.", li: [["", "Lacuna: Purchase no Cardápio Digital (#45)"], ["prop", "Leitura do Postiz no workspace, como na Temakeria"], ["prop", "Retro semanal de sexta com o relatório de SG"]] },
+  { n: 3, t: "Medição e aprendizado", txt: "Redes e vendas lidas no ano inteiro e site desde 17/11, tudo na aba Comparativo. Falta custo por resultado, e as leituras são manuais.", li: [["feito", "Comparativo mês a mês de redes, vendas e site"], ["", "Lacuna: gasto da CA7 por campanha e TikTok"], ["prop", "Leitura automática e retro de sexta com o relatório de SG"]] },
   { n: 3, t: "Canal próprio e conversão", txt: "O Cardápio Digital é o destino de tudo e o protótipo resolve os pontos de abandono. Mas o atual não tem cashback nem acompanhamento do pedido.", li: [["", "Lacuna: sem SAC da unidade (#57) e sem CRM (#56)"], ["feito", "Protótipo com acompanhamento do pedido e Pontos Ogro (#52)"], ["prop", "Migração pela Databite (#54)"]] },
-  { n: 2, t: "Mídia paga", txt: "O método é bom (funil por temperatura, só nos 21 bairros, verba com teto), e já roda desde 26/11. Falta ler o resultado.", li: [["feito", "Funil SG + Black + Pós-Black montados com público e verba"], ["", "Lacuna: resultado da CA7 não entra no workspace (#55)"]] },
+  { n: 2, t: "Mídia paga", txt: "O método é bom (funil por temperatura, só nos 21 bairros, verba com teto), e já roda desde 26/11. Falta ler o resultado.", li: [["feito", "Funil SG + Black + Pós-Black montados com público e verba"], ["", "Lacuna: gasto e resultado da CA7 não entram no workspace"]] },
   { n: 2, t: "Processo e vazão", txt: "Muita coisa nasce fora do board, e o teste de oferta não fazia parte do processo.", li: [["", "Lacuna: cards fora do projeto S7 (Lei 3)"], ["prop", "Checklist de teste de oferta antes de qualquer cupom (#57)"], ["prop", "Handoff da Luiza no card até 03/12"]] }
 ];
 
@@ -749,7 +750,7 @@ function render() {
   $("#lede").innerHTML = sg > 0
     ? `Faltam <b>${sg} dias</b> para a inauguração de São Gonçalo (04/12). O plano está pronto e a maior parte das peças também: o foco agora é <b>teste de oferta e leitura de resultado</b>. ${abertas.length ? `<b>${abertas.length}</b> cards abertos, ${fora.length} fora do board.` : ""}`
     : `São Gonçalo abriu em 04/12. Dezembro é o mês da captação: "Já deu por 2026", burger novo e a recompra de fevereiro já em preparo.`;
-  $("#stamp").textContent = `Retrato de 27/11/2026, corrigido em 30/11 · demandas do GitHub geradas em ${DADOS.gerado_em ? DADOS.gerado_em.split(" ")[0].split("-").reverse().join("/") + " às " + DADOS.gerado_em.split(" ")[1] : "— (dados.json não carregou)"}`;
+  $("#stamp").textContent = `Atualizado em 30/11/2026 · funil conferido até 25/11 · demandas do GitHub geradas em ${DADOS.gerado_em ? DADOS.gerado_em.split(" ")[0].split("-").reverse().join("/") + " às " + DADOS.gerado_em.split(" ")[1] : "— (dados.json não carregou)"}`;
   $("#qlinks").innerHTML = LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
 
   // visão geral
@@ -771,7 +772,8 @@ function render() {
     ["Caderno do Victor", "a cada rodada", "27/11", ["ok", "em dia"]],
     ["Leads da LP de SG", "a cada cadastro (planilha)", "—", ["warn", "existe, não ligada aqui"]],
     ["Instagram e Facebook (Meta Business Suite)", "leitura manual", "30/11", ["ok", "90 dias lidos"]],
-    ["Meta Ads (CA7)", "—", "—", ["muted", "não ligada"]],
+    ["Meta Ads (CA7) · gasto", "—", "—", ["muted", "não lido"]],
+    ["TikTok", "—", "—", ["muted", "não ligado"]],
     ["Site (Google Analytics)", "leitura manual", "30/11", ["ok", "desde 17/11"]],
     ["Vendas (ERP Databite)", "leitura manual", "30/11", ["ok", "set a nov, todos os canais"]]
   ].map(([f, a, u, [c, s]]) => `<tr><td>${f}</td><td>${a}</td><td>${u}</td><td><span class="pill ${c}">${s}</span></td></tr>`).join("");
@@ -804,7 +806,7 @@ function render() {
   // metas
   $("#norte").innerHTML = NORTE.map(t => `<li>${cards(t)}</li>`).join("");
   const nRegra = METAS.filter(m => m.fmt === "regra").length;
-  $("#metas-resumo").innerHTML = kpi("Metas", METAS.length, "dez/26 e 1º tri/27") + kpi("Com dado", 0, "nenhuma fonte de resultado ligada") + kpi("Regras de processo", nRegra, "conferidas à mão") + kpi("Sem dado", METAS.length - nRegra, "esperando a fonte", "inteligencia");
+  $("#metas-resumo").innerHTML = kpi("Metas", METAS.length, "dez/26 e 1º tri/27") + kpi("Com base medida", 1, "novos seguidores") + kpi("Regras de processo", nRegra, "conferidas à mão") + kpi("Sem dado", METAS.length - nRegra, "esperando a fonte", "inteligencia");
   $("#metas-lista").innerHTML = METAS.map(m => `<div class="card goal" id="meta-${m.id}"><div class="goal-top"><div><span class="k-label">${esc(m.area)}</span><h3 style="font-size:14px;letter-spacing:.04em">${esc(m.nome)}</h3></div><span class="pill ${m.fmt === "regra" ? "warn" : "muted"}">${m.fmt === "regra" ? "regra" : "sem dado"}</span></div><div class="goal-meta"><span>Base: <b>${esc(m.base)}</b> (${esc(m.bq)})</span><span>Dez/26: <b>${esc(m.dez)}</b></span><span>1º tri/27: <b>${esc(m.q1)}</b></span></div><p class="note">${cards(m.pq)}</p></div>`).join("");
 
   // plano
@@ -828,7 +830,7 @@ function render() {
   $("#t-pautas").innerHTML = PAUTAS.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
 
   // produção
-  $("#funil-etapas").innerHTML = FUNIL.map(f => { const t = f.certa + f.ajustar + f.falta; return barra(f.etapa, `${f.certa} certas · ${f.ajustar} ajustar · ${f.falta} a produzir`, [[f.certa, "var(--ok)"], [f.ajustar, "var(--warn)"], [f.falta, "var(--line)"]], t, t); }).join("");
+  $("#funil-etapas").innerHTML = FUNIL.map(f => { const t = f.certa + f.ajustar + f.falta; return barra(f.etapa, `${f.certa} certas · ${f.ajustar} ajustar/conferir · ${f.falta} a produzir`, [[f.certa, "var(--ok)"], [f.ajustar, "var(--warn)"], [f.falta, "var(--line)"]], t, t); }).join("");
   $("#t-agenda").innerHTML = AGENDA.filter(a => faltam(a[0]) >= 0).map(([dt, o, c, q]) => `<tr><td style="white-space:nowrap"><b>${DIAS[d(dt).getDay()]} ${fmt(dt)}</b></td><td>${esc(o)}</td><td>${esc(c)}</td><td>${esc(q)}</td></tr>`).join("") || `<tr><td colspan="4">Agenda vencida: atualizar no próximo retrato.</td></tr>`;
   $("#t-falta").innerHTML = FALTA.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("");
   $("#t-pecas").innerHTML = PECAS.map(([p, pa, v, s, c]) => `<tr><td><b>${esc(p)}</b></td><td>${esc(pa)}</td><td>${esc(v)}</td><td>${esc(s)}</td><td>${card(c)}</td></tr>`).join("");
