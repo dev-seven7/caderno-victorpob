@@ -1,7 +1,23 @@
 {
- "gerado_em": "2026-12-01 09:27",
+ "gerado_em": "2026-12-01 14:14",
  "repo": "dev-seven7/cs-ogro-steaks",
  "demandas": [
+  {
+   "n": 60,
+   "titulo": "Card de conteúdo",
+   "estado": "open",
+   "situacao": "Em andamento",
+   "status_board": "In progress",
+   "prioridade": "P1-Alta",
+   "no_board": true,
+   "frente": "Conteúdo",
+   "donos": [
+    "victorpobgruporobfood"
+   ],
+   "criada": "2026-12-01",
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
+  },
   {
    "n": 59,
    "titulo": "Card de parcerias e comunidade",
@@ -130,8 +146,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-12",
-   "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
   },
   {
    "n": 40,
@@ -196,8 +212,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-10-15",
-   "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
   },
   {
    "n": 18,
@@ -393,8 +409,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-25",
-   "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
   },
   {
    "n": 54,
@@ -423,8 +439,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-23",
-   "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
   },
   {
    "n": 51,
@@ -453,8 +469,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-19",
-   "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "atualizada": "2026-12-01",
+   "dias_sem_mov": 0
   },
   {
    "n": 45,
