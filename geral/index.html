@@ -447,7 +447,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=7"></script><script src="bi-ano.js?v=3"></script>
+<script src="bi.js?v=8"></script><script src="bi-ano.js?v=4"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -566,15 +566,15 @@ const CONSELHO = {
   ]
 };
 const CADEIA = [
-  { n: "Alcance no Instagram", s: "ok", v: "lido até 29/11", t: "Aba Comparativo, leitura manual da Meta" },
-  { n: "Visitas ao perfil", s: "ok", v: "lido até 29/11", t: "Aba Comparativo, leitura manual da Meta" },
+  { n: "Alcance no Instagram", s: "ok", v: "lido até 30/11", t: "Aba Comparativo, leitura manual da Meta" },
+  { n: "Visitas ao perfil", s: "ok", v: "lido até 30/11", t: "Aba Comparativo, leitura manual da Meta" },
   { n: "Cadastro na LP de SG", s: "parcial", v: "planilha, Pixel e GA4", t: "Falta cruzar com o gasto e com o CRM", c: 56 },
   { n: "Abriu o cardápio", s: "ok", v: "medido no GA4", t: "Desde 17/11" },
   { n: "Pedido", s: "parcial", v: "ERP e GA4", t: "Falta ligar pedido a campanha" },
   { n: "Recompra", s: "falta", v: "não medido", t: "CRM DataByte + Pontos Ogro", c: 56 }
 ];
 const DEP = [
-  ["Leituras de redes, vendas e site feitas à mão", "Números param em 29/11 até a próxima leitura", "Automatizar Meta, GA4 e Databite (#58)"],
+  ["Leituras de redes, vendas e site feitas à mão", "Números param em 30/11 até a próxima leitura", "Automatizar Meta, GA4 e Databite (#58)"],
   ["Cadastro de cupom e preço no sistema", "Bug de regra, como na Black", "Checklist de teste + print no card (#57)"],
   ["Workspace atualizado à mão", "Retrato fica velho", "Rodar o atualizar.py a cada publicação do caderno"],
   ["Aval da Bárbara nas peças com IA", "M4 e F3 rodam sem aval", "Aprovação no card #37"],
@@ -595,9 +595,9 @@ const CAMP = [
 ];
 const TRACK = [["Cadastro (generate_lead)", "LP de SG", "ok", "chega ao GA4"], ["view_item e add_to_cart", "Site e Cardápio Digital", "ok", "chegam ao GA4"], ["begin_checkout e purchase", "Cardápio Digital", "ok", "chegam ao GA4"], ["Compra no Pixel da Meta", "Cardápio Digital", "warn", "não conferido nesta leitura"], ["CAPI", "Pixel do Ogro", "warn", "não conferido nesta leitura"]];
 const DESFALTA = [
-  { n: "Instagram e Facebook", s: "ok", v: "jan a 29/11", t: "Aba Comparativo" },
+  { n: "Instagram e Facebook", s: "ok", v: "jan a 30/11", t: "Aba Comparativo" },
   { n: "Meta Ads", s: "falta", v: "gasto não lido", t: "Ler gasto e resultado por campanha" },
-  { n: "Vendas (Databite)", s: "ok", v: "jan a 29/11", t: "10 unidades medidas, aba Comparativo" },
+  { n: "Vendas (Databite)", s: "ok", v: "jan a 30/11", t: "10 unidades medidas, aba Comparativo" },
   { n: "Site (Google Analytics)", s: "ok", v: "desde 17/11", t: "Aba Comparativo" },
   { n: "Cadastros de SG", s: "parcial", v: "planilha e GA4", t: "Falta cruzar com o gasto" }
 ];
@@ -615,7 +615,7 @@ const METAS = [
   { id: "cpa", area: "Mídia", nome: "Custo por pedido (CPA)", base: "R$ 22", bq: "Araruama", dez: "até R$ 25", q1: "até R$ 22", fmt: "sem", pq: "O OGROSG puxa a margem do 1º pedido para baixo. O CPA precisa caber na margem do 2º." },
   { id: "ritmo", area: "Lançamento SG", nome: "Pedidos por dia na 2ª semana", base: "8,6", bq: "Araruama, caiu de 14 com a mesma verba", dez: "10 ou mais", q1: "—", fmt: "sem", pq: "A segunda leva de criativo entra justamente na 2ª semana, quando o ritmo costuma cair." },
   { id: "ticket", area: "Negócio", nome: "Ticket médio em SG", base: "R$ 97", bq: "Araruama", dez: "R$ 95 ou mais", q1: "R$ 95 ou mais", fmt: "sem", pq: "O mínimo do OGROSG é R$ 90. Se o ticket encosta no mínimo, o cupom está segurando o pedido em vez de puxar." },
-  { id: "seguidores", area: "Instagram", nome: "Novos seguidores por mês", base: "809", bq: "novembro até 28/11, com anúncios; outubro foram 221", dez: "a definir", q1: "sai de dezembro", fmt: "sem", pq: "A base está na aba Comparativo. A meta de dezembro precisa separar o que vem de anúncio do que vem sem anúncio." },
+  { id: "seguidores", area: "Instagram", nome: "Novos seguidores por mês", base: "981", bq: "novembro até 29/11, com anúncios; outubro foram 221", dez: "a definir", q1: "sai de dezembro", fmt: "sem", pq: "A base está na aba Comparativo. A meta de dezembro precisa separar o que vem de anúncio do que vem sem anúncio." },
   { id: "mix", area: "Conteúdo", nome: "Mix do feed", base: "55 / 30 / 15", bq: "vídeo / carrossel / imagem", dez: "55 / 30 / 15", q1: "55 / 30 / 15", fmt: "regra", pq: "Vídeo dá alcance, carrossel dá conversa e salvamento, imagem segura a frequência sem gravação." },
   { id: "dias", area: "Conteúdo", nome: "Sexta, sábado e domingo com feed, stories e TikTok", base: "100%", bq: "regra de 27/11", dez: "100%", q1: "100%", fmt: "regra", pq: "São os dias de venda do delivery. Sexta = Já deu por hoje, sábado = Vida de Ogro, domingo = Domingo do Ogro." },
   { id: "wpp", area: "Base própria", nome: "Disparos de WhatsApp por semana", base: "2", bq: "proposta aprovada em 17/11", dez: "2 (máx. 3)", q1: "2 (máx. 3)", fmt: "regra", pq: "Mais que 3 por semana, a pessoa bloqueia. Nunca segunda nem sábado." },
@@ -750,7 +750,7 @@ function render() {
   $("#lede").innerHTML = sg > 0
     ? `Faltam <b>${sg} dias</b> para a inauguração de São Gonçalo (04/12). O plano está pronto e a maior parte das peças também: o foco agora é <b>teste de oferta e leitura de resultado</b>. ${abertas.length ? `<b>${abertas.length}</b> cards abertos, ${fora.length} fora do board.` : ""}`
     : `São Gonçalo abriu em 04/12. Dezembro é o mês da captação: "Já deu por 2026", burger novo e a recompra de fevereiro já em preparo.`;
-  $("#stamp").textContent = `Atualizado em 30/11/2026 · funil conferido até 25/11 · demandas do GitHub geradas em ${DADOS.gerado_em ? DADOS.gerado_em.split(" ")[0].split("-").reverse().join("/") + " às " + DADOS.gerado_em.split(" ")[1] : "— (dados.json não carregou)"}`;
+  $("#stamp").textContent = `Atualizado em 01/12/2026 · funil conferido até 25/11 · demandas do GitHub geradas em ${DADOS.gerado_em ? DADOS.gerado_em.split(" ")[0].split("-").reverse().join("/") + " às " + DADOS.gerado_em.split(" ")[1] : "— (dados.json não carregou)"}`;
   $("#qlinks").innerHTML = LINKS.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("");
 
   // visão geral
@@ -771,11 +771,11 @@ function render() {
     ["Cards e board (GitHub)", "a cada publicação", DADOS.gerado_em ? fmt(DADOS.gerado_em.slice(0, 10)) : "—", idade === null ? ["bad", "não carregou"] : idade <= 2 ? ["ok", "em dia"] : ["warn", `${idade} dias`]],
     ["Caderno do Victor", "a cada rodada", "27/11", ["ok", "em dia"]],
     ["Leads da LP de SG", "a cada cadastro (planilha)", "—", ["warn", "existe, não ligada aqui"]],
-    ["Instagram e Facebook (Meta Business Suite)", "leitura manual", "30/11", ["ok", "90 dias lidos"]],
+    ["Instagram e Facebook (Meta Business Suite)", "leitura manual", "01/12", ["ok", "janeiro a novembro"]],
     ["Meta Ads (CA7) · gasto", "—", "—", ["muted", "não lido"]],
     ["TikTok", "—", "—", ["muted", "não ligado"]],
-    ["Site (Google Analytics)", "leitura manual", "30/11", ["ok", "desde 17/11"]],
-    ["Vendas (ERP Databite)", "leitura manual", "30/11", ["ok", "set a nov, todos os canais"]]
+    ["Site (Google Analytics)", "leitura manual", "01/12", ["ok", "desde 17/11"]],
+    ["Vendas (ERP Databite)", "leitura manual", "01/12", ["ok", "janeiro a novembro, todos os canais"]]
   ].map(([f, a, u, [c, s]]) => `<tr><td>${f}</td><td>${a}</td><td>${u}</td><td><span class="pill ${c}">${s}</span></td></tr>`).join("");
 
   // inteligência
