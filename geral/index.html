@@ -299,13 +299,13 @@ footer a { color: var(--kraft); }
     <h2>Desempenho</h2>
     <p class="note">Os resultados de redes, vendas e site estão na aba Comparativo. Aqui ficam a verba aprovada, o tracking do lançamento e o que falta em cada fonte.</p>
     <div class="cols">
-      <div class="card"><div class="card-h"><h3>Verba de mídia · 26/11 → 17/12</h3><span class="pill brand">R$ 9.000</span></div><div class="bars" id="verba-bars"></div>
+      <div class="card"><div class="card-h"><h3>Verba de mídia · 26/11 → 17/01</h3><span class="pill brand">R$ 9.000</span></div><div class="bars" id="verba-bars"></div>
         <p class="note">Meta Ads, conta CA7, aprovado pelo Victor em 26/11. Os tetos não podem ser passados. #03 e #05 ficaram em verba diária: a Meta não troca diário por total em campanha já publicada.</p></div>
       <div class="card"><h3>Tracking do lançamento</h3><div class="tw"><table><thead><tr><th>Evento</th><th>Onde</th><th>Situação</th></tr></thead><tbody id="t-track"></tbody></table></div>
         <p class="note">Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/45" target="_blank" rel="noopener">#45</a>. Cadastro e compra chegam ao Google Analytics, que mede desde 17/11. O GTM do site está na versão 6 (a 5 quebra o site).</p></div>
     </div>
     <div class="card"><h3>Campanhas montadas na CA7</h3><div class="tw"><table><thead><tr><th>Bloco</th><th>Período</th><th>Campanha · conjunto</th><th>Público ou objetivo</th><th>Verba</th><th class="n">Gasto</th><th>Resultado</th><th>Status</th></tr></thead><tbody id="t-camp"></tbody></table></div>
-      <p class="note">Lido no Gerenciador em 01/12, 14h: R$ 4.108,81 de R$ 9.000. Black concluída; #01, #02 e #06 no ar; #06.1 sem entregar; #03 e #05 desativadas, para ligar em 04/12. 327 cadastros a R$ 5,67, contra o teto de R$ 3,00 do plano. Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/55" target="_blank" rel="noopener">#55</a>. Anúncio de engajamento usa post de sucesso que já existe no @ogro.steaks. Peça sem o Jimmy ou sem burger do Ogro não vira anúncio.</p></div>
+      <p class="note">Lido no Gerenciador em 01/12, 17h10: R$ 4.209,24 de R$ 9.000. Black concluída; #01, #02 e #06 no ar; #06.1 sem entregar; #03 e #05 ligadas e programadas de 04/12 a 17/01, com o mesmo teto de R$ 3.500. 341 cadastros a R$ 5,60, contra o teto de R$ 3,00 do plano. Card <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/55" target="_blank" rel="noopener">#55</a>. Anúncio de engajamento usa post de sucesso que já existe no @ogro.steaks. Peça sem o Jimmy ou sem burger do Ogro não vira anúncio.</p></div>
     <div class="card"><h3>Instagram, vendas e cardápio</h3>
       <div class="chain" id="desemp-falta"></div></div>
   </section>
@@ -533,7 +533,7 @@ const DATAS = [
   ["2026-12-05", "Vida de Ogro · estreia da série de sábado", "12 episódios até 27/02 · sexta, sábado e domingo nunca sem feed, stories e TikTok", "conteúdo", 5],
   ["2026-12-09", "burger novo + Dia do Profissional da Culinária", "Lançamento do burger novo · post da premiação dos games (TGA1, véspera de 10/12)", "comercial", 10],
   ["2026-12-16", "Vingadores · véspera da estreia", "Combos pra Dividir: \"Seu destino na chapa\"", "cultura pop", 5],
-  ["2026-12-17", "Fim da verba de SG", "#03 e #05 desligam · relatório do 1º ciclo", "operação", 1],
+  ["2026-12-17", "Leitura de SG", "relatório do 1º ciclo da #03 e da #05, que seguem até 17/01", "operação", 1],
   ["2026-12-19", "Duna · sábado", "Quem Fez o Seu em 60 fps: a tempestade de tempero", "cultura pop", 5],
   ["2026-12-24", "Série de bruxos · véspera da estreia (25/12)", "Feitiço sem firula + Golden Ticket · post e WhatsApp", "cultura pop", 5],
   ["2026-12-25", "Natal", "\"Já deu por 2026\" · o Natal de quem sabe o que é bom", "comercial", 10],
@@ -548,14 +548,14 @@ const DATAS = [
 ];
 
 const RADAR = [
-  { tipo: "risco", prio: "alta", tit: "Ligar #03 e #05 em 04/12", ev: "Em 01/12 as duas estão desativadas. Pré-lançamento: 327 cadastros a R$ 5,67 (frio R$ 6,63, morno R$ 2,69). A #06.1 não gastou nada desde 28/11.", acao: "Ativar à mão no dia da inauguração.", dono: "Victor", card: 55 },
+  { tipo: "risco", prio: "alta", tit: "#03 e #05 começam sozinhas em 04/12", ev: "Ligadas em 01/12 e programadas até 17/01. Pré-lançamento: 341 cadastros a R$ 5,60 (frio R$ 6,52, morno R$ 2,69). A #06.1 não gastou nada desde 28/11.", acao: "Conferir a entrega no dia 04/12 e pausar se a abertura atrasar.", dono: "Victor", card: 55 },
   { tipo: "risco", prio: "alta", tit: "Quatro regiões abaixo da meta de novembro", ev: "Copacabana 85%, Macaé 69%, Araruama 77% e Ilha do Governador 88%. Plano e travas na aba Regiões em atenção.", acao: "Confirmar horário, endereço, área e capacidade antes de aprovar verba.", dono: "Igor + Victor", card: 60 },
   { tipo: "gargalo", prio: "alta", tit: "Testar toda oferta antes de ir ao ar", ev: "Regra de processo para cupons e preços do Cardápio Digital.", acao: "Pedido de teste com e sem o mínimo, nome do cupom e limite, com print no card.", dono: "Victor + Igor / Alline", card: 57 },
   { tipo: "risco", prio: "alta", tit: "Cupons de SG ativos e testados antes de 04/12", ev: "OGROSG (20%, mín. R$ 90), OGRO10 (10%, mín. R$ 60) e MCMANIS (brinde, mín. R$ 50) estão definidos desde 20/11, mas a confirmação de que estão ativos e com limite por CPF não está no card.", acao: "Pedido de teste de cada cupom no cardápio de SG, com print no card, até 03/12.", dono: "Igor / Alline", card: 14 },
   { tipo: "gargalo", prio: "media", tit: "Vídeos que ainda faltam no fundo de funil", ev: "F5 tem v1 no Drive desde 25/11, em 9:16 e 4:5, esperando conferência. F10 depende da gravação de 01 a 03/12, F9 das primeiras avaliações e T10 de influenciador.", acao: "Conferir a F5 e travar dia e hora da gravação.", dono: "Victor / Otávio", card: 14 },
   { tipo: "risco", prio: "media", tit: "Transição da Luiza em 04/12", ev: "A Luiza sai no dia da inauguração. Influenciadores de SG, giveaway e rotina social passam para o Victor.", acao: "Handoff no card #5 até 03/12: quem recebeu, quem posta, o que foi pago e por quem.", dono: "Luiza → Victor", card: 5 },
   { tipo: "risco", prio: "media", tit: "burger novo sem receita, foto oficial, preço e cadastro", ev: "O lançamento é 09/12 e o mistério já começa em 30/11.", acao: "Sócios fecham preço, foto oficial e cadastro no Cardápio Digital até 08/12.", dono: "Sócios / Igor", card: 53 },
-  { tipo: "gargalo", prio: "media", tit: "Custo por pedido ainda não entra", ev: "O custo por cadastro foi lido em 01/12 (R$ 5,67). Falta cruzar o gasto com a compra.", acao: "Cruzar a compra do GA4 com a campanha depois de 04/12.", dono: "Victor", card: 58 },
+  { tipo: "gargalo", prio: "media", tit: "Custo por pedido ainda não entra", ev: "O custo por cadastro foi lido em 01/12 (R$ 5,60). Falta cruzar o gasto com a compra.", acao: "Cruzar a compra do GA4 com a campanha depois de 04/12.", dono: "Victor", card: 58 },
   { tipo: "processo", prio: "media", tit: "Cards fora do board", ev: "", acao: "Adicionar ao projeto S7 com status e prioridade (Lei 3).", dono: "Victor", card: null, auto: "fora" },
   { tipo: "risco", prio: "baixa", tit: "Cashback do 1º pedido sem validação técnica", ev: "Trava 04 da auditoria: falta confirmar se o crédito do 1º pedido dispara sozinho para puxar o 2º.", acao: "Rodar um pedido teste com cashback antes de comunicar.", dono: "Sistema / financeiro", card: 14 },
   { tipo: "oportunidade", prio: "media", tit: "Pontos Ogro como motor de recompra de fevereiro", ev: "A regra está pronta no protótipo (R$ 1 = 1 ponto, 100 pontos = R$ 5, até 30% do produto, níveis 5%, 6% e 7,5%).", acao: "Levar a regra à Manu, ao Igor e à Alline. Fevereiro é o mês da recompra.", dono: "Victor", card: 52 },
@@ -563,7 +563,7 @@ const RADAR = [
   { tipo: "oportunidade", prio: "baixa", tit: "Reels de influenciador como anúncio", ev: "O pacote do maior guia gastronômico da região permite usar os Reels como anúncio por 60 dias.", acao: "Subir como anúncio de parceria na #03 de SG quando o Reels sair.", dono: "Victor", card: 5 }
 ];
 const CONSELHO = {
-  leitura: "Novembro recuperou a queda de outubro em vendas e o Instagram cresceu antes mesmo dos anúncios (aba Comparativo). O site e o Cardápio Digital já são medidos no Google Analytics, inclusive a compra, desde 17/11. O custo por cadastro foi lido em 01/12 (R$ 5,67, acima do teto de R$ 3,00). O que falta é o custo por pedido, que ainda não entra aqui. Antes de 04/12: testar os cupons de São Gonçalo, conferir a entrega da campanha de leads e deixar as duas campanhas de abertura prontas. Correção de 30/11: a versão de 27/11 dizia, errado, que as campanhas estavam em rascunho e que a compra não era medida.",
+  leitura: "Novembro recuperou a queda de outubro em vendas e o Instagram cresceu antes mesmo dos anúncios (aba Comparativo). O site e o Cardápio Digital já são medidos no Google Analytics, inclusive a compra, desde 17/11. O custo por cadastro foi lido em 01/12 (R$ 5,60, acima do teto de R$ 3,00). O que falta é o custo por pedido, que ainda não entra aqui. Antes de 04/12: testar os cupons de São Gonçalo, conferir a entrega da campanha de leads e deixar as duas campanhas de abertura prontas. Correção de 30/11: a versão de 27/11 dizia, errado, que as campanhas estavam em rascunho e que a compra não era medida.",
   perguntas: [
     { p: "O OGROSG dá 20% com mínimo de R$ 90, o dobro do teto dos outros cupons. O ticket da Araruama foi R$ 97. O 2º pedido, sem cupom, se paga?", pq: "Se o cupom puxa o ticket só até o mínimo, a margem do 1º pedido cai. A conta só fecha com recompra, e a recompra ainda não é medida (sem CRM, #56).", fonte: "Régua de cupons, seção 08; #29" },
     { p: "O calendário de dez a fev cabe na produção real?", pq: "São 3 meses de feed dia a dia, stories todo dia, TikTok, 34 disparos e 12 episódios de Vida de Ogro. A partir de 04/12, a edição é o Otávio e o resto é o Victor.", fonte: "Seção 08; #41, #49, #50" }
@@ -574,7 +574,7 @@ const CONSELHO = {
     ["Os ganchos que já funcionaram na Araruama (\"mas em outubro, chegou\") são a mesma linha do \"o Ogro chegou\".", 29]
   ],
   mov: [
-    ["Conferir gasto e cadastros da #02 e preparar #03 e #05 para 04/12.", 55],
+    ["Conferir gasto e cadastros da #02 e ver a #03 e a #05 entrarem no ar em 04/12.", 55],
     ["Até 03/12: pedido de teste de OGROSG, OGRO10 e MCMANIS.", 14],
     ["Até 03/12: handoff da Luiza no card dos influenciadores.", 5],
     ["Até 08/12: burger novo com preço, foto e cadastro.", 53]
@@ -604,24 +604,24 @@ const DEP = [
 const ARA = [["R$ 3,7 mil", "investidos"], ["694", "cadastros a R$ 2,46"], ["88", "pedidos no Pixel a R$ 22"], ["R$ 97", "ticket médio"], ["152", "cadastros na pré (7 dias)"], ["14 → 8,6", "pedidos/dia na 2ª semana"]];
 const PREVPEND = [["Custo por cadastro em SG", "Gasto da CA7 por campanha"], ["Pedidos e CPA de SG", "Abertura em 04/12 e gasto da CA7"], ["Seguidores por post", "Leitura por publicação (hoje só por dia)"], ["Recompra", "CRM DataByte"]];
 
-const VERBA = [["SG pré-lançamento", "no ar até 03/12", 2554.05, 3500], ["SG pós-inauguração", "começa em 04/12", 0, 3500], ["Black", "concluída", 970.03, 1000], ["Pós-Black", "no ar até 02/12", 584.73, 1000]]; // gasto lido em 01/12, 14h
+const VERBA = [["SG pré-lançamento", "no ar até 03/12", 2630.20, 3500], ["SG pós-inauguração", "começa em 04/12", 0, 3500], ["Black", "concluída", 970.03, 1000], ["Pós-Black", "no ar até 02/12", 609.01, 1000]]; // gasto lido em 01/12, 17h10
 const CAMP = [
-  ["SG pré-lançamento", "26/11 → 03/12", "#01 Engajamento", "visitas ao perfil do IG", "R$ 1.000 total", "R$ 700,18", "1.677 visitas · R$ 0,42", "Ativa · acaba 03/12"],
-  ["SG pré-lançamento", "26/11 → 03/12", "#02.2 Leads · frio", "cadastro na LP de SG", "R$ 2.500 total (os 2 conjuntos)", "R$ 1.638,71", "247 cadastros · R$ 6,63", "Ativa · acaba 03/12"],
-  ["SG pré-lançamento", "29/11 → 03/12", "#02.1 Leads · morno", "cadastro na LP de SG", "↑ mesma verba", "R$ 215,16", "80 cadastros · R$ 2,69", "Ativa desde 29/11"],
-  ["SG pós-inauguração", "04/12 → 17/12", "#03 Tráfego LP", "frio · descoberta", "R$ 192/dia (teto R$ 2.688)", "R$ 0,00", "ainda não começou", "Desativada · ligar em 04/12"],
-  ["SG pós-inauguração", "04/12 → 17/12", "#05 Tráfego Cardápio Digital", "quente (cadastrou ou começou pedido)", "R$ 57/dia (teto R$ 798)", "R$ 0,00", "ainda não começou", "Desativada · ligar em 04/12"],
+  ["SG pré-lançamento", "26/11 → 03/12", "#01 Engajamento", "visitas ao perfil do IG", "R$ 1.000 total", "R$ 721,58", "1.751 visitas · R$ 0,41", "Ativa · acaba 03/12"],
+  ["SG pré-lançamento", "26/11 → 03/12", "#02.2 Leads · frio", "cadastro na LP de SG", "R$ 2.500 total (os 2 conjuntos)", "R$ 1.688,05", "259 cadastros · R$ 6,52", "Ativa · acaba 03/12"],
+  ["SG pré-lançamento", "29/11 → 03/12", "#02.1 Leads · morno", "cadastro na LP de SG", "↑ mesma verba", "R$ 220,57", "82 cadastros · R$ 2,69", "Ativa desde 29/11"],
+  ["SG pós-inauguração", "04/12 → 17/01", "#03 Tráfego LP", "frio · descoberta", "R$ 60/dia (teto R$ 2.700)", "R$ 0,00", "ainda não começou", "Programada · começa em 04/12"],
+  ["SG pós-inauguração", "04/12 → 17/01", "#05 Tráfego Cardápio Digital", "quente (cadastrou ou começou pedido)", "R$ 17/dia (teto R$ 765)", "R$ 0,00", "ainda não começou", "Programada · começa em 04/12"],
   ["Black", "qui 26/11", "#04.1 Aquecimento", "frio", "R$ 200", "R$ 180,87", "389 visitas à página · R$ 0,46", "Concluída"],
   ["Black", "sex 27/11", "#04.2 Oferta P.C.Q R$ 1", "frio", "R$ 450", "R$ 445,57", "1.450 visitas à página · R$ 0,31", "Concluída"],
   ["Black", "sex 27/11", "#04.3 Remarketing", "morno + quente", "R$ 350", "R$ 343,59", "1.246 visitas à página · R$ 0,28", "Concluída"],
   ["Pós-Black", "28/11 → 02/12", "#06.1 Já pediu", "iniciou pedido ou comprou (30 dias)", "R$ 150", "R$ 0,00", "nenhuma entrega desde 28/11", "Ativa, sem entregar"],
-  ["Pós-Black", "28/11 → 02/12", "#06.2 Clicou", "clicou nos anúncios da Black (30 dias)", "R$ 350", "R$ 244,64", "172 visitas ao perfil · R$ 1,42", "Ativa · acaba 02/12"],
-  ["Pós-Black", "28/11 → 02/12", "#06.3 Assistiu", "assistiu aos vídeos da Black (30 dias)", "R$ 500", "R$ 340,09", "822 visitas ao perfil · R$ 0,41", "Ativa · acaba 02/12"]
+  ["Pós-Black", "28/11 → 02/12", "#06.2 Clicou", "clicou nos anúncios da Black (30 dias)", "R$ 350", "R$ 249,50", "187 visitas ao perfil · R$ 1,33", "Ativa · acaba 02/12"],
+  ["Pós-Black", "28/11 → 02/12", "#06.3 Assistiu", "assistiu aos vídeos da Black (30 dias)", "R$ 500", "R$ 359,51", "853 visitas ao perfil · R$ 0,42", "Ativa · acaba 02/12"]
 ];
 const TRACK = [["Cadastro (generate_lead)", "LP de SG", "ok", "chega ao GA4"], ["view_item e add_to_cart", "Site e Cardápio Digital", "ok", "chegam ao GA4"], ["begin_checkout e purchase", "Cardápio Digital", "ok", "chegam ao GA4"], ["Compra no Pixel da Meta", "Cardápio Digital", "warn", "não conferido nesta leitura"], ["CAPI", "Pixel do Ogro", "warn", "não conferido nesta leitura"]];
 const DESFALTA = [
   { n: "Instagram e Facebook", s: "ok", v: "jan a 30/11", t: "Aba Comparativo" },
-  { n: "Meta Ads", s: "parcial", v: "R$ 4.108,81 até 01/12", t: "Leitura manual, por conjunto" },
+  { n: "Meta Ads", s: "parcial", v: "R$ 4.209,24 até 01/12", t: "Leitura manual, por conjunto" },
   { n: "Vendas (Databite)", s: "ok", v: "jan a 30/11", t: "10 unidades medidas, aba Comparativo" },
   { n: "Site (Google Analytics)", s: "ok", v: "desde 17/11", t: "Aba Comparativo" },
   { n: "Cadastros de SG", s: "parcial", v: "planilha e GA4", t: "Falta cruzar com o gasto" }
@@ -682,7 +682,7 @@ const DIMS = [
   { n: 4, t: "Conteúdo e criativo", txt: "Quadros aprovados até fev/27, régua do topo da pirâmide, voz da Bárbara revisada em todas as copies e revisão de vídeo quadro a quadro.", li: [["", "Lacuna: o vídeo de lançamento do burger novo precisou de 5 versões para ter impacto"], ["feito", "Régua de vídeo: até 25 s, gancho nos 2 primeiros segundos, corte a cada 1 a 2 s"], ["feito", "Jimmy em toda peça, take diferente por peça"]] },
   { n: 3, t: "Medição e aprendizado", txt: "Redes e vendas lidas no ano inteiro e site desde 17/11, tudo na aba Comparativo. Falta custo por resultado, e as leituras são manuais.", li: [["feito", "Comparativo mês a mês de redes, vendas e site"], ["", "Lacuna: gasto da CA7 por campanha e TikTok"], ["prop", "Leitura automática e retro de sexta com o relatório de SG"]] },
   { n: 3, t: "Canal próprio e conversão", txt: "O Cardápio Digital é o destino de tudo e o protótipo resolve os pontos de abandono. Mas o atual não tem cashback nem acompanhamento do pedido.", li: [["", "Lacuna: sem SAC da unidade (#57) e sem CRM (#56)"], ["feito", "Protótipo com acompanhamento do pedido e Pontos Ogro (#52)"], ["prop", "Migração pela Databite (#54)"]] },
-  { n: 2, t: "Mídia paga", txt: "O método é bom (funil por temperatura, só nos 21 bairros, verba com teto), e já roda desde 26/11. Gasto e resultado lidos em 01/12: R$ 4.108,81 de R$ 9.000.", li: [["feito", "Funil SG + Black + Pós-Black montados com público e verba"], ["", "Lacuna: a leitura da CA7 é manual e o custo por pedido ainda não entra"]] },
+  { n: 2, t: "Mídia paga", txt: "O método é bom (funil por temperatura, só nos 21 bairros, verba com teto), e já roda desde 26/11. Gasto e resultado lidos em 01/12: R$ 4.209,24 de R$ 9.000.", li: [["feito", "Funil SG + Black + Pós-Black montados com público e verba"], ["", "Lacuna: a leitura da CA7 é manual e o custo por pedido ainda não entra"]] },
   { n: 2, t: "Processo e vazão", txt: "Muita coisa nasce fora do board, e o teste de oferta não fazia parte do processo.", li: [["", "Lacuna: cards fora do projeto S7 (Lei 3)"], ["prop", "Checklist de teste de oferta antes de qualquer cupom (#57)"], ["prop", "Handoff da Luiza no card até 03/12"]] }
 ];
 
@@ -782,7 +782,7 @@ function render() {
   $("#kpis").innerHTML = [
     kpi("Inauguração SG", sg > 0 ? sg : sg === 0 ? "hoje" : "aberta", sg > 0 ? "dias · sexta, 04/12" : "desde 04/12", "datas", true),
     kpi("Funil SG", `${certas}<small style="font-size:18px">/${totF}</small>`, "peças certas · 25 e 26/11", "producao"),
-    kpi("Verba aprovada", "R$ 9 mil", "26/11 → 17/12 · 46% usada em 01/12", "desempenho"),
+    kpi("Verba aprovada", "R$ 9 mil", "26/11 → 17/01 · 47% usada em 01/12", "desempenho"),
     kpi("Cards abertos", abertas.length || "—", fora.length ? `${fora.length} fora do board` : "do GitHub", "demandas"),
     kpi("Aprovações", APROV.length, "esperando alguém", "aprovacao"),
     kpi("Cupons de SG", "3", "OGROSG · OGRO10 · MCMANIS", "estrategia")
