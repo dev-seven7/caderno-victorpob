@@ -122,9 +122,15 @@ footer{border-top:1px solid var(--line)}
 .sw button[aria-pressed=true]{background:var(--kraft);color:#1a1a1a;border-color:var(--kraft)}
 .sw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .reg{margin-top:22px}
-.reg .r{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.reg .r{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em 6.5em 6.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .reg .b{height:14px;background:var(--red2)}
-.reg .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.reg .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reg .m{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reg .hd{font-size:13px;color:var(--mute);font-weight:700;border-bottom:0;padding-top:12px}
+.reg .tot{font-weight:800;border-top:2px solid var(--kraft);border-bottom:0}
+.adtot{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 4px}
+.adtot div{font-family:Anton,sans-serif;font-size:clamp(26px,3vw,36px);line-height:1}
+.adtot span{display:block;font-family:Archivo,sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
 .reg small{display:block;color:var(--mute);font-size:13px}
 .reg .grp{margin-top:18px;padding-bottom:6px;border-bottom:2px solid var(--kraft)}
 .reg .grp b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--kraft);margin-right:10px}
@@ -134,7 +140,7 @@ footer{border-top:1px solid var(--line)}
  .arc{grid-template-columns:minmax(0,1fr)}
  .step,.step:nth-child(n){width:100%;clip-path:none;grid-template-columns:minmax(0,1fr);padding:16px}
  .tl{grid-template-columns:max-content minmax(0,1fr)}.tl .tg{grid-column:2;justify-self:start;margin-bottom:8px}
- .split div span{display:none}.reg .r{grid-template-columns:8em minmax(0,1fr) 3em}.cmp{font-size:13px}.refs img{height:160px}
+ .split div span{display:none}.reg .r{grid-template-columns:minmax(0,1fr) 2.6em 5.6em 5.6em;gap:8px;font-size:14px}.reg .b{display:none}.cmp{font-size:13px}.refs img{height:160px}
 }
 @media(prefers-reduced-motion:no-preference){.tagk{animation:sw 3.2s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(-1deg)}}}
 </style>
@@ -171,8 +177,8 @@ footer{border-top:1px solid var(--line)}
  <span class="k" style="color:#f6dcb0">A mesma verba da Farm Frites, três caminhos</span>
  <h2 style="margin-top:6px">Três propostas para levar ao parceiro</h2>
  <div class="opts">
-  <article class="opt"><span class="lt">A</span><h3>Batata de presente</h3><div class="eqs">Ogro Bells + batata grátis · 10 a 20/12</div><p>O cliente pede o Bells e ganha a batata Farm Frites no lacre de presente. É a mais forte em narrativa.</p><div class="mini" id="mA"></div><div class="best"><b>Melhor se</b> a Farm Frites pagar em batata.</div></article>
-  <article class="opt"><span class="lt">B</span><h3>Combo de Natal</h3><div class="eqs">Combo Bells + batata Farm Frites · dezembro todo</div><p>Sem brinde: o combo é vendido, a batata entra no preço e a marca dela vai no nome do combo nos três canais. A verba vai quase toda para anúncio.</p><div class="mini" id="mB"></div><div class="best"><b>Melhor se</b> a verba vier em dinheiro e a Farm Frites quiser a marca no cardápio.</div></article>
+  <article class="opt"><span class="lt">A</span><h3>Batata de presente</h3><div class="eqs">Ogro Bells + batata grátis · 10 a 20/12</div><p>O cliente pede o Bells e ganha a batata Farm Frites no lacre de presente. É a mais forte em narrativa. Anúncios nas 14 lojas com 32% da verba.</p><div class="mini" id="mA"></div><div class="best"><b>Melhor se</b> a Farm Frites pagar em batata.</div></article>
+  <article class="opt"><span class="lt">B</span><h3>Combo de Natal</h3><div class="eqs">Combo Bells + batata Farm Frites · dezembro todo</div><p>Sem brinde: o combo é vendido, a batata entra no preço e a marca dela vai no nome do combo nos três canais. Anúncios nas 14 lojas com 60% da verba.</p><div class="mini" id="mB"></div><div class="best"><b>Melhor se</b> a verba vier em dinheiro e a Farm Frites quiser a marca no cardápio.</div></article>
   <article class="opt rec"><span class="lt">C</span><h3>Tudo em Meta Ads nas regiões</h3><div class="eqs">85% em anúncios nas lojas que mais precisam</div><p>O combo da B é a oferta dos anúncios nas 14 lojas. Quem fechou novembro abaixo da meta recebe o reforço, e as outras seguem com verba de manutenção.</p><div class="mini" id="mC"></div><div class="best"><b>Melhor se</b> a prioridade for venda nas lojas que estão abaixo da meta.</div></article>
  </div>
  <div class="scroll"><table class="cmp">
@@ -180,7 +186,8 @@ footer{border-top:1px solid var(--line)}
   <tbody>
    <tr><td>O cliente recebe</td><td>batata grátis com o Bells</td><td>combo Bells + batata</td><td>combo Bells + batata, no anúncio da sua loja</td></tr>
    <tr><td>Custo por pedido</td><td>a batata, paga pela verba</td><td>nenhum: o cliente paga o combo</td><td>nenhum</td></tr>
-   <tr><td>Verba em anúncio</td><td>32%</td><td>60%</td><td>85%</td></tr>
+   <tr><td>Verba em anúncio</td><td>32% · R$ 3.200 a R$ 4.800</td><td>60% · R$ 6.000 a R$ 9.000</td><td>85% · R$ 8.500 a R$ 12.750</td></tr>
+   <tr><td>Lojas com anúncio</td><td>as 14, mais nas que precisam</td><td>as 14, mais nas que precisam</td><td>as 14, mais nas que precisam</td></tr>
    <tr><td>Gente nova</td><td>média</td><td>alta</td><td>a mais alta, nas lojas certas</td></tr>
    <tr><td>Farm Frites ganha</td><td>marca no lacre de até 1.200 pedidos</td><td>marca no nome do combo, nos três canais</td><td>marca nos anúncios das 14 lojas</td></tr>
    <tr><td>Risco</td><td>loja esquecer a batata</td><td>combo caro demais e não vender</td><td>loja sem capacidade ou fechada</td></tr>
@@ -191,7 +198,7 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" id="anuncios"><div class="wrap">
  <h2>Funil de anúncios</h2>
- <p class="mute" style="margin-top:-8px">Vale para as três propostas. Na B e na C, as etapas 2 e 3 mostram o combo Bells + batata; na C, o funil roda separado em cada região.</p>
+ <p class="mute" style="margin-top:-8px">Vale para as três propostas e roda nas 14 lojas, com mais verba onde faltou venda. Na A, as etapas 2 e 3 mostram o Bells com batata de presente; na B e na C, o combo Bells + batata.</p>
  <div class="fun">
   <div class="step"><div><span class="k">1 · Topo · engajamento</span><h3>Posts que já deram certo no @ogro.steaks</h3><p>Anúncio com a própria publicação, para gente nova no Rio de Janeiro. Inclui o post do Amigo Ogro.</p></div><span class="pc">topo</span></div>
   <div class="step"><div><span class="k">2 · Meio · remarketing</span><h3>Quem engajou vê o Bells com batata</h3><p>Jimmy entregando o presente: “vem com batata, de presente”.</p></div><span class="pc">meio</span></div>
@@ -245,7 +252,7 @@ footer{border-top:1px solid var(--line)}
  <div class="split" id="split" role="img" aria-label="Divisão da verba da proposta escolhida"></div>
  <div class="legend" id="leg"></div>
  <div class="reg" id="reg"></div>
- <p class="small" style="margin-top:12px">As porcentagens valem para o cenário menor e para o maior. Os valores em reais estão no card interno. Na C, cada região roda o mesmo funil de 3 etapas, com conjunto próprio e anúncio só com a loja aberta.</p>
+ <p class="small" style="margin-top:12px">Valores para uma verba total de R$ 10 mil e de R$ 15 mil. Cada loja roda o funil de 3 etapas no raio de entrega, com anúncio só com a loja aberta. A divisão entre as lojas é a mesma nas três propostas; muda só o total que vai para anúncio.</p>
 </div></section>
 
 <section class="band ff"><div class="wrap three">
@@ -293,21 +300,24 @@ const P={
  B:[["Funil de anúncios",60,"#B22222","#fff"],["Kits Amigo Ogro",12,"#8B1A1A","#fff"],["Criativos do combo",10,"#C4A46C","#1a1a1a"],["Kit influs",8,"#3a322c","#fff"],["Natal da Firma",5,"#5b3d24","#fff"],["Embalagem co-marca",5,"#6b625a","#fff"]],
  C:[["Meta Ads por região",85,"#B22222","#fff"],["Criativos por região",10,"#C4A46C","#1a1a1a"],["Co-marca nas peças",5,"#6b625a","#fff"]]
 };
+const ADS={A:32,B:60,C:85};
 const R=[
- ["Reforço · 48% dos anúncios","As 4 que fecharam novembro abaixo da meta: mais verba e as 3 etapas do funil",[
+ ["Reforço · 48% dos anúncios","As 4 que fecharam novembro abaixo da meta",[
   ["Macaé","69% da meta · a pior da rede",14],["Copacabana","85% da meta · a maior em valor",14],["Araruama","77% da meta · verão chegando",12],["Ilha do Governador","88% da meta",8]]],
- ["Atenção · 22%","Perto da meta e a loja nova: funil completo, verba média",[
+ ["Atenção · 22%","Perto da meta e a loja nova",[
   ["São Gonçalo","pós-inauguração, base nova",10],["Botafogo","perto da meta",6],["Região Oceânica","perto da meta",6]]],
- ["Manutenção · 30%","As 7 acima da meta: o combo no ar para quem já conhece, sem deixar cair no Natal",[
+ ["Manutenção · 30%","As 7 acima da meta: sem deixar cair no Natal",[
   ["Recreio","acima da meta, crescendo",5],["Barra da Tijuca","acima da meta, crescendo",5],["Niterói II","acima da meta",4],["Tijuca","acima da meta",4],["Vista Alegre","acima da meta",4],["Lapa","acima da meta",4],["Barra Olímpica","acima da meta",4]]]
 ];
+const brl=v=>'R$ '+(Number.isInteger(v)?v.toLocaleString('pt-BR'):v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}));
 const mini=k=>P[k].map(v=>`<div style="width:${v[1]}%;background:${v[2]}"></div>`).join('');
 ['A','B','C'].forEach(k=>{document.getElementById('m'+k).innerHTML=mini(k)});
 const show=k=>{
  const V=P[k];
  document.getElementById('split').innerHTML=V.map(v=>`<div style="width:${v[1]}%;background:${v[2]};color:${v[3]}">${v[1]}%<span>&nbsp;${v[1]>=30?v[0]:''}</span></div>`).join('');
  document.getElementById('leg').innerHTML=V.map(v=>`<span><i style="background:${v[2]}"></i>${v[0]} · ${v[1]}%</span>`).join('');
- document.getElementById('reg').innerHTML=k==='C'?'<h3 style="margin-bottom:4px">Como os 85% de anúncio se dividem nas 14 lojas</h3>'+R.map(g=>`<div class="grp"><b>${g[0]}</b><span>${g[1]}</span></div>`+g[2].map(r=>`<div class="r"><div>${r[0]}<small>${r[1]}</small></div><div class="b" style="width:${r[2]/14*100}%"></div><div class="n">${r[2]}%</div></div>`).join('')).join(''):'';
+ const a10=100*ADS[k],a15=150*ADS[k];
+ document.getElementById('reg').innerHTML=`<h3 style="margin-bottom:6px">Anúncios nas 14 lojas · proposta ${k}</h3><div class="adtot"><div>${brl(a10)}<span>${ADS[k]}% de R$ 10 mil</span></div><div>${brl(a15)}<span>${ADS[k]}% de R$ 15 mil</span></div></div>`+R.map(g=>`<div class="grp"><b>${g[0]}</b><span>${g[1]}</span></div><div class="r hd"><div>Loja</div><div class="b" style="height:0"></div><div class="n">%</div><div class="m">R$ 10 mil</div><div class="m">R$ 15 mil</div></div>`+g[2].map(r=>`<div class="r"><div>${r[0]}<small>${r[1]}</small></div><div class="b" style="width:${r[2]/14*100}%"></div><div class="n">${r[2]}%</div><div class="m">${brl(a10*r[2]/100)}</div><div class="m">${brl(a15*r[2]/100)}</div></div>`).join('')).join('')+`<div class="r tot"><div>Total · 14 lojas</div><div class="b" style="height:0"></div><div class="n">100%</div><div class="m">${brl(a10)}</div><div class="m">${brl(a15)}</div></div>`;
  ['A','B','C'].forEach(x=>document.getElementById('b'+x).setAttribute('aria-pressed',x===k));
 };
 ['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
