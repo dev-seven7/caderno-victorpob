@@ -102,12 +102,36 @@ nav a:hover,nav a:focus-visible{color:var(--kraft)}
 .refs figure{margin:0}
 .refs figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 footer{border-top:1px solid var(--line)}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.gift{min-height:320px}.why,.acts,.three{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.opt{background:#00000033;border:2px solid #fff3;padding:20px;display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-color:var(--kraft)}
+.opt .lt{font-family:Anton,sans-serif;font-size:56px;line-height:.9;color:var(--kraft)}
+.opt h3{margin:0}
+.opt .eqs{font-weight:800;font-size:15px;background:#0000003d;padding:8px 10px}
+.opt p{font-size:15px;margin:0;color:#f6e6e6}
+.opt .mini{display:flex;height:12px;margin-top:4px}
+.opt .best{margin-top:auto;padding-top:10px;border-top:1px solid #fff4;font-size:14px}
+.opt .best b{color:var(--kraft)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:26px}
+.cmp th,.cmp td{text-align:left;padding:9px 8px;border-bottom:1px solid #fff3;vertical-align:top}
+.cmp th{font-weight:600;color:#f6dcb0}
+.cmp td:first-child{color:#f6dcb0;font-weight:600;white-space:nowrap}
+.verdict{margin-top:20px;background:var(--kraft);color:#1a1a1a;padding:14px 18px;font-size:17px;max-width:none}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sw button{font:inherit;font-weight:800;font-size:15px;min-height:44px;padding:8px 16px;background:var(--bg2);color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--kraft);color:#1a1a1a;border-color:var(--kraft)}
+.sw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.reg{margin-top:22px}
+.reg .r{display:grid;grid-template-columns:11em minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.reg .b{height:14px;background:var(--red2)}
+.reg .n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.reg small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.gift{min-height:320px}.why,.acts,.three{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .arc{grid-template-columns:minmax(0,1fr)}
  .step,.step:nth-child(n){width:100%;clip-path:none;grid-template-columns:minmax(0,1fr);padding:16px}
  .tl{grid-template-columns:max-content minmax(0,1fr)}.tl .tg{grid-column:2;justify-self:start;margin-bottom:8px}
- .split div span{display:none}.refs img{height:160px}
+ .split div span{display:none}.reg .r{grid-template-columns:8em minmax(0,1fr) 3em}.cmp{font-size:13px}.refs img{height:160px}
 }
 @media(prefers-reduced-motion:no-preference){.tagk{animation:sw 3.2s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(-1deg)}}}
 </style>
@@ -123,12 +147,12 @@ footer{border-top:1px solid var(--line)}
  </div>
  <div class="gift">
   <img src="bells-batata.jpg" alt="Ogro Bells com muçarela de búfala, tomate e maionese da casa, ao lado de uma porção de batata frita">
-  <div class="tagk"><b>Pra você, de um ogro.</b><span>Ogro Bells + batata Farm Frites · 10 a 20/12</span></div>
+  <div class="tagk"><b>Pra você, de um ogro.</b><span>Ogro Bells + batata Farm Frites · 3 propostas</span></div>
  </div>
 </header>
 
 <nav aria-label="Seções"><div class="wrap">
- <a href="#arco">Arco</a><a href="#proposta">Proposta Farm Frites</a><a href="#anuncios">Funil de anúncios</a><a href="#acoes">Ações</a><a href="#mes">O mês</a><a href="#cupons">Cupons e influs</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="../">Caderno</a>
+ <a href="#arco">Arco</a><a href="#proposta">Propostas A, B e C</a><a href="#anuncios">Funil de anúncios</a><a href="#acoes">Ações</a><a href="#mes">O mês</a><a href="#cupons">Cupons e influs</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="../">Caderno</a>
 </div></nav>
 
 <section class="band" id="arco"><div class="wrap">
@@ -141,28 +165,34 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band deal" id="proposta"><div class="wrap">
- <span class="k" style="color:#f6dcb0">A proposta para a Farm Frites</span>
- <h2 style="margin-top:6px">Bells com batata de presente</h2>
- <div class="eq" aria-label="Ogro Bells mais batata Farm Frites é igual a presente de Natal">
-  <div class="it"><b>Ogro Bells</b><span>mesmo preço</span></div>
-  <span class="op">+</span>
-  <div class="it"><b>Batata</b><span>Farm Frites, de presente</span></div>
-  <span class="op">=</span>
-  <div class="it g"><b>Presente</b><span>10 a 20/12 · CD, iFood, 99Food</span></div>
+ <span class="k" style="color:#f6dcb0">A mesma verba da Farm Frites, três caminhos</span>
+ <h2 style="margin-top:6px">Três propostas para levar ao parceiro</h2>
+ <div class="opts">
+  <article class="opt"><span class="lt">A</span><h3>Batata de presente</h3><div class="eqs">Ogro Bells + batata grátis · 10 a 20/12</div><p>O cliente pede o Bells e ganha a batata Farm Frites no lacre de presente. É a mais forte em narrativa.</p><div class="mini" id="mA"></div><div class="best"><b>Melhor se</b> a Farm Frites pagar em batata.</div></article>
+  <article class="opt"><span class="lt">B</span><h3>Combo de Natal</h3><div class="eqs">Combo Bells + batata Farm Frites · dezembro todo</div><p>Sem brinde: o combo é vendido, a batata entra no preço e a marca dela vai no nome do combo nos três canais. A verba vai quase toda para anúncio.</p><div class="mini" id="mB"></div><div class="best"><b>Melhor se</b> a verba vier em dinheiro e a Farm Frites quiser a marca no cardápio.</div></article>
+  <article class="opt rec"><span class="lt">C</span><h3>Tudo em Meta Ads nas regiões</h3><div class="eqs">85% em anúncios nas lojas que mais precisam</div><p>O combo da B é a oferta dos anúncios. A verba recupera Macaé, Copacabana, Araruama e Ilha, que fecharam novembro abaixo da meta.</p><div class="mini" id="mC"></div><div class="best"><b>Melhor se</b> a prioridade for venda nas lojas que estão abaixo da meta.</div></article>
  </div>
- <div class="why">
-  <div><b>Presente, não desconto</b><span>Vale mais pro cliente e não ensina a esperar promoção.</span></div>
-  <div><b>Quem paga é o parceiro</b><span>A verba de contrato vira batata na casa do cliente, com a marca dele no lacre.</span></div>
-  <div><b>Dá pra provar</b><span>O Bells vende sem brinde desde 01/12. De 10 a 20/12 aparece o efeito real.</span></div>
- </div>
+ <div class="scroll"><table class="cmp">
+  <thead><tr><th></th><th>A · Presente</th><th>B · Combo</th><th>C · Regiões</th></tr></thead>
+  <tbody>
+   <tr><td>O cliente recebe</td><td>batata grátis com o Bells</td><td>combo Bells + batata</td><td>combo Bells + batata, no anúncio da sua região</td></tr>
+   <tr><td>Custo por pedido</td><td>a batata, paga pela verba</td><td>nenhum: o cliente paga o combo</td><td>nenhum</td></tr>
+   <tr><td>Verba em anúncio</td><td>32%</td><td>60%</td><td>85%</td></tr>
+   <tr><td>Gente nova</td><td>média</td><td>alta</td><td>a mais alta, nas lojas certas</td></tr>
+   <tr><td>Farm Frites ganha</td><td>marca no lacre de até 1.200 pedidos</td><td>marca no nome do combo, nos três canais</td><td>marca nos anúncios de 6 regiões</td></tr>
+   <tr><td>Risco</td><td>loja esquecer a batata</td><td>combo caro demais e não vender</td><td>loja sem capacidade ou fechada</td></tr>
+  </tbody>
+ </table></div>
+ <p class="verdict"><b>Nossa recomendação:</b> se a verba vier em produto, A. Se vier em dinheiro, C com o combo da B como oferta: a verba vira venda onde faltou em novembro, e o parceiro aparece em todos os anúncios.</p>
 </div></section>
 
 <section class="band" id="anuncios"><div class="wrap">
  <h2>Funil de anúncios</h2>
+ <p class="mute" style="margin-top:-8px">Vale para as três propostas. Na B e na C, as etapas 2 e 3 mostram o combo Bells + batata; na C, o funil roda separado em cada região.</p>
  <div class="fun">
-  <div class="step"><div><span class="k">1 · Topo · engajamento</span><h3>Posts que já deram certo no @ogro.steaks</h3><p>Anúncio com a própria publicação, para gente nova no Rio de Janeiro. Inclui o post do Amigo Ogro.</p></div><span class="pc">8%</span></div>
-  <div class="step"><div><span class="k">2 · Meio · remarketing</span><h3>Quem engajou vê o Bells com batata</h3><p>Jimmy entregando o presente: “vem com batata, de presente”.</p></div><span class="pc">10%</span></div>
-  <div class="step"><div><span class="k">3 · Fundo · pedido</span><h3>Pede o Bells, a batata vai junto</h3><p>Quem visitou o cardápio ou parece comprador. Venda no Cardápio Digital.</p></div><span class="pc">14%</span></div>
+  <div class="step"><div><span class="k">1 · Topo · engajamento</span><h3>Posts que já deram certo no @ogro.steaks</h3><p>Anúncio com a própria publicação, para gente nova no Rio de Janeiro. Inclui o post do Amigo Ogro.</p></div><span class="pc">topo</span></div>
+  <div class="step"><div><span class="k">2 · Meio · remarketing</span><h3>Quem engajou vê o Bells com batata</h3><p>Jimmy entregando o presente: “vem com batata, de presente”.</p></div><span class="pc">meio</span></div>
+  <div class="step"><div><span class="k">3 · Fundo · pedido</span><h3>Pede o Bells, a batata vai junto</h3><p>Quem visitou o cardápio ou parece comprador. Venda no Cardápio Digital.</p></div><span class="pc">fundo</span></div>
  </div>
  <p class="loop">↺ As fotos do lacre que os clientes postam viram post do perfil, e o post volta para o topo do funil.</p>
 </div></section>
@@ -203,16 +233,22 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band" id="verba"><div class="wrap">
- <h2>Para onde vai a verba da Farm Frites</h2>
- <div class="split" id="split" role="img" aria-label="Divisão da verba: batata 36%, funil de anúncios 32%, kits Amigo Ogro 11%, Natal da Firma 10%, lacre 6%, kit influs 5%"></div>
+ <h2>Para onde vai a verba</h2>
+ <div class="sw" role="group" aria-label="Escolha a proposta">
+  <button type="button" id="bA" aria-pressed="false">A · Presente</button>
+  <button type="button" id="bB" aria-pressed="false">B · Combo</button>
+  <button type="button" id="bC" aria-pressed="true">C · Regiões</button>
+ </div>
+ <div class="split" id="split" role="img" aria-label="Divisão da verba da proposta escolhida"></div>
  <div class="legend" id="leg"></div>
- <p class="small" style="margin-top:12px">O mesmo desenho vale para o cenário menor e para o maior. Os valores em reais estão no card interno, até a Alline confirmar o custo da porção.</p>
+ <div class="reg" id="reg"></div>
+ <p class="small" style="margin-top:12px">As porcentagens valem para o cenário menor e para o maior. Os valores em reais estão no card interno. Na C, cada região roda o mesmo funil de 3 etapas, com conjunto próprio e anúncio só com a loja aberta.</p>
 </div></section>
 
 <section class="band ff"><div class="wrap three">
- <div><h3>A Farm Frites ganha</h3><ul><li>Marca no lacre de 800 a 1.200 pedidos</li><li>Presença nos anúncios, nos stories e no kit dos influenciadores</li><li>Relatório com o efeito real nas vendas</li></ul></div>
- <div><h3>Perguntar à Farm Frites</h3><ul><li>A verba vem em dinheiro, produto ou mídia?</li><li>Aprovam a marca deles no lacre?</li></ul></div>
- <div><h3>Perguntar à Alline</h3><ul><li>Qual o custo da porção?</li><li>Tem estoque nas lojas até 09/12?</li><li>Dá para cadastrar o Bells com batata sem mudar o preço?</li></ul></div>
+ <div><h3>A Farm Frites ganha</h3><ul><li>A: marca no lacre de até 1.200 pedidos · B: no nome do combo · C: em todos os anúncios</li><li>Presença nos anúncios, nos stories e no kit dos influenciadores</li><li>Relatório com o efeito real nas vendas</li></ul></div>
+ <div><h3>Perguntar à Farm Frites</h3><ul><li>A verba vem em dinheiro, produto ou mídia?</li><li>Aprovam a marca deles no lacre, no combo e nos anúncios?</li><li>Dão a batata do combo com bonificação?</li></ul></div>
+ <div><h3>Perguntar à Alline</h3><ul><li>Qual o custo da porção?</li><li>Tem estoque nas lojas até 09/12?</li><li>Qual o preço do combo Bells + batata nos três canais?</li></ul></div>
 </div></section>
 
 <section class="band" id="referencias"><div class="wrap">
@@ -236,7 +272,7 @@ const T=[
  ["desde 04/12","Tráfego pós-inauguração de SG","LP e Cardápio Digital de SG","No ar",0],
  ["até 07/12","Zona Sul 360 · Copacabana","junto com a Øliver's","Em fechamento",0],
  ["2ª semana","Gravação com Jimmy e Igor","dezembro e janeiro + especial de Natal","Decidir agenda",0],
- ["10 a 20/12","Bells com batata de presente + funil de anúncios","Farm Frites","Proposta",1],
+ ["10 a 31/12","Farm Frites: proposta A, B ou C + funil de anúncios","A: presente de 10 a 20/12 · B e C: dezembro todo","Proposta",1],
  ["10 a 20/12","O Sino do Ogro","stories todo dia","Proposta",1],
  ["10 a 23/12","Natal da Firma + Regiões em atenção","Zona Sul e unidades abaixo da meta","Proposta",1],
  ["11 a 23/12","Amigo Ogro","entregas de 21 a 23/12","Proposta",1],
@@ -249,9 +285,23 @@ const C=[["OGROSG","20% · SG"],["OGRO10","impressos SG"],["MCMANIS","LP de SG"]
 document.getElementById('cup').innerHTML=C.map(c=>`<span class="chip"><b>${c[0]}</b> ${c[1]}</span>`).join('');
 const E=["Giveaway de SG","Panfleto nos pedidos da Øliver's e da Temakeria","Vida de Ogro aos sábados","TikTok do Ogro","2 disparos de WhatsApp por semana"];
 document.getElementById('ext').innerHTML=E.map(e=>`<span class="chip">${e}</span>`).join('');
-const V=[["Batata de presente",36,"#C4A46C","#1a1a1a"],["Funil de anúncios",32,"#B22222","#fff"],["Kits Amigo Ogro",11,"#8B1A1A","#fff"],["Natal da Firma",10,"#5b3d24","#fff"],["Lacre",6,"#6b625a","#fff"],["Kit influs",5,"#3a322c","#fff"]];
-document.getElementById('split').innerHTML=V.map(v=>`<div style="width:${v[1]}%;background:${v[2]};color:${v[3]}">${v[1]}%<span>&nbsp;${v[1]>=30?v[0]:''}</span></div>`).join('');
-document.getElementById('leg').innerHTML=V.map(v=>`<span><i style="background:${v[2]}"></i>${v[0]} · ${v[1]}%</span>`).join('');
+const P={
+ A:[["Batata de presente",36,"#C4A46C","#1a1a1a"],["Funil de anúncios",32,"#B22222","#fff"],["Kits Amigo Ogro",11,"#8B1A1A","#fff"],["Natal da Firma",10,"#5b3d24","#fff"],["Lacre",6,"#6b625a","#fff"],["Kit influs",5,"#3a322c","#fff"]],
+ B:[["Funil de anúncios",60,"#B22222","#fff"],["Kits Amigo Ogro",12,"#8B1A1A","#fff"],["Criativos do combo",10,"#C4A46C","#1a1a1a"],["Kit influs",8,"#3a322c","#fff"],["Natal da Firma",5,"#5b3d24","#fff"],["Embalagem co-marca",5,"#6b625a","#fff"]],
+ C:[["Meta Ads por região",85,"#B22222","#fff"],["Criativos por região",10,"#C4A46C","#1a1a1a"],["Co-marca nas peças",5,"#6b625a","#fff"]]
+};
+const R=[["Copacabana","85% da meta · a maior em valor",25],["Macaé","69% da meta · a pior da rede",25],["Araruama","77% da meta · verão chegando",20],["Ilha do Governador","88% da meta",10],["Botafogo e Região Oceânica","ficaram perto da meta",10],["São Gonçalo","reforço pós-inauguração",10]];
+const mini=k=>P[k].map(v=>`<div style="width:${v[1]}%;background:${v[2]}"></div>`).join('');
+['A','B','C'].forEach(k=>{document.getElementById('m'+k).innerHTML=mini(k)});
+const show=k=>{
+ const V=P[k];
+ document.getElementById('split').innerHTML=V.map(v=>`<div style="width:${v[1]}%;background:${v[2]};color:${v[3]}">${v[1]}%<span>&nbsp;${v[1]>=30?v[0]:''}</span></div>`).join('');
+ document.getElementById('leg').innerHTML=V.map(v=>`<span><i style="background:${v[2]}"></i>${v[0]} · ${v[1]}%</span>`).join('');
+ document.getElementById('reg').innerHTML=k==='C'?'<h3 style="margin-bottom:8px">Como os 85% de anúncio se dividem</h3>'+R.map(r=>`<div class="r"><div>${r[0]}<small>${r[1]}</small></div><div class="b" style="width:${r[2]/25*100}%"></div><div class="n">${r[2]}%</div></div>`).join(''):'';
+ ['A','B','C'].forEach(x=>document.getElementById('b'+x).setAttribute('aria-pressed',x===k));
+};
+['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
+show('C');
 }
 </script>
 </body>
