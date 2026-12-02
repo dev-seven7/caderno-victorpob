@@ -8,431 +8,250 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE  work: a campanha-mãe de dezembro explicada para a reunião de marcas, a decisão primeiro
-   IDEA   a árvore de Natal do Ogro: cada galho é uma frente pendurada na mesma narrativa
-   PICTURE foto real do Ogro Bells com batata; a árvore e o volante das 4 estratégias
-   COLOUR concreto preto quente fixo, vermelho Ogro #8B1A1A, kraft #C4A46C, pinheiro só na árvore
-   TYPE   Anton nos títulos, Archivo no texto (brand book)
-   LAYOUT foto cheia com título no canto; lógica em 4 blocos; árvore + arco; volante; estratégias a fundo; empilha abaixo de 600px */
-:root{color-scheme:dark;--bg:#141110;--bg2:#1d1916;--ink:#f3eee8;--mute:#b9b0a6;--red:#8B1A1A;--red2:#B22222;--kraft:#C4A46C;--pine:#1f4a35;--pine2:#2a6247;--line:#3a322c}
+/* VOICE  occasion-work: uma proposta para o Mathias entender em 1 minuto, pouco texto, muita forma
+   IDEA   a etiqueta de presente: Ogro Bells + batata embrulhados como presente de Natal
+   PICTURE foto real do Bells com batata como o presente; o funil de anúncios em 3 degraus
+   COLOUR concreto preto quente, vermelho Ogro #8B1A1A em faixas cheias, kraft #C4A46C como etiqueta, off-white
+   TYPE   Anton gigante nos títulos e números, Archivo curto no texto
+   LAYOUT foto + etiqueta no topo; faixas horizontais curtas; tudo em blocos de 1 linha; empilha no celular */
+:root{color-scheme:dark;--bg:#141110;--bg2:#1d1916;--ink:#f3eee8;--mute:#b9b0a6;--red:#8B1A1A;--red2:#B22222;--kraft:#C4A46C;--line:#3a322c}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(46px,8vw,96px)}
-h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
-h3{font-size:26px}
-h4{margin:14px 0 4px;font-size:15px;color:var(--kraft)}
-p{margin:0 0 12px;max-width:70ch}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(52px,9vw,112px)}
+h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:18px}
+h3{font-size:clamp(22px,2.4vw,28px)}
+p{margin:0 0 10px;max-width:60ch}
 a{color:var(--kraft)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
 .mute{color:var(--mute)}
 .small{font-size:14px;color:var(--mute)}
+.k{font-size:13px;font-weight:800;color:var(--kraft)}
 nav{position:sticky;top:0;z-index:5;background:#0e0c0bf0;border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:14px 12px;min-height:44px}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:13px 12px;min-height:44px}
 nav a:hover,nav a:focus-visible{color:var(--kraft)}
-.hero{position:relative;min-height:min(86svh,760px);display:grid;align-items:end;background:#000}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d 0%,#000a 38%,#0000 70%),linear-gradient(0deg,#000e 0%,#0000 45%)}
-.hero .in{position:relative;z-index:1;width:100%}
-.logo{width:clamp(150px,18vw,210px);margin-bottom:18px}
-.hero h1 span{display:block;color:var(--kraft);font-size:.42em;margin-top:8px}
-.hero .lead{max-width:58ch;margin-top:16px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:24px;border-top:2px solid var(--kraft);max-width:860px}
-.figs div{padding:12px 16px 4px 0}
-.figs b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,3vw,34px);white-space:nowrap}
-.figs span{font-size:14px;color:#ddd}
-.ask{background:var(--red)}
-.ask p{font-size:19px;max-width:84ch;margin:0}
-.logic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:8px}
-.logic div{border-top:3px solid var(--kraft);padding-top:12px}
-.logic b{display:block;font-size:18px;margin-bottom:6px}
-.logic p{font-size:15px;margin:0}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.tree{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
-.star{background:var(--kraft);color:#1a1a1a;font-family:Anton,sans-serif;font-size:22px;padding:8px 18px;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)}
-.tier{background:var(--pine);clip-path:polygon(10% 0,90% 0,100% 100%,0 100%);padding:14px 12% 12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.tier .o{background:var(--bg);border:1px solid #ffffff22;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600}
-.tier .o.p{border-color:var(--kraft);color:var(--kraft)}
-.tier .o.r{background:var(--red)}
-.trunk{background:#5b3d24;color:#f3e6d4;font-weight:600;font-size:14px;padding:8px 18px;text-align:center}
-.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:14px;color:var(--mute)}
-.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--bg);border:1px solid #fff5}
-.key i.p{border-color:var(--kraft)}
-.key i.r{background:var(--red);border-color:var(--red)}
-.arc{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.arc li{padding:0 0 18px 18px;position:relative}
-.arc li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--kraft)}
-.arc b{display:block;font-size:17px}
-.alt{background:var(--bg2)}
-.wheel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px}
-.st{position:relative;padding:18px 26px 18px 18px;background:var(--bg);border:1px solid var(--line)}
-.st+.st{border-left:0}
-.st::after{content:"";position:absolute;right:-12px;top:50%;width:22px;height:22px;background:var(--kraft);clip-path:polygon(0 0,100% 50%,0 100%);transform:translateY(-50%);z-index:1}
-.st:last-child::after{display:none}
-.st .f{font-size:13px;font-weight:800;color:var(--kraft)}
-.st b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:4px 0}
-.st p{font-size:14px;margin:0;color:var(--mute)}
-.loop{margin-top:10px;font-size:15px;border:1px dashed var(--kraft);padding:10px 14px}
-.strat{border-top:1px solid var(--line);padding-top:28px;margin-top:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px)}
-.strat:first-of-type{border-top:0;margin-top:8px;padding-top:0}
-.strat .when{font-weight:800;color:var(--kraft);white-space:nowrap;display:block;margin:6px 0 10px}
-.strat .goal{font-size:17px}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--kraft);color:var(--kraft);margin-right:6px}
-.pill.base{background:var(--kraft);color:#1a1a1a}
-.copy{border-left:3px solid var(--red2);padding:8px 12px;background:#0e0c0b;font-size:15px;margin-top:14px}
-.strat ol,.strat ul{margin:0;padding-left:20px}
-.strat li{margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
-.days{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:0 18px;border-top:1px solid var(--line)}
-.days>div{padding:12px 0;border-bottom:1px solid var(--line)}
-.days .d{font-family:Anton,sans-serif;font-size:21px;white-space:nowrap;color:var(--kraft)}
-.days .t b{display:block}
-.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;align-self:start;margin-top:12px;border:1px solid #fff4}
-.tag.ok{background:#264d36;border-color:#264d36}
-.tag.pr{border-color:var(--kraft);color:var(--kraft)}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar{height:10px;background:var(--red2);margin-top:6px}
+.top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);background:#000}
+.top .txt{padding:clamp(28px,5vw,64px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.logo{width:clamp(140px,16vw,190px);margin-bottom:20px}
+.top h1 span{display:block;color:var(--kraft);font-size:.36em;margin-top:10px}
+.top .say{font-size:clamp(19px,2vw,23px);margin-top:20px;max-width:30ch}
+.top .say b{color:#fff;background:var(--red);padding:0 6px}
+.gift{position:relative;min-height:420px}
+.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.tagk{position:absolute;left:24px;bottom:28px;background:var(--kraft);color:#1a1a1a;padding:14px 20px 14px 34px;clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);max-width:300px;transform:rotate(-3deg)}
+.tagk::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;border-radius:50%;background:#000;transform:translateY(-50%)}
+.tagk b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:26px;line-height:1}
+.tagk span{font-size:14px;font-weight:600}
+.arc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.arc div{padding:22px 22px 20px;border-top:6px solid var(--line)}
+.arc div:nth-child(2){border-color:var(--red2);background:var(--bg2)}
+.arc div:nth-child(3){border-color:var(--kraft)}
+.arc .d{font-family:Anton,sans-serif;font-size:clamp(28px,3.4vw,40px);display:block;line-height:1}
+.arc h3{margin:8px 0 6px}
+.arc p{font-size:15px;color:var(--mute);margin:0}
+.deal{background:var(--red)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,22px);margin:8px 0 22px}
+.eq .it{background:#0000002e;border:2px solid #fff3;padding:14px 18px;text-align:center}
+.eq .it b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3vw,36px);line-height:1}
+.eq .it span{font-size:14px}
+.eq .op{font-family:Anton,sans-serif;font-size:clamp(30px,4vw,48px);color:var(--kraft)}
+.eq .it.g{background:var(--kraft);color:#1a1a1a;border-color:var(--kraft)}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.why div{border-top:2px solid #fff6;padding-top:10px}
+.why b{display:block;font-size:17px}
+.why span{font-size:15px;color:#f1dede}
+.fun{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:6px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px clamp(24px,5vw,56px);clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.step:nth-child(1){width:100%;background:#2b2420}
+.step:nth-child(2){width:86%;background:#5a1414}
+.step:nth-child(3){width:72%;background:var(--red2)}
+.step h3{margin:4px 0}
+.step p{font-size:15px;margin:0;color:#eee}
+.step .pc{font-family:Anton,sans-serif;font-size:clamp(28px,3.6vw,44px);white-space:nowrap}
+.loop{margin:14px auto 0;font-size:15px;color:var(--mute);text-align:center}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.act{background:var(--bg);border:1px solid var(--line);padding:20px}
+.act .ic{width:44px;height:44px;margin-bottom:10px}
+.act p{font-size:15px;margin:6px 0 0}
+.act .gen{display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--kraft)}
+.tl{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:0 16px;border-top:1px solid var(--line)}
+.tl>*{padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .d{font-family:Anton,sans-serif;font-size:20px;white-space:nowrap;color:var(--kraft)}
+.tl .t{font-weight:600}
+.tl .t small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.tg{font-size:13px;font-weight:700;white-space:nowrap;align-self:center;padding:2px 10px;border-radius:999px;border:1px solid #fff3;color:var(--mute)}
+.tg.p{border-color:var(--kraft);color:var(--kraft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);padding:8px 12px;font-size:15px}
+.chip b{color:var(--kraft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three h3{margin-bottom:10px}
+.split{display:flex;height:56px;margin:8px 0 10px}
+.split div{display:flex;align-items:center;padding:0 10px;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
 .ff{background:var(--kraft);color:#1a1a1a}
-.ff .small{color:#3b3226}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.cols ul{margin:0;padding-left:18px}
-.cols li{margin-bottom:8px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 28px;padding:0;list-style:none;margin:0}
-.rules li{border-top:1px solid var(--line);padding-top:10px}
-footer{border-top:1px solid var(--line)}
-.hang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
-.hc{background:var(--bg2);border:1px solid var(--line);padding:16px 18px}
-.hc.p{border-color:var(--kraft)}
-.hc .k{font-size:13px;font-weight:800;color:var(--kraft)}
-.hc b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;margin:4px 0 8px}
-.hc ul{margin:0;padding-left:18px;font-size:15px}
-.hc li{margin-bottom:4px}
-.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:12px}
+.ff ul{margin:0;padding-left:18px}
+.ff li{margin-bottom:6px}
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.refs img{width:100%;height:220px;object-fit:cover}
 .refs figure{margin:0}
-.refs img{width:100%;height:260px;object-fit:cover;border:1px solid var(--line)}
-.refs figcaption{font-size:14px;color:var(--mute);margin-top:6px}
-@media(max-width:900px){.hang,.refs{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.cols,.strat{grid-template-columns:minmax(0,1fr)}.logic{grid-template-columns:repeat(2,minmax(0,1fr))}.wheel{grid-template-columns:repeat(2,minmax(0,1fr))}.st+.st{border-left:1px solid var(--line)}.st::after{display:none}}
+.refs figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.gift{min-height:320px}.why,.acts,.three{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
- .hero{min-height:auto}.hero>img{position:relative;height:300px}.hero::after{display:none}.hero .in{background:#000}
- .logic,.wheel,.grid2,.hang{grid-template-columns:minmax(0,1fr)}.refs img{height:180px}
- .days{grid-template-columns:max-content minmax(0,1fr)}.days>div.tag{grid-column:2;margin-top:0;justify-self:start;border:1px solid #fff4;padding:3px 10px}
- .tier{padding-inline:8%}table{font-size:13px}th,td{padding:6px 4px}
+ .arc{grid-template-columns:minmax(0,1fr)}
+ .step,.step:nth-child(n){width:100%;clip-path:none;grid-template-columns:minmax(0,1fr);padding:16px}
+ .tl{grid-template-columns:max-content minmax(0,1fr)}.tl .tg{grid-column:2;justify-self:start;margin-bottom:8px}
+ .split div span{display:none}.refs img{height:160px}
 }
-@media(prefers-reduced-motion:no-preference){.star{animation:sw 3s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}}
+@media(prefers-reduced-motion:no-preference){.tagk{animation:sw 3.2s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(-1deg)}}}
 </style>
 </head>
 <body>
 
-<header class="hero">
- <img src="bells-batata.jpg" alt="Ogro Bells no pão brioche, com muçarela de búfala, tomate e maionese da casa, ao lado de uma porção de batata frita">
- <div class="in band"><div class="wrap">
+<header class="top">
+ <div class="txt">
   <img class="logo" src="logo.svg" alt="Ogro Steaks">
+  <span class="k">Ogro Steaks · campanha de dezembro</span>
   <h1>Natal de Ogro<span>O Natal de quem sabe o que é bom.</span></h1>
-  <p class="lead">A campanha de marca do Ogro em dezembro. O Ogro Bells, no ar desde 01/12, vira o presente de Natal. A batata de presente é paga pela Farm Frites, São Gonçalo entra como a casa nova e o público passa a dar presente também.</p>
-  <div class="figs">
-   <div><b>01/12</b><span>Ogro Bells no ar</span></div>
-   <div><b>04/12</b><span>Inauguração SG</span></div>
-   <div><b>10 a 20/12</b><span>Presente do Ogro</span></div>
-   <div><b>4</b><span>estratégias, uma verba</span></div>
-  </div>
- </div></div>
+  <p class="say">2026 já deu. No Natal, o Ogro <b>não dá desconto: dá presente.</b></p>
+ </div>
+ <div class="gift">
+  <img src="bells-batata.jpg" alt="Ogro Bells com muçarela de búfala, tomate e maionese da casa, ao lado de uma porção de batata frita">
+  <div class="tagk"><b>Pra você, de um ogro.</b><span>Ogro Bells + batata Farm Frites · 10 a 20/12</span></div>
+ </div>
 </header>
 
 <nav aria-label="Seções"><div class="wrap">
- <a href="#narrativa">Narrativa</a><a href="#arvore">Árvore e arco</a><a href="#pendura">O que pendura</a><a href="#cupons">Cupons</a><a href="#influs">Influenciadores</a><a href="#extras">Extras</a><a href="#calendario">Cronograma</a><a href="#logica">Farm Frites: lógica</a><a href="#estrategias">Estratégias</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="#regua">Régua</a><a href="../">Caderno</a><a href="../geral/#natal">Geral</a>
+ <a href="#arco">Arco</a><a href="#proposta">Proposta Farm Frites</a><a href="#anuncios">Funil de anúncios</a><a href="#acoes">Ações</a><a href="#mes">O mês</a><a href="#cupons">Cupons e influs</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="../">Caderno</a>
 </div></nav>
 
-<section class="band ask" id="narrativa"><div class="wrap">
- <p class="small" style="color:#f3d9d9;margin-bottom:6px">Narrativa central · Victor · revisão: Manu</p>
- <p><strong>2026 já deu. No Natal, o Ogro não dá desconto: dá presente.</strong> Quem sabe o que é bom resolve o fim de ano com um Ogro na porta, e ainda lembra de quem merece um também.</p>
-</div></section>
-
-<section class="band"><div class="wrap two">
- <div>
-  <h2>Comunicação-guia</h2>
-  <p>Toda peça de dezembro fala de uma destas três coisas, sempre com o Jimmy: <b>o presente</b> (o Bells e a batata de presente), <b>a casa nova</b> (São Gonçalo) e <b>quem dá o presente</b> (o cliente que lembra do amigo, da turma, da firma).</p>
-  <p>A linha “Já deu por 2026” é o humor do mês: o cansaço de decidir, cozinhar e resolver. O “Natal de Ogro” é a resposta da marca a esse cansaço.</p>
- </div>
- <div>
-  <h2>Tom</h2>
-  <p>Direto, honesto e levemente irônico, como no manual. Nada de Papai Noel genérico, culpa por comer ou urgência inventada. O Natal do Ogro é o de quem não complica: pedido certo, na porta, e o dia resolvido.</p>
-  <p class="small">Frases da marca que cabem no mês: “isso resolve teu dia”, “de um ogro pra outro”, “não complica”.</p>
+<section class="band" id="arco"><div class="wrap">
+ <h2>O mês em três atos</h2>
+ <div class="arc">
+  <div><span class="d">01 a 06/12</span><h3>Chegou o presente</h3><p>Ogro Bells no ar nas 14 lojas. São Gonçalo inaugura em 04/12.</p></div>
+  <div><span class="d">07 a 24/12</span><h3>De um ogro pra outro</h3><p>Bells com batata de presente. O cliente passa a presentear também.</p></div>
+  <div><span class="d">25 a 31/12</span><h3>Já deu por 2026</h3><p>Natal, sobra da ceia (SEMPASSAS) e a virada.</p></div>
  </div>
 </div></section>
 
-<section class="band alt" id="arvore"><div class="wrap two">
- <div>
-  <h2>Uma árvore, um tronco</h2>
-  <div class="tree" role="img" aria-label="Árvore da campanha Natal de Ogro: Ogro Bells no topo, depois São Gonçalo, o Presente do Ogro com a Farm Frites, as ações de interação e o conteúdo, sustentados pelo tráfego">
-   <div class="star">Natal de Ogro</div>
-   <div class="tier" style="width:46%"><span class="o r">Ogro Bells · desde 01/12</span></div>
-   <div class="tier" style="width:62%"><span class="o">Inauguração SG · 04/12</span><span class="o">Cardápio Digital</span></div>
-   <div class="tier" style="width:78%"><span class="o p">Presente do Ogro × Farm Frites</span><span class="o">Influenciadores</span></div>
-   <div class="tier" style="width:94%"><span class="o p">Amigo Ogro</span><span class="o p">O Sino do Ogro</span><span class="o p">Natal da Firma · Zona Sul</span></div>
-   <div class="tier" style="width:100%"><span class="o">Vida de Ogro de Natal</span><span class="o">WhatsApp</span><span class="o">SEMPASSAS 26 a 28/12</span></div>
-   <div class="trunk">Tronco: tráfego no Meta (frio, morno, quente) + CRM</div>
-  </div>
-  <div class="key"><span><i class="r"></i>produto-herói</span><span><i></i>já planejado</span><span><i class="p"></i>proposta nova</span></div>
+<section class="band deal" id="proposta"><div class="wrap">
+ <span class="k" style="color:#f6dcb0">A proposta para a Farm Frites</span>
+ <h2 style="margin-top:6px">Bells com batata de presente</h2>
+ <div class="eq" aria-label="Ogro Bells mais batata Farm Frites é igual a presente de Natal">
+  <div class="it"><b>Ogro Bells</b><span>mesmo preço</span></div>
+  <span class="op">+</span>
+  <div class="it"><b>Batata</b><span>Farm Frites, de presente</span></div>
+  <span class="op">=</span>
+  <div class="it g"><b>Presente</b><span>10 a 20/12 · CD, iFood, 99Food</span></div>
  </div>
- <div>
-  <h2>Arco narrativo</h2>
-  <ol class="arc">
-   <li><b>Começa · 01 a 06/12 · “Chegou o presente”</b>Ogro Bells no ar nas 14 lojas e inauguração de São Gonçalo (04/12) com o Cardápio Digital. Esses dias também medem o Bells sem brinde.</li>
-   <li><b>Cresce · 07 a 24/12 · “De um ogro pra outro”</b>Tráfego pós-inauguração, Zona Sul e a parceria com a Farm Frites: o Bells passa a vir com batata de presente (10 a 20/12), e o público vira quem dá o presente com o Amigo Ogro, a turma da firma e o contador do sino.</li>
-   <li><b>Fecha · 25 a 31/12 · “Já deu por 2026”</b>Natal e virada nos quadros fixos do Ogro, cupom SEMPASSAS (10%) para quem cansou da sobra da ceia. O mês fecha onde começou: resolvido.</li>
-  </ol>
-  <p class="small">Cada peça termina em estima: quem pede Ogro no Natal sabe o que é bom e fecha o ano do jeito que quer.</p>
+ <div class="why">
+  <div><b>Presente, não desconto</b><span>Vale mais pro cliente e não ensina a esperar promoção.</span></div>
+  <div><b>Quem paga é o parceiro</b><span>A verba de contrato vira batata na casa do cliente, com a marca dele no lacre.</span></div>
+  <div><b>Dá pra provar</b><span>O Bells vende sem brinde desde 01/12. De 10 a 20/12 aparece o efeito real.</span></div>
  </div>
 </div></section>
 
-<section class="band" id="pendura"><div class="wrap">
- <h2>O que pendura na campanha</h2>
- <p class="mute">Produto, evento, tráfego, parceiro, ações e conteúdo do mês, com data. Contorno kraft = proposta nova desta campanha.</p>
- <div class="hang" id="hang"></div>
-</div></section>
-
-<section class="band alt" id="cupons"><div class="wrap two">
- <div>
-  <h2>Cupons do mês</h2>
-  <p>O presente é a manchete de dezembro, não o desconto. Os cupons seguem a régua: no máximo 10%, com o OGROSG de 20% como exceção da inauguração, e nunca dentro do vídeo.</p>
-  <p class="small">O Presente do Ogro não é cupom: é um item do cardápio com a batata incluída, no mesmo preço.</p>
+<section class="band" id="anuncios"><div class="wrap">
+ <h2>Funil de anúncios</h2>
+ <div class="fun">
+  <div class="step"><div><span class="k">1 · Topo · engajamento</span><h3>Posts que já deram certo no @ogro.steaks</h3><p>Anúncio com a própria publicação, para gente nova no Rio de Janeiro. Inclui o post do Amigo Ogro.</p></div><span class="pc">8%</span></div>
+  <div class="step"><div><span class="k">2 · Meio · remarketing</span><h3>Quem engajou vê o Bells com batata</h3><p>Jimmy entregando o presente: “vem com batata, de presente”.</p></div><span class="pc">10%</span></div>
+  <div class="step"><div><span class="k">3 · Fundo · pedido</span><h3>Pede o Bells, a batata vai junto</h3><p>Quem visitou o cardápio ou parece comprador. Venda no Cardápio Digital.</p></div><span class="pc">14%</span></div>
  </div>
- <div class="scroll"><table>
-  <thead><tr><th>Cupom</th><th>O que dá</th><th>Onde roda</th><th class="n">Validade</th></tr></thead>
-  <tbody id="cup"></tbody>
- </table></div>
+ <p class="loop">↺ As fotos do lacre que os clientes postam viram post do perfil, e o post volta para o topo do funil.</p>
 </div></section>
 
-<section class="band" id="influs"><div class="wrap two">
- <div>
-  <h2>Influenciadores</h2>
-  <h4>Inauguração de São Gonçalo · recebem a partir de 03/12</h4>
-  <p>SG Pro Mundo, Nit Dicas, Iago, Tata, Bianca, Thais, Karina e Amanda. Cada um tem o próprio cupom com o nome e 10 no fim (10%, pedido mínimo de R$ 50, de 01/12 a 28/02/2027), para medir quantos pedidos cada um traz.</p>
-  <p class="small">O pedido do parceiro vai para a loja no dia anterior à entrega.</p>
- </div>
- <div>
-  <h4>Kit de Natal · 10 a 12/12 · proposta com a Farm Frites</h4>
-  <p>Ogro Bells, batata Farm Frites e um cartão escrito pelo Jimmy. Vai para os influenciadores que já falaram de SG e para novos nomes da Zona Sul, ligados ao plano das Regiões em atenção. A lista fecha com a Manu depois do sim da Farm Frites.</p>
-  <h4>O que pedimos a eles</h4>
-  <p>Abrir o presente em vídeo, mostrar o lacre com as duas marcas e chamar para o Amigo Ogro. Nada de código de cupom na fala.</p>
- </div>
-</div></section>
-
-<section class="band alt" id="extras"><div class="wrap">
- <h2>Extras do mês</h2>
- <ul class="rules" id="ext"></ul>
-</div></section>
-
-<section class="band" id="calendario"><div class="wrap">
- <h2>Cronograma</h2>
- <p class="mute">Dezembro do Ogro, por data.</p>
- <div class="days" id="days"></div>
-</div></section>
-
-<section class="band" id="logica"><div class="wrap">
- <h2>Parceria Farm Frites: a lógica em quatro pontos</h2>
- <div class="logic">
-  <div><b>O problema</b><p>Dezembro tem muita coisa boa rodando solta: Bells, São Gonçalo, influenciadores, Zona Sul. O cliente não enxerga uma história, e o delivery de Natal é disputado no desconto.</p></div>
-  <div><b>A resposta</b><p>Uma ideia que costura tudo: no Natal, o Ogro dá presente. Não é desconto. Segue a régua de não competir por preço e dá um motivo novo para falar do Bells justo quando a novidade do lançamento esfria.</p></div>
-  <div><b>Quem paga</b><p>A Farm Frites, com verba de contrato que ainda não foi usada. O presente é o produto dela, então a verba vira prova na casa do cliente, com a marca no lacre. A margem do Ogro não muda.</p></div>
-  <div><b>Como provamos</b><p>O Bells está no ar desde 01/12 sem brinde. Os dias de 01 a 09/12 são a base, e de 10 a 20/12 aparece o efeito real do presente. Esse número vai no relatório à Farm Frites e abre a conversa para 2027.</p></div>
+<section class="band" id="acoes" style="background:var(--bg2)"><div class="wrap">
+ <h2>Três ações que fazem o público entrar</h2>
+ <div class="acts">
+  <article class="act">
+   <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><circle cx="16" cy="18" r="8" fill="none" stroke="#C4A46C" stroke-width="3"/><circle cx="30" cy="18" r="8" fill="none" stroke="#B22222" stroke-width="3"/><path d="M6 38c2-7 18-7 20 0M18 38c2-7 18-7 20 0" fill="none" stroke="#f3eee8" stroke-width="3"/></svg>
+   <h3>Amigo Ogro</h3><span class="k">11 a 23/12</span>
+   <p>“Marca quem merece um Ogro de Natal e conta por quê.” O Jimmy escolhe 20 histórias, e o presente chega na porta do amigo.</p>
+   <span class="gen">Gera: comentários, marcações e seguidores</span>
+  </article>
+  <article class="act">
+   <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M12 30c0-12 4-20 10-20s10 8 10 20z" fill="#C4A46C"/><rect x="8" y="30" width="28" height="4" fill="#C4A46C"/><circle cx="22" cy="38" r="3" fill="#B22222"/></svg>
+   <h3>O Sino do Ogro</h3><span class="k">10 a 20/12</span>
+   <p>Todo dia nos stories: “ontem o sino tocou X vezes”, com o número real de presentes, enquete e o Jimmy tocando o sino.</p>
+   <span class="gen">Gera: lembrança diária, sem verba</span>
+  </article>
+  <article class="act">
+   <svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="16" width="32" height="22" fill="none" stroke="#f3eee8" stroke-width="3"/><path d="M6 24h32M22 16v22" stroke="#B22222" stroke-width="3"/><path d="M22 16c-6-8-12-2-6 0M22 16c6-8 12-2 6 0" fill="none" stroke="#C4A46C" stroke-width="3"/></svg>
+   <h3>Natal da Firma</h3><span class="k">Zona Sul · 10 a 23/12</span>
+   <p>Pedido da turma (5 burgers ou mais) em Copacabana e Botafogo leva batata família. Kits em academias e condomínios.</p>
+   <span class="gen">Gera: ticket alto onde novembro ficou abaixo da meta</span>
+  </article>
  </div>
 </div></section>
 
-<section class="band" id="volante"><div class="wrap">
- <h2>Como as quatro se alimentam</h2>
- <p class="mute">Cada estratégia cuida de uma etapa do funil e entrega material para a próxima. A verba sai do mesmo lugar, e a batata é o fio que liga todas.</p>
- <div class="wheel">
-  <div class="st"><span class="f">Topo · alcance</span><b>Amigo Ogro</b><p>Marcações levam o Ogro para quem ainda não segue. Gera história e seguidor novo.</p></div>
-  <div class="st"><span class="f">Meio · lembrança</span><b>O Sino do Ogro</b><p>Número real de presentes todo dia nos stories. Prova social sem custo de mídia.</p></div>
-  <div class="st"><span class="f">Fundo · pedido</span><b>Presente do Ogro</b><p>Bells com batata de presente nos 3 canais. Converte quem foi aquecido.</p></div>
-  <div class="st"><span class="f">Fundo local · ticket</span><b>Natal da Firma</b><p>Pedido da turma na Zona Sul, onde novembro ficou abaixo da meta.</p></div>
- </div>
- <p class="loop">E o círculo fecha: cada foto do lacre que o cliente posta volta para o topo como anúncio e como repost. O Jimmy toca o sino nos marcos e o vídeo vira remarketing do Presente.</p>
+<section class="band" id="mes"><div class="wrap">
+ <h2>O que pendura no mês</h2>
+ <div class="tl" id="tl"></div>
 </div></section>
 
-<section class="band alt" id="estrategias"><div class="wrap" id="strats"></div></section>
-
-<section class="band alt" id="verba"><div class="wrap two">
- <div>
-  <h2>Onde vai a verba do parceiro</h2>
-  <p>A divisão vale para os dois cenários que a Farm Frites pode ter (o menor e o maior). Mais de um terço vira batata na mão do cliente, que é o que interessa ao parceiro. A mídia empurra a venda e faz a marca aparecer.</p>
-  <p class="small">Valores em reais e custo por porção ficam no card interno, até a Alline confirmar o custo real. Kit Amigo Ogro: Bells, batata, cartão do Jimmy e entrega. A mídia da Zona Sul soma à verba que já está no plano das Regiões em atenção.</p>
- </div>
- <div class="scroll">
-  <table>
-   <thead><tr><th>Item</th><th class="n">Quantidade</th><th class="n">% da verba</th></tr></thead>
-   <tbody id="budget"></tbody>
-  </table>
- </div>
+<section class="band" id="cupons" style="background:var(--bg2)"><div class="wrap three">
+ <div><h3>Cupons</h3><div class="chips" id="cup"></div><p class="small" style="margin-top:10px">Teto de 10% (OGROSG é exceção). Cupom nunca no vídeo.</p></div>
+ <div><h3>Influenciadores</h3><p>8 nomes de SG recebem desde 03/12, cada um com cupom próprio (nome + 10).</p><p>Kit de Natal com Bells e batata de 10 a 12/12 (proposta).</p></div>
+ <div><h3>Extras</h3><div class="chips" id="ext"></div></div>
 </div></section>
 
-<section class="band ff" id="farm-frites"><div class="wrap">
- <h2>O que a Farm Frites ganha e o que falta saber</h2>
- <div class="cols">
-  <div><h3>Contrapartidas</h3><ul>
-   <li>Marca no lacre de 800 a 1.200 pedidos, na casa do cliente.</li>
-   <li>“Batata Farm Frites” no anúncio do Presente, nos stories do sino e no Amigo Ogro.</li>
-   <li>Presença no kit de Natal dos influenciadores.</li>
-   <li>Relatório com o efeito real: pedidos de Bells antes e durante o presente, presentes entregues, alcance e menções.</li>
-  </ul></div>
-  <div><h3>Perguntas para a Farm Frites</h3><ul>
-   <li>A verba vem em dinheiro, em produto ou em mídia? Isso muda a tabela.</li>
-   <li>Eles aprovam a marca deles no lacre e nas peças? Em quanto tempo?</li>
-   <li>A verba do contrato precisa ser usada ainda em 2026?</li>
-  </ul></div>
-  <div><h3>Perguntas para a Alline</h3><ul>
-   <li>Quanto custa de verdade a porção de batata com embalagem?</li>
-   <li>As lojas conseguem receber e guardar batata extra até 09/12?</li>
-   <li>Como cadastrar “Ogro Bells + batata de presente” no Cardápio Digital, no iFood e no 99Food sem mudar o preço?</li>
-  </ul></div>
- </div>
+<section class="band" id="verba"><div class="wrap">
+ <h2>Para onde vai a verba da Farm Frites</h2>
+ <div class="split" id="split" role="img" aria-label="Divisão da verba: batata 36%, funil de anúncios 32%, kits Amigo Ogro 11%, Natal da Firma 10%, lacre 6%, kit influs 5%"></div>
+ <div class="legend" id="leg"></div>
+ <p class="small" style="margin-top:12px">O mesmo desenho vale para o cenário menor e para o maior. Os valores em reais estão no card interno, até a Alline confirmar o custo da porção.</p>
 </div></section>
 
-<section class="band alt" id="referencias"><div class="wrap">
+<section class="band ff"><div class="wrap three">
+ <div><h3>A Farm Frites ganha</h3><ul><li>Marca no lacre de 800 a 1.200 pedidos</li><li>Presença nos anúncios, nos stories e no kit dos influenciadores</li><li>Relatório com o efeito real nas vendas</li></ul></div>
+ <div><h3>Perguntar à Farm Frites</h3><ul><li>A verba vem em dinheiro, produto ou mídia?</li><li>Aprovam a marca deles no lacre?</li></ul></div>
+ <div><h3>Perguntar à Alline</h3><ul><li>Qual o custo da porção?</li><li>Tem estoque nas lojas até 09/12?</li><li>Dá para cadastrar o Bells com batata sem mudar o preço?</li></ul></div>
+</div></section>
+
+<section class="band" id="referencias"><div class="wrap">
  <h2>Referências visuais</h2>
- <p class="mute">Preto quente, vermelho como preenchimento, off-white e kraft. Foto quente, imperfeição controlada, o Jimmy em toda peça.</p>
+ <p class="mute">Preto quente, vermelho em faixa cheia, kraft e off-white. Foto quente, e o Jimmy em toda peça.</p>
  <div class="refs">
-  <figure><img src="bells-batata.jpg" alt="Ogro Bells com batata e refrigerante sobre tábua de madeira" loading="lazy"><figcaption>Ogro Bells com batata: a foto do presente</figcaption></figure>
-  <figure><img src="ref-banner-bells.jpg" alt="Banner de Natal do Ogro Bells no Cardápio Digital" loading="lazy"><figcaption>Banner do Bells nas 14 lojas do Cardápio Digital</figcaption></figure>
-  <figure><img src="ref-jimmy-tabua.jpg" alt="Jimmy segurando uma tábua com burger" loading="lazy"><figcaption>Jimmy com a tábua: take do anúncio do presente</figcaption></figure>
-  <figure><img src="ref-jimmy-mordida.jpg" alt="Jimmy dando uma mordida em um burger" loading="lazy"><figcaption>Jimmy na mordida: tom do Amigo Ogro</figcaption></figure>
+  <figure><img src="bells-batata.jpg" alt="Ogro Bells com batata sobre tábua"><figcaption>O presente</figcaption></figure>
+  <figure><img src="ref-banner-bells.jpg" alt="Banner de Natal do Ogro Bells"><figcaption>Banner do Bells no Cardápio Digital</figcaption></figure>
+  <figure><img src="ref-jimmy-tabua.jpg" alt="Jimmy segurando uma tábua com burger"><figcaption>Jimmy entregando: anúncio</figcaption></figure>
+  <figure><img src="ref-jimmy-mordida.jpg" alt="Jimmy mordendo um burger"><figcaption>Jimmy na mordida: Amigo Ogro</figcaption></figure>
  </div>
 </div></section>
 
-<section class="band" id="regua"><div class="wrap">
- <h2>Régua que vale para todas as peças</h2>
- <ul class="rules">
-  <li><b>Jimmy em toda peça.</b> Take real e diferente de uma peça para outra; nunca gerado por IA.</li>
-  <li><b>Só delivery.</b> Cardápio Digital, iFood e 99Food. Nada de salão.</li>
-  <li><b>Presente é a manchete.</b> Cupom fora do vídeo, teto de 10% (OGROSG é a exceção, 20%).</li>
-  <li><b>Sem sorteio.</b> Amigo Ogro é concurso cultural: sem compra, escolha por história, regulamento no post. Sorteio ou vale-brinde exige autorização da SPA/MF.</li>
-  <li><b>Só número real.</b> O contador do sino usa o dado do dia anterior. Nada de urgência inventada.</li>
-  <li><b>Voz do Ogro.</b> Direta, honesta, levemente irônica, 1 a 3 emojis, #riodejaneiro.</li>
- </ul>
-</div></section>
-
-
-<footer class="band"><div class="wrap small">Natal de Ogro · proposta de dezembro de 2026 · Grupo Rob Food. As datas e ações marcadas como proposta dependem da aprovação do cliente e da Farm Frites. <a href="../">Caderno</a> · <a href="../geral/#natal">Workspace geral</a></div></footer>
+<footer class="band"><div class="wrap small">Natal de Ogro · proposta de dezembro de 2026 · Grupo Rob Food · Victor, com revisão da Manu. O que está marcado como proposta depende do sim da Farm Frites. <a href="../">Caderno</a> · <a href="../geral/#natal">Geral</a></div></footer>
 
 <script>
 {
-const S=[
- {n:"Presente do Ogro",w:"qui 10 a dom 20/12",f:"Fundo do funil · a base, ideia do Mathias",base:1,
-  g:"Fazer o Bells vender mais na segunda e na terceira semana, quando a novidade esfria, sem baixar preço.",
-  why:["Presente vale mais que desconto do mesmo custo: o cliente conhece a batata pelo preço do cardápio, e o Ogro paga só o custo dela (aqui, nem isso, porque paga o parceiro).","Não ensina o cliente a esperar desconto, e “presente” é a palavra do Natal.","Nos apps, “com batata de presente” no nome do item destaca o Bells na vitrine do iFood e do 99Food sem mexer no preço.","A data foi escolhida: de 01 a 09/12 já temos o Bells sem brinde, então a comparação é limpa."],
-  how:["Alline confirma custo e estoque; a Farm Frites aprova a marca no lacre.","09/12: item “Ogro Bells + batata de presente” cadastrado com o mesmo preço nos três canais; lacre nas 14 lojas.","10/12: Reels do Jimmy entregando o presente vira anúncio.","A partir de 13/12: as fotos do lacre postadas pelos clientes entram como criativo."],
-  ad:"Campanha de vendas otimizada para compra no Cardápio Digital, onde o pixel mede. Públicos: quente de 30 dias, semelhante a compradores e raio das lojas. Três criativos: Jimmy entregando, close do Bells com batata e foto de cliente com o lacre.",
-  m:"Pedidos de Bells por dia e por canal contra a média de 01 a 09/12, e a fatia do Bells no total de pedidos. Em 15/12 a verba de mídia vai para o criativo que vende mais. A meta de crescimento proposta, a validar, é de 15%.",
-  r:"Loja esquecer o presente: o lacre entra na linha de montagem e no checklist. iFood não aceita brinde solto: por isso o item tem nome próprio.",
-  c:"“O Natal de quem sabe o que é bom vem com batata. 🍟 Pediu Ogro Bells até 20/12, ela vai junto, de presente.”"},
- {n:"Amigo Ogro",w:"sex 11 a qua 23/12",f:"Topo do funil · alcance e seguidores",
-  g:"Levar o Ogro para quem ainda não segue e criar a peça emocional do Natal sem falar de preço.",
-  why:["Comentário com marcação é o sinal que o Instagram mais distribui. Cada marcação põe o Ogro na frente de alguém novo.","Dar presente a outra pessoa é o topo da pirâmide: “eu lembrei de você”. O cliente passa a ser quem dá o presente, não só quem ganha.","O Jimmy lendo as histórias e escrevendo os cartões mostra o lado humano do Ogro, que é o que o manual pede."],
-  how:["11/12: carrossel com o Jimmy no 1º cartão: “Marca quem segurou a tua barra esse ano e conta por quê.” Regulamento no post.","11 a 17/12: comentários abertos; o post é impulsionado.","18/12: o Jimmy escolhe 20 histórias pelo critério publicado, só dentro da área de entrega.","21 a 23/12: o presente (Bells, batata e cartão escrito pelo Jimmy) chega na porta do amigo marcado.","24/12: vídeo do Jimmy escrevendo os cartões, com as reações autorizadas."],
-  ad:"Engajamento usando a própria publicação do @ogro.steaks, nunca peça por fora. Público frio no Rio de Janeiro e semelhante a quem já engaja. O TikTok recebe a mesma chamada.",
-  m:"Comentários com marcação, alcance em quem não segue e seguidores novos de 11 a 17/12 contra 01 a 10/12.",
-  r:"Regra de promoção: é concurso cultural, sem compra e sem sorteio, com critério de mérito. Endereço fora da área: só concorre quem está dentro.",
-  c:"“Tem alguém que segurou a tua barra esse ano? Marca aqui e conta por quê. O Jimmy lê todas. 🔔”"},
- {n:"O Sino do Ogro",w:"qui 10 a dom 20/12",f:"Meio do funil · lembrança, sem verba",
-  g:"Lembrar do Presente todo dia com prova real e dar pauta para os stories nos 11 dias.",
-  why:["Número real é prova social que o manual aceita: “o sino tocou 300 vezes ontem” mostra que é de verdade, sem fato inventado.","Enquete e caixinha fazem os stories circularem mais e trazem respostas que o Jimmy responde em vídeo.","A disputa entre regiões puxa conversa local nas 14 lojas."],
-  how:["Todo dia às 12h, stories com os presentes do dia anterior (dado do Databite) e a região que mais pediu.","Enquete “batata ou sino?” e caixinha “pra quem você mandaria um Bells”.","A cada 500 presentes, o Jimmy toca um sino de verdade na cozinha; o vídeo curto vira remarketing do Presente."],
-  ad:"Sem verba própria. Os vídeos do sino entram como criativo de remarketing na campanha do Presente do Ogro.",
-  m:"Respostas nos stories, toques no link do Cardápio Digital e visitas ao perfil.",
-  r:"Dia fraco: o story fala do total acumulado, que só cresce. O número nunca é arredondado para cima.",
-  c:"“🔔 Ontem o sino tocou nas cozinhas do Rio de Janeiro. Hoje é a tua vez.”"},
- {n:"Natal da Firma · Zona Sul",w:"qui 10 a qua 23/12",f:"Fundo local · ticket onde ficou abaixo da meta",
-  g:"Ajudar Copacabana e Botafogo, que fecharam novembro abaixo ou perto da meta, com pedidos grandes de turma.",
-  why:["Dezembro é mês de confraternização em escritório, academia e prédio. Pedido de grupo traz ticket alto e várias pessoas provando o Ogro de uma vez.","O presente só a partir de 5 burgers faz o pedido crescer, em vez de dar batata em pedido pequeno.","Não é campanha nova: é a oferta que faltava no plano das Regiões em atenção, com a mesma lista de lugares e as mesmas datas."],
-  how:["10 a 12/12: 12 kits de degustação (Bells e batata) para academias, condomínios e escritórios da lista, com cartão QR do Cardápio Digital da unidade.","Item “Pedido da turma” no Cardápio Digital: 5 burgers ou mais levam a batata família de presente.","Anúncio no raio de entrega das duas lojas."],
-  ad:"Tráfego para o Cardápio Digital da unidade, um conjunto por loja, raio da área de entrega. Criativo do Jimmy montando um pedido grande. A verba soma à que já está proposta para a Zona Sul.",
-  m:"Fatia de pedidos com 5 burgers ou mais, leituras do QR e venda em % contra os mesmos dias da semana de novembro.",
-  r:"Capacidade e horário das lojas: valem as travas do plano das Regiões. Sem o ok da loja, a verba não liga.",
-  c:"“Confraternização sem complicar: pede pra turma toda que a batata da mesa é por nossa conta. 🍟”"}
+const T=[
+ ["01/12","Ogro Bells no ar","banner nas 14 lojas","No ar",0],
+ ["03 e 04/12","Inauguração de São Gonçalo","influs recebem em 03/12, giveaway no dia 04","Confirmado",0],
+ ["desde 04/12","Tráfego pós-inauguração de SG","LP e Cardápio Digital de SG","No ar",0],
+ ["até 07/12","Zona Sul 360 · Copacabana","junto com a Øliver's","Em fechamento",0],
+ ["2ª semana","Gravação com Jimmy e Igor","dezembro e janeiro + especial de Natal","Decidir agenda",0],
+ ["10 a 20/12","Bells com batata de presente + funil de anúncios","Farm Frites","Proposta",1],
+ ["10 a 20/12","O Sino do Ogro","stories todo dia","Proposta",1],
+ ["10 a 23/12","Natal da Firma + Regiões em atenção","Zona Sul e unidades abaixo da meta","Proposta",1],
+ ["11 a 23/12","Amigo Ogro","entregas de 21 a 23/12","Proposta",1],
+ ["16, 19 e 24/12","Cultura pop na véspera","Vingadores, Duna, série de bruxos","Planejado",0],
+ ["25/12","Natal","Já deu por 2026","Planejado",0],
+ ["26 a 28/12","SEMPASSAS","10% para quem cansou da sobra da ceia","Planejado",0]
 ];
-const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-document.getElementById('strats').innerHTML='<h2>As quatro estratégias, a fundo</h2>'+S.map(s=>`<article class="strat"><div><span class="pill${s.base?' base':''}">${s.f}</span><h3 style="margin-top:12px">${s.n}</h3><span class="when">${s.w}</span><p class="goal"><b>Objetivo.</b> ${s.g}</p><h4>Por que funciona</h4><ul>${li(s.why)}</ul><p class="copy">${s.c}</p></div><div><h4>Como roda</h4><ol>${li(s.how)}</ol><div class="grid2"><div><h4>Anúncio</h4><p>${s.ad}</p></div><div><h4>Como medimos e decidimos</h4><p>${s.m}</p></div></div><h4>Risco e como evitamos</h4><p>${s.r}</p></div></article>`).join('');
-
-const days=[
- ["01/12","Ogro Bells no ar","Banner nas 14 lojas do Cardápio Digital. De 01 a 09/12 é a base de comparação, sem brinde.","ok","No ar"],
- ["03/12","Parceiros e influenciadores de SG recebem","Pedido vai à loja no dia anterior.","ok","Confirmado"],
- ["sex 04/12","Inauguração de São Gonçalo","Loja nova, estreia do Cardápio Digital, giveaway sorteado no dia.","ok","Confirmado"],
- ["desde 04/12","Tráfego pós-inauguração de SG","Funil frio, morno e quente para a LP e o Cardápio Digital de SG.","ok","No ar"],
- ["sáb 05/12","Vida de Ogro · ep. 1","Série de sábado até 27/02.","ok","Planejado"],
- ["até 07/12","Zona Sul 360 · Copacabana","Junto com a Øliver's: verba, criativos novos e influenciadores.","ok","Em fechamento"],
- ["2ª semana","Gravação com Jimmy e Igor","Cobre dezembro e janeiro, com o especial de Natal do “Já deu por hoje”.","pr","Decidir agenda"],
- ["qua 09/12","Tudo pronto para o presente","Item com batata cadastrado nos três canais e lacre nas lojas. Dia do Profissional da Culinária no feed.","pr","Proposta"],
- ["10 a 20/12","Presente do Ogro × Farm Frites","Todo Ogro Bells vai com batata de presente. O Sino do Ogro nos stories todo dia.","pr","Proposta"],
- ["10 a 12/12","Kits de Natal","Influenciadores e lugares da Zona Sul recebem Bells e batata.","pr","Proposta"],
- ["10 a 23/12","Regiões em atenção + Natal da Firma","Anúncios nas unidades abaixo da meta; pedido da turma em Copacabana e Botafogo.","pr","Proposta"],
- ["11 a 17/12","Amigo Ogro: comentários","Post impulsionado: marca quem merece um Ogro de Natal.","pr","Proposta"],
- ["ter 15/12","Leitura do meio","Bells contra a base; a verba vai para o criativo que vende.","pr","Proposta"],
- ["qua 16/12","Vingadores · véspera da estreia","Combos pra Dividir: “Seu destino na chapa”.","ok","Planejado"],
- ["qui 17/12","Leitura de SG","Relatório do 1º ciclo do tráfego de SG.","ok","Planejado"],
- ["sáb 19/12","Duna","Quem Fez o Seu em 60 fps: a tempestade de tempero.","ok","Planejado"],
- ["21 a 23/12","Amigo Ogro: entregas","20 presentes na porta; vídeo dos cartões em 24/12.","pr","Proposta"],
- ["sex 25/12","Natal","“Já deu por 2026”: o Natal de quem sabe o que é bom.","ok","Planejado"],
- ["26 a 28/12","Depois da ceia","SEMPASSAS, 10%, 1 uso por CPF, só no Cardápio Digital.","ok","Planejado"],
- ["até 30/12","Relatório para a Farm Frites","Efeito real do presente e o que ela ganhou de exposição.","pr","Proposta"],
- ["qui 31/12","Virada","Fecha o “Já deu por 2026” nos quadros fixos.","ok","Planejado"]
-];
-document.getElementById('days').innerHTML=days.map(d=>`<div class="d">${d[0]}</div><div class="t"><b>${d[1]}</b><span class="mute">${d[2]}</span></div><div class="tag ${d[3]}">${d[4]}</div>`).join('');
-
-const B=[
- ["Batata de presente","800 a 1.200 porções",36],
- ["Anúncios do Presente do Ogro","10 a 20/12",24],
- ["Amigo Ogro: kits e entregas","12 a 20 kits",11],
- ["Natal da Firma: kits e batata família","12 kits + pedidos da turma",10],
- ["Amigo Ogro: impulsionamento","11 a 17/12",8],
- ["Lacre e adesivo com as duas marcas","14 lojas",6],
- ["Kit de Natal dos influenciadores","até 10 kits",5]
-];
-
-const H=[
- ["Produto · desde 01/12","Ogro Bells",["Brioche, carne na chapa, muçarela de búfala, tomate e maionese da casa","Burger de Natal até o fim de dezembro","Banner nas 14 lojas do Cardápio Digital"],0],
- ["Evento · 04/12","Ogro São Gonçalo",["Parceiros e influenciadores a partir de 03/12","Giveaway sorteado no dia da inauguração","Panfleto também nos pedidos da Øliver's e da Temakeria"],0],
- ["Tráfego · desde 04/12","Pós-inauguração SG",["Funil frio, morno e quente","LP e Cardápio Digital de SG","1ª leitura em 17/12"],0],
- ["Tráfego · até 07/12","Zona Sul 360 · Copacabana",["Junto com a Øliver's","Verba, criativos novos e influenciadores"],0],
- ["Tráfego · 10 a 23/12","Regiões em atenção",["Meta Ads em Copacabana, Macaé, Araruama e Ilha","Academias e condomínios na área de entrega"],0],
- ["Parceiro · 10 a 20/12","Farm Frites: Presente do Ogro",["Todo Ogro Bells vai com batata de presente","Lacre com as duas marcas","Verba de contrato a confirmar com o Mathias"],1],
- ["Ação · 11 a 23/12","Amigo Ogro",["Concurso cultural: marca quem merece um Ogro de Natal","O Jimmy escolhe 20 histórias e o presente chega na porta"],1],
- ["Ação · 10 a 20/12","O Sino do Ogro",["Contador real de presentes nos stories","Enquetes e o sino do Jimmy nos marcos"],1],
- ["Ação · 10 a 23/12","Natal da Firma · Zona Sul",["Pedido da turma com batata família de presente","12 kits em academias, condomínios e escritórios"],1],
- ["Conteúdo · 2ª semana","Gravação com Jimmy e Igor",["Cobre dezembro e janeiro","Especial de Natal do “Já deu por hoje”"],0],
- ["Conteúdo · sábados","Vida de Ogro",["Série de sábado a partir de 05/12","Sexta, sábado e domingo nunca sem feed, stories e TikTok"],0],
- ["Conteúdo · véspera das estreias","Cultura pop",["Vingadores (16/12), Duna (19/12) e série de bruxos (24/12)","Post, TikTok e WhatsApp na véspera"],0]
-];
-document.getElementById('hang').innerHTML=H.map(h=>`<article class="hc${h[3]?' p':''}"><span class="k">${h[0]}</span><b>${h[1]}</b><ul>${h[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-const C=[
- ["OGROSG","20% · mín. R$ 90","Formulário da LP de SG","até 04/03/27"],
- ["OGRO10","10% · mín. R$ 60","Impressos de SG","até 04/03/27"],
- ["MCMANIS","1 McManis de presente · mín. R$ 50","LP de SG","até 04/03/27"],
- ["Nome + 10","10% · mín. R$ 50","Um por influenciador de SG","01/12 a 28/02/27"],
- ["OGROGTA","10%","Ação GTA 6 (a confirmar)","até 19/12"],
- ["SEMPASSAS","10% · 1 uso por CPF","Cardápio Digital","26 a 28/12"]
-];
-document.getElementById('cup').innerHTML=C.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td class="n">${c[3]}</td></tr>`).join('');
-const E=[
- ["Giveaway de SG","5 combos McManis, sorteado no dia da inauguração."],
- ["Panfleto cruzado","O panfleto de SG vai também nos pedidos da Øliver's e da Temakeria."],
- ["TikTok do Ogro","O calendário próprio começa em dezembro, com série recorrente e resposta a comentário em vídeo."],
- ["WhatsApp","Dois disparos por semana, só com produto que existe e cupom do mês."],
- ["Relatório à Farm Frites","Efeito real do presente, para abrir a conversa de 2027."],
- ["Horários de fim de ano","Seguem o comunicado da Operação; nos perfis, só depois de confirmados."]
-];
-document.getElementById('ext').innerHTML=E.map(e=>`<li><b>${e[0]}.</b> ${e[1]}</li>`).join('');
-const mx=Math.max(...B.map(b=>b[2]));
-document.getElementById('budget').innerHTML=B.map(b=>`<tr><td>${b[0]}<div class="bar" style="width:${(b[2]/mx*100).toFixed(1)}%"></div></td><td class="n">${b[1]}</td><td class="n">${b[2]}%</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n"><b>${B.reduce((a,b)=>a+b[2],0)}%</b></td></tr>`;
+document.getElementById('tl').innerHTML=T.map(t=>`<div class="d">${t[0]}</div><div class="t">${t[1]}<small>${t[2]}</small></div><span class="tg${t[4]?' p':''}">${t[3]}</span>`).join('');
+const C=[["OGROSG","20% · SG"],["OGRO10","impressos SG"],["MCMANIS","LP de SG"],["Nome + 10","influs SG"],["SEMPASSAS","26 a 28/12"]];
+document.getElementById('cup').innerHTML=C.map(c=>`<span class="chip"><b>${c[0]}</b> ${c[1]}</span>`).join('');
+const E=["Giveaway de SG","Panfleto nos pedidos da Øliver's e da Temakeria","Vida de Ogro aos sábados","TikTok do Ogro","2 disparos de WhatsApp por semana"];
+document.getElementById('ext').innerHTML=E.map(e=>`<span class="chip">${e}</span>`).join('');
+const V=[["Batata de presente",36,"#C4A46C","#1a1a1a"],["Funil de anúncios",32,"#B22222","#fff"],["Kits Amigo Ogro",11,"#8B1A1A","#fff"],["Natal da Firma",10,"#5b3d24","#fff"],["Lacre",6,"#6b625a","#fff"],["Kit influs",5,"#3a322c","#fff"]];
+document.getElementById('split').innerHTML=V.map(v=>`<div style="width:${v[1]}%;background:${v[2]};color:${v[3]}">${v[1]}%<span>&nbsp;${v[1]>=30?v[0]:''}</span></div>`).join('');
+document.getElementById('leg').innerHTML=V.map(v=>`<span><i style="background:${v[2]}"></i>${v[0]} · ${v[1]}%</span>`).join('');
 }
 </script>
 </body>
