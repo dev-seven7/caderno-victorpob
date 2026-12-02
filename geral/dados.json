@@ -1,7 +1,51 @@
 {
- "gerado_em": "2026-12-01 17:10",
+ "gerado_em": "2026-12-02 19:52",
  "repo": "dev-seven7/cs-ogro-steaks",
  "demandas": [
+  {
+   "n": 63,
+   "titulo": "Card de base e operação",
+   "estado": "open",
+   "situacao": "Fora do board",
+   "status_board": null,
+   "prioridade": null,
+   "no_board": false,
+   "frente": "Base e operação",
+   "donos": [
+    "victorpobgruporobfood"
+   ],
+   "criada": "2026-12-02",
+   "atualizada": "2026-12-02",
+   "dias_sem_mov": 0
+  },
+  {
+   "n": 62,
+   "titulo": "Card de base e operação",
+   "estado": "open",
+   "situacao": "No board, sem status",
+   "status_board": null,
+   "prioridade": null,
+   "no_board": true,
+   "frente": "Base e operação",
+   "donos": [],
+   "criada": "2026-12-02",
+   "atualizada": "2026-12-02",
+   "dias_sem_mov": 0
+  },
+  {
+   "n": 61,
+   "titulo": "Card de base e operação",
+   "estado": "open",
+   "situacao": "No board, sem status",
+   "status_board": null,
+   "prioridade": null,
+   "no_board": true,
+   "frente": "Base e operação",
+   "donos": [],
+   "criada": "2026-12-02",
+   "atualizada": "2026-12-02",
+   "dias_sem_mov": 0
+  },
   {
    "n": 60,
    "titulo": "Card de conteúdo",
@@ -16,7 +60,7 @@
    ],
    "criada": "2026-12-01",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 59,
@@ -31,8 +75,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-30",
-   "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "atualizada": "2026-12-02",
+   "dias_sem_mov": 0
   },
   {
    "n": 58,
@@ -48,7 +92,7 @@
    ],
    "criada": "2026-11-27",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 52,
@@ -64,7 +108,7 @@
    ],
    "criada": "2026-11-23",
    "atualizada": "2026-11-27",
-   "dias_sem_mov": 4
+   "dias_sem_mov": 5
   },
   {
    "n": 50,
@@ -81,7 +125,7 @@
    ],
    "criada": "2026-11-19",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 49,
@@ -98,7 +142,7 @@
    ],
    "criada": "2026-11-19",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 44,
@@ -112,7 +156,7 @@
    "donos": [],
    "criada": "2026-11-13",
    "atualizada": "2026-11-28",
-   "dias_sem_mov": 3
+   "dias_sem_mov": 4
   },
   {
    "n": 43,
@@ -129,7 +173,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 41,
@@ -146,7 +190,7 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-11-12",
-   "atualizada": "2026-12-01",
+   "atualizada": "2026-12-02",
    "dias_sem_mov": 0
   },
   {
@@ -163,7 +207,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 34,
@@ -180,7 +224,7 @@
    ],
    "criada": "2026-11-06",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 30,
@@ -196,7 +240,7 @@
    ],
    "criada": "2026-10-15",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 27,
@@ -213,7 +257,7 @@
    ],
    "criada": "2026-10-15",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 18,
@@ -229,7 +273,7 @@
    ],
    "criada": "2026-09-21",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 17,
@@ -246,7 +290,7 @@
    ],
    "criada": "2026-09-21",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 16,
@@ -263,7 +307,7 @@
    ],
    "criada": "2026-09-21",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 15,
@@ -280,7 +324,7 @@
    ],
    "criada": "2026-09-21",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 14,
@@ -297,8 +341,8 @@
     "victorpobgruporobfood"
    ],
    "criada": "2026-09-17",
-   "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "atualizada": "2026-12-02",
+   "dias_sem_mov": 0
   },
   {
    "n": 9,
@@ -315,7 +359,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 7,
@@ -332,7 +376,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 6,
@@ -349,7 +393,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 5,
@@ -366,7 +410,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 57,
@@ -380,7 +424,7 @@
    "donos": [],
    "criada": "2026-11-27",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 56,
@@ -394,7 +438,7 @@
    "donos": [],
    "criada": "2026-11-26",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 55,
@@ -410,7 +454,7 @@
    ],
    "criada": "2026-11-25",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 54,
@@ -424,7 +468,7 @@
    "donos": [],
    "criada": "2026-11-25",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 53,
@@ -440,7 +484,7 @@
    ],
    "criada": "2026-11-23",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 51,
@@ -454,7 +498,7 @@
    "donos": [],
    "criada": "2026-11-23",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 48,
@@ -470,7 +514,7 @@
    ],
    "criada": "2026-11-19",
    "atualizada": "2026-12-01",
-   "dias_sem_mov": 0
+   "dias_sem_mov": 1
   },
   {
    "n": 45,
@@ -486,7 +530,7 @@
    ],
    "criada": "2026-11-17",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 39,
@@ -502,7 +546,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 38,
@@ -518,7 +562,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 37,
@@ -534,7 +578,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 36,
@@ -550,7 +594,7 @@
    ],
    "criada": "2026-11-12",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 33,
@@ -568,7 +612,7 @@
    ],
    "criada": "2026-11-04",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 32,
@@ -585,7 +629,7 @@
    ],
    "criada": "2026-10-26",
    "atualizada": "2026-11-07",
-   "dias_sem_mov": 24
+   "dias_sem_mov": 25
   },
   {
    "n": 31,
@@ -601,7 +645,7 @@
    ],
    "criada": "2026-10-20",
    "atualizada": "2026-11-09",
-   "dias_sem_mov": 22
+   "dias_sem_mov": 23
   },
   {
    "n": 29,
@@ -618,7 +662,7 @@
    ],
    "criada": "2026-10-15",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 28,
@@ -635,7 +679,7 @@
    ],
    "criada": "2026-10-15",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 26,
@@ -652,7 +696,7 @@
    ],
    "criada": "2026-10-15",
    "atualizada": "2026-10-26",
-   "dias_sem_mov": 36
+   "dias_sem_mov": 37
   },
   {
    "n": 25,
@@ -666,7 +710,7 @@
    "donos": [],
    "criada": "2026-10-07",
    "atualizada": "2026-11-09",
-   "dias_sem_mov": 22
+   "dias_sem_mov": 23
   },
   {
    "n": 24,
@@ -680,7 +724,7 @@
    "donos": [],
    "criada": "2026-10-07",
    "atualizada": "2026-11-09",
-   "dias_sem_mov": 22
+   "dias_sem_mov": 23
   },
   {
    "n": 23,
@@ -694,7 +738,7 @@
    "donos": [],
    "criada": "2026-10-07",
    "atualizada": "2026-11-09",
-   "dias_sem_mov": 22
+   "dias_sem_mov": 23
   },
   {
    "n": 22,
@@ -711,7 +755,7 @@
    ],
    "criada": "2026-10-05",
    "atualizada": "2026-10-15",
-   "dias_sem_mov": 47
+   "dias_sem_mov": 48
   },
   {
    "n": 21,
@@ -727,7 +771,7 @@
    ],
    "criada": "2026-10-01",
    "atualizada": "2026-11-11",
-   "dias_sem_mov": 20
+   "dias_sem_mov": 21
   },
   {
    "n": 20,
@@ -745,7 +789,7 @@
    ],
    "criada": "2026-09-30",
    "atualizada": "2026-11-07",
-   "dias_sem_mov": 24
+   "dias_sem_mov": 25
   },
   {
    "n": 19,
@@ -763,7 +807,7 @@
    ],
    "criada": "2026-09-28",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   },
   {
    "n": 13,
@@ -779,7 +823,7 @@
    ],
    "criada": "2026-09-16",
    "atualizada": "2026-10-08",
-   "dias_sem_mov": 54
+   "dias_sem_mov": 55
   },
   {
    "n": 12,
@@ -795,7 +839,7 @@
    ],
    "criada": "2026-09-16",
    "atualizada": "2026-10-05",
-   "dias_sem_mov": 57
+   "dias_sem_mov": 58
   },
   {
    "n": 11,
@@ -811,7 +855,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-09-11",
-   "dias_sem_mov": 81
+   "dias_sem_mov": 82
   },
   {
    "n": 10,
@@ -828,7 +872,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-10-05",
-   "dias_sem_mov": 57
+   "dias_sem_mov": 58
   },
   {
    "n": 8,
@@ -845,7 +889,7 @@
    ],
    "criada": "2026-09-11",
    "atualizada": "2026-11-30",
-   "dias_sem_mov": 1
+   "dias_sem_mov": 2
   },
   {
    "n": 4,
@@ -859,7 +903,7 @@
    "donos": [],
    "criada": "2026-09-10",
    "atualizada": "2026-11-24",
-   "dias_sem_mov": 7
+   "dias_sem_mov": 8
   },
   {
    "n": 3,
@@ -875,7 +919,7 @@
    ],
    "criada": "2026-08-31",
    "atualizada": "2026-09-08",
-   "dias_sem_mov": 84
+   "dias_sem_mov": 85
   },
   {
    "n": 2,
@@ -891,7 +935,7 @@
    ],
    "criada": "2026-08-31",
    "atualizada": "2026-09-08",
-   "dias_sem_mov": 84
+   "dias_sem_mov": 85
   },
   {
    "n": 1,
@@ -909,7 +953,7 @@
    ],
    "criada": "2026-08-31",
    "atualizada": "2026-11-29",
-   "dias_sem_mov": 2
+   "dias_sem_mov": 3
   }
  ]
 }
