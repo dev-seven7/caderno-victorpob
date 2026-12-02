@@ -219,6 +219,7 @@ footer a { color: var(--kraft); }
     <button type="button" class="tab" data-tab="metas">Metas</button>
     <button type="button" class="tab" data-tab="plano">Plano</button>
     <button type="button" class="tab" data-tab="estrategia">Estratégia</button>
+    <button type="button" class="tab" data-tab="natal">Natal de Ogro</button>
     <button type="button" class="tab" data-tab="regioes">Regiões em atenção</button>
     <button type="button" class="tab" data-tab="datas">Datas</button>
     <button type="button" class="tab" data-tab="pautas">Trends e pautas</button>
@@ -376,6 +377,28 @@ footer a { color: var(--kraft); }
     <div class="cols" id="dims"></div>
   </section>
 
+  <!-- ============ NATAL DE OGRO ============ -->
+  <section class="sec" id="natal" hidden>
+    <h2>Natal de Ogro · campanha de dezembro</h2>
+    <p class="note"><b>2026 já deu. No Natal, o Ogro não dá desconto: dá presente.</b> O Ogro Bells (no ar desde 01/12) é o presente, São Gonçalo é a casa nova e a Farm Frites banca a batata de presente com a verba de contrato que ainda não foi usada. Página completa para a apresentação da Manu: <a href="../dezembro-26/">dezembro-26</a>. Também no <a href="../#natal">caderno</a>.</p>
+    <div class="cols">
+      <div class="card"><h3>Começa · 01 a 06/12</h3><div>Ogro Bells no ar e inauguração de SG (04/12). De 01 a 09/12 é a base do Bells sem brinde.</div></div>
+      <div class="card"><h3>Cresce · 07 a 24/12</h3><div>Tráfego pós-inauguração, Zona Sul e Farm Frites: o Bells vem com batata de presente, e o público passa a dar o presente.</div></div>
+      <div class="card"><h3>Fecha · 25 a 31/12</h3><div>Natal e virada nos quadros fixos; SEMPASSAS de 26 a 28/12.</div></div>
+    </div>
+    <div class="card"><h3>Quatro estratégias com a Farm Frites · proposta</h3><div class="tw"><table><thead><tr><th>Estratégia</th><th>Quando</th><th>Funil</th><th>Por que funciona</th><th>Medida</th></tr></thead><tbody>
+      <tr><td><b>Presente do Ogro</b></td><td>10 a 20/12</td><td>Fundo</td><td>Todo Ogro Bells vai com batata de presente. Presente vale mais que desconto do mesmo custo e não ensina a esperar promoção.</td><td>Bells por dia contra 01 a 09/12; leitura em 15/12</td></tr>
+      <tr><td><b>Amigo Ogro</b></td><td>11 a 23/12</td><td>Topo</td><td>Concurso cultural: marca quem merece um Ogro de Natal. O Jimmy escolhe 20 histórias e o presente chega na porta.</td><td>Comentários com marcação, seguidores novos</td></tr>
+      <tr><td><b>O Sino do Ogro</b></td><td>10 a 20/12</td><td>Meio</td><td>Contador real de presentes nos stories, com enquetes. Sem verba; os vídeos viram remarketing.</td><td>Respostas, toques no link</td></tr>
+      <tr><td><b>Natal da Firma · Zona Sul</b></td><td>10 a 23/12</td><td>Fundo local</td><td>Pedido da turma em Copacabana e Botafogo leva batata família; kits nos lugares do plano das Regiões.</td><td>Pedidos grandes, QR, venda em %</td></tr>
+    </tbody></table></div></div>
+    <div class="card"><h3>Falta para levar à Farm Frites</h3><div class="tw"><table><thead><tr><th>Ponto</th><th>Quem</th></tr></thead><tbody>
+      <tr><td>Formato da verba (dinheiro, produto ou mídia) e uso da marca deles no lacre</td><td>Mathias</td></tr>
+      <tr><td>Custo real da porção, estoque nas lojas até 09/12, cadastro do item com batata nos três canais</td><td>Alline</td></tr>
+      <tr><td>Aprovação do nome e das quatro ações</td><td>Manu, Matheus, Bárbara</td></tr>
+    </tbody></table></div></div>
+  </section>
+
   <!-- ============ REGIÕES EM ATENÇÃO ============ -->
   <section class="sec" id="regioes" hidden>
     <h2>Regiões em atenção</h2>
@@ -517,8 +540,11 @@ const AGENDA = [
   ["2026-12-03", "Sorteio do giveaway (5 combos McManis) · influs recebem", "Feed, stories", "Luiza, Victor"],
   ["2026-12-04", "Inauguração SG · fundo de funil OGROSG + descoberta ligados · e-mail/WhatsApp pra base da LP", "Tudo", "Victor"],
   ["2026-12-05", "Vida de Ogro · ep. 1", "Feed, TikTok", "Victor"],
-  ["2026-12-06", "Teaser BL1 do burger novo", "Feed, stories", "Victor"],
-  ["2026-12-08", "Teaser BL2 + TikTok do burger novo · cadastro do burger novo no CD (sócios)", "Feed, TikTok, CD", "Victor, sócios"],
+  ["2026-12-04", "Prazo da página de dezembro do Ogro (dezembro-26) para a apresentação da Manu", "Link", "Victor"],
+  ["2026-12-09", "Natal de Ogro: item Bells + batata de presente cadastrado e lacre nas lojas (se a Farm Frites aprovar)", "CD, iFood, 99Food", "Alline, Victor"],
+  ["2026-12-10", "Natal de Ogro: Presente do Ogro e O Sino do Ogro começam (até 20/12)", "Ads, stories", "Victor"],
+  ["2026-12-11", "Natal de Ogro: Amigo Ogro abre (até 17/12; entregas 21 a 23/12)", "Feed, Ads", "Victor, Jimmy"],
+  ["2026-12-15", "Natal de Ogro: leitura do meio do Presente (Bells contra 01 a 09/12)", "Ads", "Victor"],
   ["2026-12-07", "Regiões em atenção: começa a produção (1ª leva: Macaé e Copacabana)", "Vídeo, arte", "Otávio, Victor"],
   ["2026-12-09", "Regiões: revisão da 1ª leva e decisão liga ou não liga, por unidade", "Ads", "Bárbara, Matheus, Victor"],
   ["2026-12-10", "Regiões: anúncios no ar nas unidades liberadas (até 23/12)", "Ads", "Victor"],
@@ -530,11 +556,12 @@ const AGENDA = [
 const DATAS = [
   ["2026-11-27", "Black Friday · \"Saiu do controle\"", "P.C.Q por R$ 1,00 só no Cardápio Digital, 1 por carrinho, com pedido mínimo. SG fora.", "comercial", 7],
   ["2026-11-28", "Pós-Black · só Ogro Steaks", "Remarketing de quem viu a Black (28/11 a 02/12)", "comercial", 2],
-  ["2026-11-30", "Mistério do produto novo", "\"Ouviu isso? 🔔\" · nada de nome, foto ou ingrediente até 09/12", "operação", 3],
+  ["2026-12-01", "Ogro Bells no ar", "Burger de Natal nas 14 lojas, banner no Cardápio Digital", "comercial", 10],
   ["2026-12-01", "Operação de SG começa", "Treino da equipe e gravação da 2ª leva (01 a 03/12)", "operação", 7],
   ["2026-12-04", "Inauguração de São Gonçalo", "100% delivery, 21 bairros · OGROSG 20% (mín. R$ 90), OGRO10 nos impressos, MCMANIS na LP · a Luiza sai e o Ogro fica com o Victor", "operação", 14],
   ["2026-12-05", "Vida de Ogro · estreia da série de sábado", "12 episódios até 27/02 · sexta, sábado e domingo nunca sem feed, stories e TikTok", "conteúdo", 5],
-  ["2026-12-09", "burger novo + Dia do Profissional da Culinária", "Lançamento do burger novo · post da premiação dos games (TGA1, véspera de 10/12)", "comercial", 10],
+  ["2026-12-09", "Dia do Profissional da Culinária", "Post da premiação dos games (TGA1, véspera de 10/12)", "comercial", 5],
+  ["2026-12-10", "Natal de Ogro · Presente do Ogro × Farm Frites", "Todo Ogro Bells vai com batata de presente até 20/12 (proposta)", "comercial", 10],
   ["2026-12-16", "Vingadores · véspera da estreia", "Combos pra Dividir: \"Seu destino na chapa\"", "cultura pop", 5],
   ["2026-12-17", "Leitura de SG", "relatório do 1º ciclo da #03 e da #05, que seguem até 17/01", "operação", 1],
   ["2026-12-19", "Duna · sábado", "Quem Fez o Seu em 60 fps: a tempestade de tempero", "cultura pop", 5],
@@ -668,7 +695,7 @@ const MELHORIAS = [
 
 const CAMPANHAS = [
   ["Novembro · Black", "\"Saiu do controle\"", "P.C.Q por R$ 1,00 só no Cardápio Digital, combos fortes e cashback pra dezembro. Pós-Black só fala de Ogro."],
-  ["Dezembro · Captação", "\"Já deu por 2026\"", "O cansaço de decidir, cozinhar e resolver. SG em 04/12, burger novo em 09/12, Uva-Passa no pós-Natal."],
+  ["Dezembro · Captação", "\"Já deu por 2026\"", "O cansaço de decidir, cozinhar e resolver. Ogro Bells no ar desde 01/12, SG em 04/12, campanha de marca “Natal de Ogro” com a Farm Frites (proposta), Uva-Passa no pós-Natal."],
   ["Janeiro · Conversão", "\"Janeiro sem fogão\"", "Calor, férias e o janeiro que não acaba. BBB, São Sebastião, Oscar e o jogo de terror de escolhas."],
   ["Fevereiro · Recompra", "\"Pós-bloco\"", "Carnaval e o ano que começa depois dele. Quem já pediu volta pelo cashback, pelo vale \"Um Mês de Ogro\" e pelos pontos."]
 ];
