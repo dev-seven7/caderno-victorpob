@@ -132,7 +132,26 @@
   .lista{display:grid;gap:.55rem;padding:0;margin:0;list-style:none}
   .lista li{background:var(--coal2);border:1px solid var(--line);border-radius:.7rem;padding:.7rem .9rem;color:var(--txt2);font-size:.9rem}
   .lista li b{color:#fff}
+  .z0{color:var(--bad)!important}.zerr{color:var(--warn)!important}.zok{color:var(--ok)!important}
+  .sub-h{font-family:'Bebas Neue';font-size:1.5rem;color:#fff;letter-spacing:.02em;margin:1.8rem 0 .5rem}
+  .kpis-cmp{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:0 0 .6rem}
+  .kpis-cmp .kpi{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:.6rem;row-gap:.25rem}
+  .kpis-cmp .kpi>small:first-child{grid-column:1/-1;color:var(--txt);font-weight:700;font-size:.86rem;margin-bottom:.2rem}
+  .kpis-cmp .kpi b{font-size:1.7rem}.kpis-cmp .kpi b span{color:var(--txt3);font-size:1rem}
+  .tab-busca td small,.tab-desc td small{color:var(--txt3)}.tab-busca td b{font-size:1.05rem;margin-right:.2rem}
+  .tab-busca{max-height:560px;overflow-y:auto}.tab-desc td{font-size:.84rem;vertical-align:top}.tab-desc td:first-child{min-width:150px}
+  .tab-desc small.aj{color:var(--cheddar)}.vs b.in{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:var(--flame)}
   .tabela{overflow-x:auto;border:1px solid var(--line);border-radius:.9rem}
+  @media (max-width:640px){
+    .tab-busca thead,.tab-desc thead{display:none}
+    .tab-busca tr,.tab-desc tr{display:block;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+    .tab-busca td,.tab-desc td{display:block;border:0;padding:.15rem 0;white-space:normal;overflow-wrap:anywhere}
+    .tab-desc td:first-child{min-width:0}
+    .tab-busca td:nth-child(2)::before,.tab-desc td:nth-child(2)::before{content:"Atual: ";color:var(--txt3);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+    .tab-busca td:nth-child(3)::before,.tab-desc td:nth-child(3)::before{content:"Protótipo: ";color:var(--flame);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+    .tab-busca{max-height:none}
+    .tab-busca table,.tab-desc table,.tab-busca tbody,.tab-desc tbody{display:block;min-width:0;width:100%}
+  }
   table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:560px}
   th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid #262626;vertical-align:top}
   th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);background:#121212}
@@ -197,17 +216,17 @@
   <div class="wrap">
     <span class="kicker">Piloto 1 · Databite Angular Migration Engine</span>
     <h1 class="display">Cardápio Digital: atual × <em>protótipo</em> × Angular</h1>
-    <p class="lead">O que o protótipo do Ogro faz a mais que o Cardápio Digital de hoje, e cada diferencial já escrito em TypeScript/Angular para o time da Databite revisar e integrar. Comparação feita em 27/11 com a versão do protótipo que está no ar: cardápio já atualizado para dezembro, com os Pontos Ogro e o Ogro Bells.</p>
+    <p class="lead">O que o protótipo do Ogro faz a mais que o Cardápio Digital de hoje, e cada diferencial já escrito em TypeScript/Angular para o time da Databite revisar e integrar. Comparação com a versão do protótipo que está no ar: cardápio de dezembro, Pontos Ogro e Ogro Bells (27/11). Produtos, busca e descrições medidos lado a lado em 02/12.</p>
     <div class="chips">
       <span class="chip st-info">Prototype only</span>
-      <span class="chip st-ok">Regras: 44/44 testes</span>
+      <span class="chip st-ok">Regras: 49/49 testes</span>
       <span class="chip st-warn">Angular: build não rodado</span>
       <span class="chip st-bad">Cardápio atual é React 18.2</span>
     </div>
     <div class="kpis">
-      <div class="kpi"><b>18</b><small>diferenciais do protótipo</small></div>
-      <div class="kpi"><b>14<span>/18</span></b><small>já em código</small></div>
-      <div class="kpi"><b>44<span>/44</span></b><small>testes das regras passando</small></div>
+      <div class="kpi"><b>19</b><small>diferenciais do protótipo</small></div>
+      <div class="kpi"><b>14<span>/19</span></b><small>já em código</small></div>
+      <div class="kpi"><b>49<span>/49</span></b><small>testes das regras passando</small></div>
       <div class="kpi"><b>51</b><small>eventos de medição, iguais no protótipo e no código</small></div>
     </div>
   </div>
@@ -216,7 +235,8 @@
 <nav aria-label="Seções">
   <div class="wrap">
     <a href="#lado-a-lado">Veja em vídeo</a>
-    <a href="#diferenciais">18 diferenciais</a>
+    <a href="#diferenciais">19 diferenciais</a>
+    <a href="#busca-seo">Busca e descrições</a>
     <a href="#atual-melhor">O que veio do atual</a>
     <a href="#arquitetura">Arquitetura</a>
     <a href="#status">Status e testes</a>
@@ -272,11 +292,11 @@
   </section>
 
   <section id="diferenciais">
-    <div class="sec-h"><span class="n">02</span><h2>Os 18 diferenciais, com o código</h2></div>
+    <div class="sec-h"><span class="n">02</span><h2>Os 19 diferenciais, com o código</h2></div>
     <p class="sec-sub">Cada card compara o Cardápio atual com o protótipo e abre o código que implementa o diferencial. Sacola, cupom e checkout do atual não foram testados: a loja estava fechada e não fazemos pedido real.</p>
     <div class="filtros" role="group" aria-label="Filtrar diferenciais">
-      <button class="f-btn" data-f="todos" aria-pressed="true">Todos (18)</button>
-      <button class="f-btn" data-f="ok" aria-pressed="false">Testado (10)</button>
+      <button class="f-btn" data-f="todos" aria-pressed="true">Todos (19)</button>
+      <button class="f-btn" data-f="ok" aria-pressed="false">Testado (11)</button>
       <button class="f-btn" data-f="parcial" aria-pressed="false">Em código, sem teste (4)</button>
       <button class="f-btn" data-f="bloq" aria-pressed="false">Sem código ainda (4)</button>
     </div>
@@ -466,17 +486,24 @@
       </article>
 
       <article class="dif" data-st="ok">
-        <div class="dif-top"><span class="dif-n">4</span><div><h3>Busca que perdoa acento + filtros</h3><div class="meta"><span class="chip st-ok">3 testes ok</span></div></div></div>
-        <div class="vs"><div><b>Atual</b>Busca no cardápio.</div><div class="novo"><b>Protótipo</b>"coco" acha X-Cocó; filtros Frango, Costela, Bacon, Até R$ 40 e Pra dividir.</div></div>
+        <div class="dif-top"><span class="dif-n">4</span><div><h3>Busca que entende o cliente + filtros</h3><div class="meta"><span class="chip st-ok">8 testes ok</span><span class="chip st-info">Medido nos dois em 02/12</span></div></div></div>
+        <div class="vs"><div><b>Atual</b>Texto exato: "hamburguer" sem acento, "xbacon", "pcq", "cheeseburger", "natal" e "coco" acham 0; "mel" acha 14 (por causa de "caramelizada"); "doce" acha os Nuggets.</div><div class="novo"><b>Protótipo</b>Sem acento e pontuação, P.C.Q = PCQ = pcq, palavra inteira, sinônimos do jeito que o cliente escreve; filtros Frango, Costela, Bacon, Até R$ 40 e Pra dividir. Os 36 termos lado a lado na <a href="#busca-seo">seção 03</a>.</div></div>
         <details class="cod"><summary>Ver código · busca-e-filtros.ts</summary><span class="arq-nome">src/app/features/cardapio/domain/busca-e-filtros.ts</span><pre><code><span class="k">import</span> <span class="k">type</span> { Centavos, Produto } <span class="k">from</span> <span class="s">'./models'</span>;
 
 <span class="c">/**
- * DIFERENCIAL 4 · Busca que perdoa acento + filtros de 1 toque.
+ * DIFERENCIAL 4 · Busca que entende o cliente + filtros de 1 toque.
  *
- * O Cardápio atual tem busca. O protótipo acrescenta:
- * - busca sem acento e sem maiúscula ("cocó" acha "X-Cocó", "brasileirissimo" acha "Brasileiríssimo");
- * - filtros rápidos: Frango, Costela, Bacon, Até R$ 40, Pra dividir;
- * - número de resultados, que vai na medição (busca com 0 resultado = produto que o cliente quer e não tem).
+ * Medido no Cardápio atual em 02/12/2026 (loja Tijuca): "hamburguer" sem acento acha 0 produtos;
+ * "xbacon", "x-salada", "cheeseburger", "pcq", "duplo", "natal" e "mussarela" também acham 0;
+ * "mel" acha 14 (casa com "caramelizada") e "doce" acha os Nuggets (casa com "agridoce").
+ *
+ * A busca do protótipo:
+ * - ignora acento, maiúscula e pontuação ("hamburguer" = "hambúrguer", "x-bacon" = "x bacon");
+ * - junta sigla com ponto ("P.C.Q" = "PCQ" = "pcq");
+ * - cada palavra precisa COMEÇAR uma palavra do produto ("mel" não acha "caramelizada");
+ * - entende o jeito que o cliente escreve (SINONIMOS): erros de grafia ficam aqui, não na descrição;
+ * - lê nome + descrição + categoria, não o texto de ajustes;
+ * - devolve o número de resultados para a medição (busca com 0 = produto que o cliente quer e não tem).
  */</span>
 
 <span class="c">/** Minúsculas, sem acento: "Cocó" → "coco". */</span>
@@ -484,7 +511,45 @@
   <span class="k">return</span> texto.normalize(<span class="s">'NFD'</span>).replace(/[̀-ͯ]/g, <span class="s">''</span>).toLowerCase();
 }
 
-<span class="k">const</span> contem = (p: Produto, termo: string) =&gt; normalizar(<span class="s">`${p.nome} ${p.descricao}`</span>).includes(normalizar(termo));
+<span class="c">/** Forma de busca: sem acento, sigla junta, pontuação vira espaço, "180 g" = "180g". Com espaço nas pontas. */</span>
+<span class="k">export</span> <span class="k">function</span> formaDeBusca(texto: string): string {
+  <span class="k">const</span> t = normalizar(texto)
+    .replace(/\b(?:[a-z]\.){<span class="n">2</span>,}[a-z]?\b/g, m =&gt; m.replace(/\./g, <span class="s">''</span>))
+    .replace(/[-–/().,:;+!]/g, <span class="s">' '</span>)
+    .replace(/(\d)\s+(g|ml|l|litros?)\b/g, <span class="s">'$1$2'</span>)
+    .replace(/\s+/g, <span class="s">' '</span>)
+    .trim();
+  <span class="k">return</span> <span class="s">` ${t} `</span>;
+}
+
+<span class="c">/** Como o cliente escreve → como o cardápio escreve (qualquer uma das opções serve). Mesma lista do protótipo. */</span>
+<span class="k">export</span> <span class="k">const</span> SINONIMOS: Readonly&lt;Record&lt;string, ReadonlyArray&lt;string&gt;&gt;&gt; = {
+  hamburger: [<span class="s">'hamburguer'</span>, <span class="s">'burger'</span>], hamburgue: [<span class="s">'hamburguer'</span>], hamburguers: [<span class="s">'hamburguer'</span>],
+  burger: [<span class="s">'burger'</span>, <span class="s">'hamburguer'</span>], burguer: [<span class="s">'burger'</span>, <span class="s">'hamburguer'</span>],
+  sanduiche: [<span class="s">'lanche'</span>, <span class="s">'sanduiche'</span>], sanduba: [<span class="s">'lanche'</span>], lanches: [<span class="s">'lanche'</span>, <span class="s">'hamburguer'</span>],
+  xbacon: [<span class="s">'x bacon'</span>], xsalada: [<span class="s">'x salada'</span>], cheese: [<span class="s">'cheeseburger'</span>, <span class="s">'cheese'</span>, <span class="s">'cheddar'</span>], <span class="s">'cheese burger'</span>: [<span class="s">'cheeseburger'</span>],
+  mussarela: [<span class="s">'mucarela'</span>], muzzarela: [<span class="s">'mucarela'</span>], mozarela: [<span class="s">'mucarela'</span>], mozzarella: [<span class="s">'mucarela'</span>], mussarella: [<span class="s">'mucarela'</span>],
+  apimentado: [<span class="s">'picante'</span>], pimenta: [<span class="s">'picante'</span>], spicy: [<span class="s">'picante'</span>], abacate: [<span class="s">'abacate'</span>, <span class="s">'avocadonese'</span>], guacamole: [<span class="s">'abacate'</span>],
+  lancamento: [<span class="s">'novidade'</span>], novo: [<span class="s">'novidade'</span>], natalino: [<span class="s">'natal'</span>],
+  refri: [<span class="s">'refrigerante'</span>], refris: [<span class="s">'refrigerante'</span>], cocacola: [<span class="s">'coca cola'</span>], cerva: [<span class="s">'cerveja'</span>], breja: [<span class="s">'cerveja'</span>],
+  fritas: [<span class="s">'fritas'</span>, <span class="s">'batata'</span>], batatinha: [<span class="s">'batata'</span>], nugget: [<span class="s">'nuggets'</span>], molhos: [<span class="s">'molho'</span>, <span class="s">'maionese'</span>],
+  doces: [<span class="s">'doce'</span>, <span class="s">'sobremesa'</span>], sobremesas: [<span class="s">'sobremesa'</span>], casal: [<span class="s">'2 pessoas'</span>, <span class="s">'casal'</span>],
+  familia: [<span class="s">'familia'</span>, <span class="s">'galera'</span>, <span class="s">'3 pessoas'</span>], dupla: [<span class="s">'dupla'</span>, <span class="s">'2 pessoas'</span>], galinha: [<span class="s">'frango'</span>], costelinha: [<span class="s">'costela'</span>],
+};
+
+<span class="c">/** O produto aparece para este termo? Todas as palavras precisam achar (cada uma por si ou por sinônimo). */</span>
+<span class="k">export</span> <span class="k">function</span> buscaAcha(produto: Produto, termo: string, nomeCategoria = <span class="s">''</span>): boolean {
+  <span class="k">const</span> txt = formaDeBusca(<span class="s">`${produto.nome} ${produto.descricao} ${nomeCategoria}`</span>);
+  <span class="k">let</span> q = formaDeBusca(termo);
+  <span class="k">const</span> exigencias: string[][] = [];
+  <span class="k">for</span> (<span class="k">const</span> [de, para] <span class="k">of</span> Object.entries(SINONIMOS)) {
+    <span class="k">if</span> (de.includes(<span class="s">' '</span>) &amp;&amp; q.includes(<span class="s">` ${de} `</span>)) { exigencias.push([...para]); q = q.replace(<span class="s">` ${de} `</span>, <span class="s">' '</span>); }
+  }
+  q.trim().split(<span class="s">' '</span>).filter(Boolean).forEach(t =&gt; exigencias.push(SINONIMOS[t] ? [t, ...SINONIMOS[t]] : [t]));
+  <span class="k">return</span> exigencias.every(ops =&gt; ops.some(op =&gt; txt.includes(<span class="s">` ${formaDeBusca(op).trim()}`</span>)));
+}
+
+<span class="k">const</span> contem = (p: Produto, termo: string) =&gt; buscaAcha(p, termo);
 
 <span class="k">export</span> <span class="k">interface</span> FiltroRapido {
   <span class="k">readonly</span> id: string;
@@ -506,14 +571,15 @@
   ];
 }
 
-<span class="c">/** Busca + filtros ligados (todos precisam valer). */</span>
+<span class="c">/** Busca + filtros ligados (todos precisam valer). nomesCategoria: id → nome ("doce" → "Sobremesas"). */</span>
 <span class="k">export</span> <span class="k">function</span> filtrarCardapio(
   produtos: ReadonlyArray&lt;Produto&gt;,
   termo: string,
   filtrosAtivos: ReadonlyArray&lt;FiltroRapido&gt;,
+  nomesCategoria: Readonly&lt;Record&lt;string, string&gt;&gt; = {},
 ): Produto[] {
   <span class="k">const</span> t = termo.trim();
-  <span class="k">return</span> produtos.filter(p =&gt; (!t || contem(p, t)) &amp;&amp; filtrosAtivos.every(f =&gt; f.aceita(p)));
+  <span class="k">return</span> produtos.filter(p =&gt; (!t || buscaAcha(p, t, nomesCategoria[p.categoriaId] ?? <span class="s">''</span>)) &amp;&amp; filtrosAtivos.every(f =&gt; f.aceita(p)));
 }</code></pre></details>
       </article>
 
@@ -679,7 +745,11 @@
 <span class="k">export</span> <span class="k">interface</span> Produto {
   <span class="k">readonly</span> id: string;
   <span class="k">readonly</span> nome: string;
+  <span class="c">/** O que o produto é, começando pelo termo que o cliente busca ("X-salada do Ogro…"). É o que o card mostra e a busca lê. */</span>
   <span class="k">readonly</span> descricao: string;
+  <span class="c">/** Ajustes reais do produto (carne 120/180 g, troca de batata, refri…). Só na ficha; fica fora da busca
+   *  para "sobremesa" não trazer todo burger que diz "leva junto sobremesa". */</span>
+  <span class="k">readonly</span> ajustesTexto?: string;
   <span class="k">readonly</span> preco: Centavos;
   <span class="k">readonly</span> categoriaId: string;
   <span class="k">readonly</span> grupos: ReadonlyArray&lt;GrupoOpcoes&gt;;
@@ -1810,19 +1880,196 @@
         <p class="arqs">No Angular: a mesma fonte AV1 → VP9 → MP4 da diretiva do card 3 (<code>ui/video-produto.directive.ts</code>), aplicada ao carrossel quando o contrato de banners (B13) existir.</p>
       </article>
 
+      <article class="dif" data-st="ok">
+        <div class="dif-top"><span class="dif-n">19</span><div><h3>Descrições escritas para a busca, com os ajustes</h3><div class="meta"><span class="chip st-ok">65 buscas ok no protótipo</span><span class="chip st-info">Texto pronto para colar (B3)</span></div></div></div>
+        <div class="vs"><div><b>Atual</b>12 produtos sem descrição; "blend" em 24 descrições; inglês colado no português; nenhuma diz o peso da carne nem o que dá para trocar.</div><div class="novo"><b>Protótipo</b>53 de 53 com descrição. Começa pelo que o cliente digita ("X-salada do Ogro", "Hambúrguer de costela"), com peso real e só ingrediente que o produto tem. Os ajustes reais (carne 120/180 g, batata, refri, leva junto) ficam numa parte separada, na ficha. Exemplos na <a href="#busca-seo">seção 03</a>.</div></div>
+        <details class="cod"><summary>Ver código · models.ts (campo ajustesTexto)</summary><span class="arq-nome">src/app/features/cardapio/domain/models.ts</span><pre><code><span class="c">/**
+ * Modelos de tela do Cardápio Digital (view models).
+ *
+ * São o formato que os componentes consomem. O formato da API (DTO) fica em
+ * `data-access/dto` e chega aqui por um adapter, quando o contrato existir (B1–B4).
+ * Dinheiro: sempre em centavos inteiros (`Centavos`), nunca em float.
+ */</span>
+
+<span class="c">/** Valor monetário em centavos inteiros (R$ 44,90 = 4490). */</span>
+<span class="k">export</span> <span class="k">type</span> Centavos = number;
+
+<span class="c">/** Faixa de funcionamento no formato gravado pela Databite: "HH:MM". */</span>
+<span class="k">export</span> <span class="k">interface</span> Turno {
+  <span class="k">readonly</span> inicio: string;
+  <span class="k">readonly</span> fim: string;
+}
+
+<span class="c">/**
+ * Horário da semana, índice 0 = domingo … 6 = sábado. `null` = fechada no dia.
+ * Turno que passa da meia-noite vem como ["18:00","23:59"] + ["00:00","05:00"]:
+ * o "00:00–05:00" é a madrugada SEGUINTE daquela mesma noite.
+ */</span>
+<span class="k">export</span> <span class="k">type</span> HorarioSemana = ReadonlyArray&lt;ReadonlyArray&lt;Turno&gt; | <span class="k">null</span>&gt;;
+
+<span class="k">export</span> <span class="k">interface</span> Loja {
+  <span class="k">readonly</span> id: string;
+  <span class="k">readonly</span> nome: string;
+  <span class="k">readonly</span> regiao: string;
+  <span class="k">readonly</span> horarios: HorarioSemana;
+  <span class="c">/** Data de abertura quando a loja ainda não abriu ("em breve"). */</span>
+  <span class="k">readonly</span> emBreve?: string;
+}
+
+<span class="k">export</span> <span class="k">interface</span> Opcao {
+  <span class="k">readonly</span> id: string;
+  <span class="k">readonly</span> nome: string;
+  <span class="k">readonly</span> preco: Centavos;
+}
+
+<span class="c">/**
+ * Grupo de opções no mesmo modelo que o Cardápio atual já usa:
+ * "Escolha 1 opção · OBRIGATÓRIO" = min 1, max 1; "Escolha até 10 opções" = min 0, max 10.
+ */</span>
+<span class="k">export</span> <span class="k">interface</span> GrupoOpcoes {
+  <span class="k">readonly</span> id: string;
+  <span class="k">readonly</span> titulo: string;
+  <span class="k">readonly</span> min: number;
+  <span class="k">readonly</span> max: number;
+  <span class="c">/** true = stepper por opção (pode repetir a mesma); false = rádio/checkbox. */</span>
+  <span class="k">readonly</span> repetir: boolean;
+  <span class="k">readonly</span> opcoes: ReadonlyArray&lt;Opcao&gt;;
+  <span class="c">/** Grupo que só aparece quando outra opção está marcada (ex.: bebida que só aparece depois de marcar um combo; confirmar se a API tem grupo condicional, B4). */</span>
+  <span class="k">readonly</span> visivelSe?: { <span class="k">readonly</span> grupoId: string; <span class="k">readonly</span> opcaoId: string };
+}
+
+<span class="k">export</span> <span class="k">interface</span> Produto {
+  <span class="k">readonly</span> id: string;
+  <span class="k">readonly</span> nome: string;
+  <span class="c">/** O que o produto é, começando pelo termo que o cliente busca ("X-salada do Ogro…"). É o que o card mostra e a busca lê. */</span>
+  <span class="k">readonly</span> descricao: string;
+  <span class="c">/** Ajustes reais do produto (carne 120/180 g, troca de batata, refri…). Só na ficha; fica fora da busca
+   *  para "sobremesa" não trazer todo burger que diz "leva junto sobremesa". */</span>
+  <span class="k">readonly</span> ajustesTexto?: string;
+  <span class="k">readonly</span> preco: Centavos;
+  <span class="k">readonly</span> categoriaId: string;
+  <span class="k">readonly</span> grupos: ReadonlyArray&lt;GrupoOpcoes&gt;;
+  <span class="k">readonly</span> imagem?: string;
+  <span class="c">/** Base do vídeo curto do produto (sem extensão); ausente = só foto. */</span>
+  <span class="k">readonly</span> video?: string;
+  <span class="c">/** Posição no ranking "Mais pedidos" (1 = primeiro). */</span>
+  <span class="k">readonly</span> rankMaisPedidos?: number;
+}
+
+<span class="c">/** Seleção do cliente: grupoId → (opcaoId → quantidade). */</span>
+<span class="k">export</span> <span class="k">type</span> Selecao = Readonly&lt;Record&lt;string, Readonly&lt;Record&lt;string, number&gt;&gt;&gt;&gt;;
+
+<span class="k">export</span> <span class="k">interface</span> ItemSacola {
+  <span class="c">/** produtoId + seleção + ajustes: itens iguais se somam, diferentes ficam separados. */</span>
+  <span class="k">readonly</span> chave: string;
+  <span class="k">readonly</span> produtoId: string;
+  <span class="k">readonly</span> categoriaId: string;
+  <span class="k">readonly</span> quantidade: number;
+  <span class="k">readonly</span> selecao: Selecao;
+  <span class="k">readonly</span> ajustes: ReadonlyArray&lt;string&gt;;
+  <span class="k">readonly</span> observacao?: string;
+  <span class="c">/** Estimativa da tela. O valor que vale é o da cotação do servidor (B6). */</span>
+  <span class="k">readonly</span> precoUnitarioEstimado: Centavos;
+}</code></pre></details>
+      </article>
+
     </div>
     <p class="arqs" style="margin-top:1rem">O protótipo também tem, ainda sem código Angular: lembrete de sacola guardada (fatia F6) e carrossel de banners (depende do contrato B13). O acompanhamento do pedido (status ao vivo, chegada em hora de relógio, etapas com hora, aviso ao sair e falar com a loja) e o Pix seguem bloqueados até os contratos B8–B10: no ar, cada etapa precisa vir do PDV da loja.</p>
   </section>
 
+<!-- BUSCA-SEO:INICIO · gerado por pagina/gerar-secao-busca-seo.py, não editar à mão -->
+  <section id="busca-seo">
+    <div class="sec-h"><span class="n">03</span><h2>Busca e descrições: medido nos dois</h2></div>
+    <p class="sec-sub">Em 02/12 digitei os mesmos 36 termos na busca do Cardápio Digital no ar (loja Tijuca) e na do protótipo, e comparei produto por produto o cardápio e as descrições. Pedido da Alline e da Manu: descrição boa para busca, sem nada que o produto não tenha.</p>
+
+    <div class="kpis kpis-cmp">
+      <div class="kpi"><small>Buscas sem resultado</small><b class="z0">18<span>/36</span></b><small>atual</small><b class="zok">0<span>/36</span></b><small>protótipo</small></div>
+      <div class="kpi"><small>Busca que traz o produto errado</small><b class="zerr">3</b><small>atual (mel, sobremesa, doce)</small><b class="zok">0</b><small>protótipo</small></div>
+      <div class="kpi"><small>Produtos sem descrição</small><b class="z0">12</b><small>atual</small><b class="zok">0<span>/53</span></b><small>protótipo</small></div>
+      <div class="kpi"><small>Mesmo produto em 2 categorias</small><b class="zerr">4</b><small>atual (60 cards, 56 nomes)</small><b class="zok">0</b><small>protótipo (53 produtos)</small></div>
+    </div>
+
+    <h3 class="sub-h">1 · Os mesmos produtos</h3>
+    <div class="vs"><div><b>Atual</b>60 cards com 56 nomes. Repetidos em duas categorias: Ogro Gpt, Combo: Ogro Festival + Batata + Bebida, Combo: Mc Manis + Batata + Bebida, P.C.Q (Pão, Carne e Queijo). Três itens que são o mesmo produto com outro nome: "Combo: Pão, Carne e Queijo" (= Combo P.C.Q), "Coca-Cola lata 350ml" e "Refrigerantes lata 350ml" (R$ 0,00), ambos já dentro de "Escolha seu Refrigerante lata". Categorias com nome vencido: "Halloween do Ogro Steaks", "Os Mais Vendidos da Lapa", "Black Friday".</div>
+    <div class="novo"><b>Protótipo</b>Os 53 produtos do atual, cada um uma vez só, com o preço e as opções reais lidos do atual em 02/12. Inclui o "2x Burgers + 2x Batatas + 2x Bebidas" e o "Combo Ogro Bells", com vídeo leve feito da foto oficial (~19 KB no card, em AV1).</div></div>
+
+    <h3 class="sub-h">2 · A busca, termo por termo</h3>
+    <p class="arqs">Número = produtos que aparecem depois de digitar. <b class="z0">Vermelho</b>: nada. <b class="zerr">Amarelo</b>: acha, mas o produto errado.</p>
+    <div class="tabela tab-busca"><table>
+      <thead><tr><th>O cliente digita</th><th>Atual</th><th>Protótipo</th></tr></thead>
+      <tbody>
+        <tr><td><code>hamburguer</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">27</b> <small>2 Burgers + 1 Batata G · 3 Burgers + 3 Batatas P · 4 P.C.Q (Pão, Carne 120g e Queijo) …</small></td></tr>
+        <tr><td><code>hambúrguer</code></td><td><b class="">1</b> <small>só &#x27;Monte Seu Hambúrguer&#x27;</small></td><td><b class="zok">27</b> <small>2 Burgers + 1 Batata G · 3 Burgers + 3 Batatas P · 4 P.C.Q (Pão, Carne 120g e Queijo) …</small></td></tr>
+        <tr><td><code>burger</code></td><td><b class="">11</b></td><td><b class="zok">31</b> <small>2 Burgers + 1 Batata G · 3 Burgers + 3 Batatas P · 4 P.C.Q (Pão, Carne 120g e Queijo) …</small></td></tr>
+        <tr><td><code>lanche</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">4</b> <small>Ogro da Galera · Combo Notdog · Notdog …</small></td></tr>
+        <tr><td><code>x-bacon</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">4</b> <small>Combo Ogro GPT · Combo X Bacon · Ogro GPT …</small></td></tr>
+        <tr><td><code>xbacon</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">4</b> <small>Combo Ogro GPT · Combo X Bacon · Ogro GPT …</small></td></tr>
+        <tr><td><code>x bacon</code></td><td><b class="">1</b></td><td><b class="zok">4</b> <small>Combo Ogro GPT · Combo X Bacon · Ogro GPT …</small></td></tr>
+        <tr><td><code>x-salada</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">4</b> <small>Dupla Clássica · Combo Ogro GPT · Ogro GPT …</small></td></tr>
+        <tr><td><code>cheeseburger</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">6</b> <small>4 P.C.Q (Pão, Carne 120g e Queijo) · Combo Quarter Ogro · Combo P.C.Q …</small></td></tr>
+        <tr><td><code>pcq</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">3</b> <small>4 P.C.Q (Pão, Carne 120g e Queijo) · Combo P.C.Q · P.C.Q (Pão, Carne e Queijo)</small></td></tr>
+        <tr><td><code>p.c.q</code></td><td><b class="">4</b> <small>4 = inclui o P.C.Q repetido da categoria Black Friday</small></td><td><b class="zok">3</b> <small>4 P.C.Q (Pão, Carne 120g e Queijo) · Combo P.C.Q · P.C.Q (Pão, Carne e Queijo)</small></td></tr>
+        <tr><td><code>P.C.Q</code></td><td><b class="">4</b></td><td><b class="zok">3</b> <small>4 P.C.Q (Pão, Carne 120g e Queijo) · Combo P.C.Q · P.C.Q (Pão, Carne e Queijo)</small></td></tr>
+        <tr><td><code>duplo</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">5</b> <small>Dupla Monstro · Combo Texano · Hiper McManis + Batata …</small></td></tr>
+        <tr><td><code>bacon</code></td><td><b class="">8</b></td><td><b class="zok">6</b> <small>Combo Ogro Festival · Combo Ogro GPT · Combo X Bacon …</small></td></tr>
+        <tr><td><code>costela</code></td><td><b class="">4</b></td><td><b class="zok">5</b> <small>Dupla Monstro · Combo Ogrostela · Combo Notdog …</small></td></tr>
+        <tr><td><code>frango</code></td><td><b class="">2</b></td><td><b class="zok">3</b> <small>Ogro da Galera · Combo X-Cocó · X-Cocó do Ogro</small></td></tr>
+        <tr><td><code>picante</code></td><td><b class="">1</b></td><td><b class="zok">1</b> <small>Cabrón</small></td></tr>
+        <tr><td><code>apimentado</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">1</b> <small>Cabrón</small></td></tr>
+        <tr><td><code>mel</code></td><td><b class="zerr">14</b> <small>casa com &#x27;caramelizada&#x27; (14 produtos, 1 certo)</small></td><td><b class="zok">1</b> <small>Brasileiríssimo</small></td></tr>
+        <tr><td><code>muçarela</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">2</b> <small>Combo Ogro Bells · Ogro Bells</small></td></tr>
+        <tr><td><code>mussarela</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">2</b> <small>Combo Ogro Bells · Ogro Bells</small></td></tr>
+        <tr><td><code>natal</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">2</b> <small>Combo Ogro Bells · Ogro Bells</small></td></tr>
+        <tr><td><code>coalho</code></td><td><b class="">1</b></td><td><b class="zok">1</b> <small>Brasileiríssimo</small></td></tr>
+        <tr><td><code>sobremesa</code></td><td><b class="zerr">1</b> <small>acha &#x27;Monte Seu Hambúrguer&#x27; (texto &#x27;Sobremesas&#x27; na descrição), nenhuma sobremesa</small></td><td><b class="zok">3</b> <small>Brownie com gotas de chocolate · Cookie de Chocolate · Cookie de Baunilha</small></td></tr>
+        <tr><td><code>doce</code></td><td><b class="zerr">1</b> <small>acha Nuggets (&#x27;agridoce&#x27;)</small></td><td><b class="zok">3</b> <small>Brownie com gotas de chocolate · Cookie de Chocolate · Cookie de Baunilha</small></td></tr>
+        <tr><td><code>refri</code></td><td><b class="">4</b></td><td><b class="zok">15</b> <small>2 McManis + 2 Batatas + 2 Refri · 2x Burgers + 2x Batatas + 2x Bebidas · Combo Ogro Bells …</small></td></tr>
+        <tr><td><code>refrigerante</code></td><td><b class="">3</b></td><td><b class="zok">15</b> <small>2 McManis + 2 Batatas + 2 Refri · 2x Burgers + 2x Batatas + 2x Bebidas · Combo Ogro Bells …</small></td></tr>
+        <tr><td><code>coca zero</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">1</b> <small>Refrigerante lata 350ml</small></td></tr>
+        <tr><td><code>2 litros</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">2</b> <small>Guaraná Antarctica · Pepsi</small></td></tr>
+        <tr><td><code>agua com gas</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">1</b> <small>Água 500ml</small></td></tr>
+        <tr><td><code>cerveja</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">2</b> <small>Corona Extra long neck 330ml · Stella Artois puro malte 330ml</small></td></tr>
+        <tr><td><code>casal</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">1</b> <small>2x Burgers + 2x Batatas + 2x Bebidas</small></td></tr>
+        <tr><td><code>2 pessoas</code></td><td><b class="">1</b></td><td><b class="zok">1</b> <small>2x Burgers + 2x Batatas + 2x Bebidas</small></td></tr>
+        <tr><td><code>batata frita</code></td><td><b class="">1</b></td><td><b class="zok">22</b> <small>2 Burgers + 1 Batata G · 3 Burgers + 3 Batatas P · 2 McManis + 2 Batatas + 2 Refri …</small></td></tr>
+        <tr><td><code>nuggets</code></td><td><b class="">2</b></td><td><b class="zok">3</b> <small>Ogro da Galera · McManis + Batata P + Bebida + Nuggets (4) · Nuggets com Barbecue</small></td></tr>
+        <tr><td><code>coco</code></td><td><b class="z0">0</b> <small>nada</small></td><td><b class="zok">3</b> <small>Ogro da Galera · Combo X-Cocó · X-Cocó do Ogro</small></td></tr>
+      </tbody>
+    </table></div>
+    <div class="vs"><div><b>Atual</b>Procura o texto exato em qualquer lugar: "hamburguer" sem acento não acha "Hambúrguer"; "mel" acha "caramelizada"; "doce" acha "agridoce"; não entende "xbacon", "pcq", "mussarela", "2 litros".</div>
+    <div class="novo"><b>Protótipo</b>Ignora acento e pontuação; P.C.Q = PCQ = pcq; cada palavra precisa começar uma palavra do produto; entende o jeito que o cliente escreve (lista de sinônimos: os erros de grafia ficam na busca, não poluem a descrição). Lê nome, descrição e categoria; não lê os ajustes, então "sobremesa" traz só as sobremesas. Teste com 65 termos: 0 falhas. No código: card 4, <code>buscaAcha</code> em <code>domain/busca-e-filtros.ts</code>.</div></div>
+
+    <h3 class="sub-h">3 · As descrições</h3>
+    <div class="vs"><div><b>Atual</b>12 produtos sem descrição (Brownie com gotas de chocolate, Coca-Cola 600ml, Coca-Cola lata 350ml, Cookie de Baunilha, Cookie de Chocolate, Corona Extra long neck 330ml, Escolha seu Refrigerante lata de 350ml, Maioneses do Ogro, Pepsi, Refrigerante Antarctica Soda, Stella Artois puro malte 330ml, Água). "Blend" em 24 descrições (a Alline pediu "hambúrguer" no lugar). Inglês colado no português em 27. "Gourmet" na Batata Canoa (fora do manual da marca). Ingredientes certos, mas sem o termo de busca e sem o peso da carne.</div>
+    <div class="novo"><b>Protótipo</b>53 de 53 com descrição, em duas partes. <b class="in">O que é</b>: começa pelo que o cliente digita ("X-salada do Ogro", "Cheeseburger estilo americano", "Hambúrguer de costela", "Hambúrguer de Natal"), com peso real (120 g ou 180 g) e só ingrediente que o produto tem; é o que o card mostra e o que a busca lê. <b class="in">Ajustes</b>: só o que existe nas opções do atual (carne 120/180 g, troca da batata P pela G ou canoa, refri normal ou zero, leva junto com desconto); aparecem na ficha. "Sem cebola" fica fora, porque o atual não tem esse campo. Inglês pronto à parte, sem misturar.</div></div>
+    <div class="tabela tab-desc"><table>
+      <thead><tr><th>Produto</th><th>Atual (parte em português)</th><th>Protótipo</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mc Manis</b><br><small>busca: hambúrguer com cebola caramelizada</small></td><td>Carro chefe da casa. Blend bovino, american cheese, cebola caramelizada e maionese artesanal de alhos confitados, tudo isso no espetacular pão brioche.</td><td>Hambúrguer carro-chefe do Ogro: carne bovina de 120 g (ou 180 g na Fome de Ogro), american cheese, cebola caramelizada e maionese artesanal de alho confitado no pão brioche.<br><small class="aj">Ajustes, na ficha: Leva junto batata, refri ou sobremesa com desconto.</small></td></tr>
+        <tr><td><b>American</b><br><small>busca: x-salada</small></td><td>Blend bovino, maionese de alho, american cheese fatiado, alface, tomate e picles no pão brioche.</td><td>X-salada do Ogro, hambúrguer clássico com salada: carne bovina de 120 g (ou 180 g na Fome de Ogro), american cheese, alface, tomate, picles e maionese de alho no pão brioche.<br><small class="aj">Ajustes, na ficha: Leva junto batata, refri ou sobremesa com desconto.</small></td></tr>
+        <tr><td><b>P.C.Q (Pão, Carne e Queijo)</b><br><small>busca: cheeseburger</small></td><td>O simples que dá certo. Blend bovino, queijo american cheese e maionese artesanal de alho confitados no pão brioche.</td><td>PCQ, cheeseburger simples de pão, carne e queijo: carne bovina de 120 g (ou 180 g na Fome de Ogro), american cheese e maionese artesanal de alho confitado no pão brioche. O simples que dá certo.<br><small class="aj">Ajustes, na ficha: Leva junto batata, refri ou sobremesa com desconto.</small></td></tr>
+        <tr><td><b>X Bacon</b><br><small>busca: x-bacon</small></td><td>Um burguer bruto e saboroso. Blend bovino, american cheese, maionese de alhos confitados e fatias de bacon, um delicioso molho barbecue no pão brioche.</td><td>X-Bacon (x bacon) de hambúrguer artesanal: carne bovina de 120 g (ou 180 g na Fome de Ogro), american cheese, fatias de bacon, maionese de alho confitado e barbecue no pão brioche.<br><small class="aj">Ajustes, na ficha: Leva junto batata, refri ou sobremesa com desconto.</small></td></tr>
+        <tr><td><b>Ogro Bells</b><br><small>busca: hambúrguer de Natal com muçarela</small></td><td>Brioche, Burger de 120g ou 180g, Fior de Latte, tomate tostado na chapa, maionese de ervas</td><td>Hambúrguer de Natal do Ogro, novidade de dezembro: carne bovina de 120 g (ou 180 g na Fome de Ogro), muçarela fior di latte derretida, tomate tostado na chapa e maionese de ervas no pão brioche.<br><small class="aj">Ajustes, na ficha: Leva junto batata, refri ou sobremesa com desconto.</small></td></tr>
+        <tr><td><b>Combo: Mc Manis + Batata + Bebida</b><br><small>busca: combo de hambúrguer com batata e refrigerante</small></td><td>Blend bovino, american cheese, cebola caramelizada e maionese artesanal de alho confitado, tudo isso no espetacular pão brioche. Acompanhado de Batata e Bebida.</td><td>Combo McManis, o carro-chefe da casa: carne bovina de 120 g (ou 180 g na Fome de Ogro), american cheese, cebola caramelizada e maionese artesanal de alho confitado no pão brioche + batata frita + refrigerante lata 350 ml.<br><small class="aj">Ajustes, na ficha: Troca a batata palito P pela G ou pela canoa. Refri à escolha: Coca-Cola, Guaraná Antarctica, Pepsi, Sprite ou Fanta, normal ou zero.</small></td></tr>
+        <tr><td><b>Batata Belga Canoa G</b><br><small>busca: batata canoa</small></td><td>Experimente a textura única das nossas batatas canoa belgas! Crocantes por fora, macias por dentro e com um corte que retém ainda mais sabor. Ideais como acompanhamento gourmet.</td><td>Batata frita belga em corte canoa, porção G: crocante por fora, macia por dentro.</td></tr>
+        <tr><td><b>Brownie com gotas de chocolate</b><br><small>busca: brownie</small></td><td><span class="z0">sem descrição</span></td><td>Brownie de chocolate com gotas de chocolate. Sobremesa doce pra fechar o pedido.</td></tr>
+        <tr><td><b>Água</b><br><small>busca: água com gás</small></td><td><span class="z0">sem descrição</span></td><td>Água 500 ml: água sem gás ou água com gás.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="arqs">As 53 descrições (atual × nova × ajustes × inglês) estão na planilha da issue cs-ogro-steaks#52, prontas para a Databite colar. No código, o produto ganhou o campo <code>ajustesTexto</code> (<code>domain/models.ts</code>), separado da <code>descricao</code>.</p>
+  </section>
+<!-- BUSCA-SEO:FIM -->
+
   <section id="atual-melhor">
-    <div class="sec-h"><span class="n">03</span><h2>O que veio do Cardápio atual</h2></div>
-    <p class="sec-sub">Seis coisas que o Cardápio atual já faz bem. O protótipo faz as seis, com alguma melhora.</p>
+    <div class="sec-h"><span class="n">04</span><h2>O que veio do Cardápio atual</h2></div>
+    <p class="sec-sub">Sete coisas que o Cardápio atual já faz bem. O protótipo faz as sete, com alguma melhora.</p>
     <div class="tabela"><table>
       <thead><tr><th>O atual faz</th><th>O protótipo faz</th><th>Código</th></tr></thead>
       <tbody>
         <tr><td>Opções reais, com mínimo, máximo e preço</td><td>As mesmas opções, mais "Já vem com" e a opção grátis já marcada</td><td>selecao.ts</td></tr>
         <tr><td>URL própria por produto</td><td>URL legível, compartilhar, e voltar do celular fecha a ficha</td><td>link-direto.ts</td></tr>
         <tr><td>"Monte seu hambúrguer"</td><td>Montado na tela com recortes das fotos do cardápio, com o preço real</td><td>monte.ts</td></tr>
+        <tr><td>O cardápio inteiro</td><td>Os mesmos 53 produtos, com preço e opções relidos do atual em 02/12, sem os repetidos</td><td>Dados do cardápio (B3)</td></tr>
         <tr><td>Mais bebidas</td><td>Pepsi (lata, Black, 1,5 l, 2 l), Antarctica Soda, tamanhos de Guaraná, água com e sem gás, H2OH Limoneto</td><td>Dados do cardápio (B3)</td></tr>
         <tr><td>Ampliar imagem</td><td>Foto grande só quando o cliente pede; toque aproxima</td><td>zoom-foto.component.ts</td></tr>
         <tr><td>Preço real de cada item na ficha</td><td>O card mostra o mesmo preço da ficha real (ex.: Combo McManis R$ 71,70, Ogro GPT R$ 57,90), e a troca por pontos cobre exatamente esse valor</td><td>pontos.ts (precoMinimo)</td></tr>
@@ -1831,7 +2078,7 @@
   </section>
 
   <section id="arquitetura">
-    <div class="sec-h"><span class="n">04</span><h2>Como o código está organizado</h2></div>
+    <div class="sec-h"><span class="n">05</span><h2>Como o código está organizado</h2></div>
     <p class="sec-sub">Quatro camadas. As regras não conhecem Angular: por isso passam nos testes sem framework e servem mesmo que a Databite decida fazer o Cardápio novo em React.</p>
     <div class="arq">
       <div class="camada pura"><h3>domain/</h3><p>Regras de negócio: horários, seleção e "Já vem com", Monte seu hambúrguer, cupom, Pontos Ogro, agendamento, busca, link de campanha. Dinheiro em centavos inteiros.</p><ul><li>12 arquivos + 6 de testes</li><li>Funções puras: recebem a hora, não leem o relógio</li></ul></div>
@@ -1842,12 +2089,12 @@
   </section>
 
   <section id="status">
-    <div class="sec-h"><span class="n">05</span><h2>Status e testes</h2></div>
+    <div class="sec-h"><span class="n">06</span><h2>Status e testes</h2></div>
     <p class="sec-sub">Pela regra da skill, NOT_RUN não conta como aprovado. A entrega é um candidato de integração (PROTOTYPE_ONLY), não código homologado.</p>
     <div class="tabela"><table>
       <thead><tr><th>Gate</th><th>Status</th><th>Evidência</th></tr></thead>
       <tbody>
-        <tr><td>Testes das regras (domain)</td><td><span class="chip st-ok">PASS</span></td><td>44 de 44, exit 0, Node 26.12, 27/11/2026. Os testes usam a sintaxe Jasmine/Jest e rodam no CI do Angular sem mudança.</td></tr>
+        <tr><td>Testes das regras (domain)</td><td><span class="chip st-ok">PASS</span></td><td>49 de 49, exit 0, Node 26.12, 02/12/2026. Os testes usam a sintaxe Jasmine/Jest e rodam no CI do Angular sem mudança.</td></tr>
         <tr><td>Eventos do código × protótipo</td><td><span class="chip st-ok">PASS</span></td><td>51 de 51 nomes iguais ao mapa do protótipo, conferidos por script em 27/11.</td></tr>
         <tr><td>Build, lint e typecheck do Angular</td><td><span class="chip st-warn">Não rodado</span></td><td>O Angular não está instalado aqui. O código assume Angular 17+ (standalone, signals, @if/@for) até a Databite confirmar a versão.</td></tr>
         <tr><td>Testes de componente</td><td><span class="chip st-warn">Não rodado</span></td><td>Dependem do TestBed do Angular.</td></tr>
@@ -1858,6 +2105,11 @@
     <details class="testes"><summary>Ver a saída dos testes</summary><pre><code>ok   busca e filtros › busca sem acento
   ok   busca e filtros › filtros rápidos combinam com a busca
   ok   busca e filtros › busca sem resultado devolve lista vazia (vira evento de medição)
+  ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › hamburguer sem acento acha o mesmo que com acento
+  ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › sigla com ou sem ponto: P.C.Q = PCQ = pcq
+  ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › jeitos de escrever: xbacon, x salada, mussarela, apimentado, 2l
+  ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › palavra inteira: "mel" não acha "caramelizada", "doce" não acha nuggets
+  ok   busca que entende o cliente (medido no atual em 02/12: estes termos acham 0 ou o produto errado) › natal e novidade acham o burger do mês
   ok   ajustes em 1 toque › só sugere o que o produto tem
   ok   horarios › emenda a madrugada na noite do mesmo dia
   ok   horarios › sábado 2h está aberta pelo turno de sexta
@@ -1900,12 +2152,12 @@
   ok   selecao › respeita o máximo do grupo
   ok   selecao › a mesma escolha gera a mesma chave, em qualquer ordem
 
-6 arquivos · 44 testes · 44 passaram · 0 falharam</code></pre></details>
+6 arquivos · 49 testes · 49 passaram · 0 falharam</code></pre></details>
   </section>
 
   <section id="databite">
-    <div class="sec-h"><span class="n">06</span><h2>O que falta da Databite</h2></div>
-    <p class="sec-sub">Com estas 11 respostas o código sai do protótipo e entra no repositório deles.</p>
+    <div class="sec-h"><span class="n">07</span><h2>O que falta da Databite</h2></div>
+    <p class="sec-sub">Com estas 12 respostas o código sai do protótipo e entra no repositório deles.</p>
     <div class="aviso" style="margin-bottom:1rem">Verificado em 25/11: o Cardápio Digital atual é <b>React 18.2</b>, não Angular. A primeira decisão é deles: o Cardápio novo sai em Angular, como CRM e PDV, ou em React, como o atual?</div>
     <ol class="p0">
       <li data-id="A1"><b>Angular ou React</b> para o Cardápio novo.</li>
@@ -1918,6 +2170,7 @@
       <li data-id="B8"><b>Criar pedido</b> com chave de idempotência.</li>
       <li data-id="C1"><b>Como a API representa dinheiro</b> e arredonda desconto.</li>
       <li data-id="B17"><b>Carteira de pontos:</b> saldo, extrato, validade e crédito na entrega, presos ao WhatsApp do cliente.</li>
+      <li data-id="B18"><b>Busca e descrições:</b> trocar a busca de texto exato pela busca por palavra com sinônimos (card 4) e colar as 53 descrições novas, com os ajustes num campo separado da descrição.</li>
       <li data-id="G1"><b>Ponto focal técnico</b> do lado deles.</li>
     </ol>
   </section>
@@ -1927,7 +2180,7 @@
 
 <footer>
   <div class="wrap">
-    Caderno do Victor · Ogro Steaks · 27/11/2026 · Issue <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/54">cs-ogro-steaks#54</a> · Protótipo: <a href="../cardapio-digital/">cardapio-digital</a> · <a href="../">voltar ao caderno</a>
+    Caderno do Victor · Ogro Steaks · 02/12/2026 · Issue <a href="https://github.com/dev-seven7/cs-ogro-steaks/issues/54">cs-ogro-steaks#54</a> · Protótipo: <a href="../cardapio-digital/">cardapio-digital</a> · <a href="../">voltar ao caderno</a>
   </div>
 </footer>
 
@@ -1957,8 +2210,8 @@
         prototipo: ['O burger que o cliente monta aparece na tela, camada por camada', 'O pão já vem incluído ("Já vem com")', 'O total aparece no botão Adicionar'],
       },
       busca: {
-        atual: ['Busca no cardápio, sem filtros', 'Buscar "coco" não acha o X-Cocó: a lista fica vazia (falta o acento)'],
-        prototipo: ['"coco" acha o X-Cocó, mesmo sem acento', 'Filtros de 1 toque: Frango, Costela, Bacon, Até R$ 40, Pra dividir', 'Mostra quantas opções sobraram: "21 opções em Até R$ 40"'],
+        atual: ['Busca no cardápio, sem filtros', 'Buscar "coco" não acha o X-Cocó: a lista fica vazia (falta o acento)', 'Medido de novo em 02/12: 18 de 36 buscas comuns acham 0 (seção 03)'],
+        prototipo: ['"coco" acha o X-Cocó, mesmo sem acento', 'As mesmas 36 buscas: 0 sem resultado (seção 03)', 'Filtros de 1 toque: Frango, Costela, Bacon, Até R$ 40, Pra dividir', 'Mostra quantas opções sobraram: "21 opções em Até R$ 40"'],
       },
       foto: {
         atual: ['"Ampliar imagem" abre a foto maior num quadro, com a descrição e "Ver produto"', 'Foto parada, sem vídeo do produto'],
