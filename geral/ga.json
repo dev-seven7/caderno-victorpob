@@ -1,0 +1,62 @@
+{
+  "periodo": "05/11 a 03/12/2026",
+  "lido_em": "04/12/2026",
+  "nota": "GA4 do site ogrosteaks.com.br + Cardápio Digital. Página pública: vendas só em %, sem faturamento. Cortes por burger, botão, loja e bairro existem desde 17/11.",
+  "kpis": [
+    {"k": "usuarios", "lbl": "Pessoas no site e no cardápio", "v": 2236, "sub": "quase todas novas (2.229 primeiras visitas)"},
+    {"k": "sessoes", "lbl": "Visitas", "v": 2638, "sub": "1 min 04 s por visita"},
+    {"k": "engaj", "lbl": "Visitas engajadas", "v": 81.6, "fmt": "pct", "sub": "ficaram, rolaram ou clicaram"},
+    {"k": "mobile", "lbl": "No celular", "v": 95.5, "fmt": "pct", "sub": "4,6% no computador"},
+    {"k": "pedido", "lbl": "Cliques em Peça agora", "v": 1217, "sub": "753 pessoas foram para o cardápio"},
+    {"k": "leads", "lbl": "Cadastros na LP de SG", "v": 530, "sub": "pessoas que liberaram o cupom"},
+    {"k": "conv", "lbl": "Viu produto e comprou", "v": 14.7, "fmt": "pct", "sub": "no Cardápio Digital"}
+  ],
+  "destaques": [
+    ["P.C.Q puxou o mês", "56% de tudo que foi visto no cardápio e quase metade das unidades vendidas. A Black serviu de porta de entrada."],
+    ["O público chega pelo celular e pela bio", "95% no celular. Os três botões da bio somam 497 cliques: a bio é a vitrine que mais leva ao pedido."],
+    ["O carrinho é onde se perde", "De quem põe no carrinho, 57% não chegam ao checkout. Quem chega ao checkout compra 8 em 10 vezes."],
+    ["SG chegou quente", "952 pessoas na LP, 530 cadastros e 309 seguiram para o cardápio de SG. Um em três bairros consultados está fora da área."]
+  ],
+  "funil": {
+    "txt": "O maior vazamento está entre o carrinho e o checkout. Do checkout para a compra passa 80%: quem decide pagar, paga. No computador a conversão cai para 6,5% (31 pessoas), no celular é 15,2%.",
+    "etapas": [["Viu um produto", 544, 100], ["Pôs no carrinho", 234, 43.0], ["Iniciou o checkout", 100, 18.4], ["Comprou", null, 14.7]]
+  },
+  "burgers": {
+    "txt": "O P.C.Q domina por causa da Black, mas fora dele o interesse se espalha: Mc Manis é o burger fixo mais procurado no cardápio, e o American lidera os cliques do site depois do P.C.Q. Ogrostela e Texano são vistos e quase não vão para o carrinho: vale olhar foto e descrição deles.",
+    "vistos": [["P.C.Q (Pão, Carne e Queijo)", 780], ["Mc Manis", 122], ["2 Burgers + 1 Batata G", 69], ["Ogro Gpt", 31], ["3 Burgers + 3 Batatas P", 22], ["American", 20], ["Combo Mc Manis + Batata + Bebida", 17], ["Ogrostela", 15], ["Monte seu Hambúrguer", 15], ["Hiper Mc Manis + Batata", 14], ["Ogro Festival Burger", 13], ["X Bacon", 12], ["Combo Ogro Gpt + Batata + Bebida", 12], ["Texano", 10]],
+    "carrinho": [["P.C.Q (Pão, Carne e Queijo)", 432], ["Mc Manis", 38], ["Nuggets (com Barbecue)", 21], ["Batata Frita", 14], ["2 Burgers + 1 Batata G", 11], ["3 Burgers + 3 Batatas P", 10], ["Combo Ogro Gpt + Batata + Bebida", 9], ["Promo 2 Mc Manis + 2 Batatas + 2 Refri", 9], ["Hiper Mc Manis + Batata", 8], ["Maioneses do Ogro", 8], ["Ogro Gpt", 6], ["X Bacon", 6], ["American", 4], ["Ogrostela", 1]],
+    "vendidos_pct": [["P.C.Q (Pão, Carne e Queijo)", 48.4], ["Mc Manis", 4.7], ["Hiper Mc Manis + Batata", 4.2], ["2 Burgers + 1 Batata G", 3.7], ["3 Burgers + 3 Batatas P", 3.7], ["Combo Ogro Gpt + Batata + Bebida", 3.7], ["Maioneses do Ogro", 3.2], ["X Bacon", 2.6], ["Batata Frita", 2.1], ["American", 1.6], ["Ogro Gpt", 1.6], ["Nuggets (com Barbecue)", 1.6], ["Promo 2 Mc Manis + 2 Batatas + 2 Refri", 1.6], ["2x Burgers + 2x Batatas + 2x Bebidas", 1.6]],
+    "site": [["P.C.Q (Pão, Carne e Queijo)", 45], ["American", 14], ["McManis", 9], ["Ogrostela", 7], ["Hiper McManis", 3], ["X Bacon", 3], ["Quentão Burger", 2], ["Ogro GPT", 2], ["Cabrón", 1], ["Notdog", 1], ["Smash Burger (2 carnes)", 1], ["Texano", 1]]
+  },
+  "botoes": {
+    "txt": "O botão mais clicado é o da tela do cupom de SG: quem se cadastra já vai pedir. Em seguida vem a bio (bio, unidades da bio e botão fixo da bio). No site, o topo e o hero puxam mais que os botões dentro do cardápio.",
+    "posicao": [["Tela do cupom (LP SG)", 404], ["Bio · lista de unidades", 222], ["Bio · botão principal", 208], ["Bio · botão fixo", 67], ["Página Unidades", 66], ["Home · hero", 61], ["Topo do site", 58], ["Cardápio · P.C.Q", 45], ["Home · botão fixo", 17], ["Cardápio · American", 14], ["Cardápio · faixa final", 9], ["Cardápio · botão fixo", 8], ["Cardápio · McManis", 8], ["Cardápio · Ogrostela", 7]],
+    "destino": [["Escolher a loja depois (geral)", 525], ["São Gonçalo", 404], ["Niterói", 60], ["Vista Alegre", 31], ["Recreio", 30], ["Tijuca/Grajaú", 28], ["Barra da Tijuca", 22], ["Lapa", 21], ["Botafogo", 20], ["Araruama", 18], ["Região Oceânica", 16], ["Barra Olímpica", 12], ["Copacabana", 11], ["Macaé", 11], ["Ilha do Governador", 8]]
+  },
+  "lojas": {
+    "txt": "Lapa, Recreio, Vista Alegre, Barra Olímpica e Araruama convertem acima de 10%. A Tijuca é a 3ª loja mais vista e converte só 2,9%: vale olhar preço, taxa e tempo de entrega. Copacabana, Ilha, Barra da Tijuca e Macaé confirmam as regiões em atenção.",
+    "nota": "Conversão = compras ÷ visualizações de produto da loja no Cardápio Digital. São Gonçalo ficou de fora: a loja estava em teste até 04/12.",
+    "conv": [["Araruama", 13.8, 29], ["Barra Olímpica", 11.1, 45], ["Recreio", 10.4, 211], ["Lapa", 10.3, 214], ["Vista Alegre", 10.0, 140], ["Região Oceânica", 7.8, 51], ["Niterói", 6.7, 150], ["Botafogo", 4.3, 93], ["Tijuca/Grajaú", 2.9, 204], ["Copacabana", 2.7, 37], ["Barra da Tijuca", 2.3, 43], ["Ilha do Governador", 2.1, 47], ["Macaé", 0, 38]]
+  },
+  "sg": {
+    "txt": "A LP fez o que devia: 56% de quem entrou se cadastrou. O hero e o hero com bairro respondem por mais da metade dos cliques. Um terço das consultas de bairro deu fora da área, e o miolo de SG (Alcântara, Trindade, Mutondo, Gradim, Porto Novo) é onde está o interesse: bom recorte para os anúncios.",
+    "funil": [["Entraram na LP", 952], ["Se cadastraram (cupom)", 530], ["Foram ao cardápio de SG", 309], ["Revelaram a raspadinha", 130]],
+    "cta": [["Hero (topo)", 397], ["Hero com bairro", 188], ["Botão fixo", 174], ["Checador de bairro", 68], ["Instagram", 54], ["Compartilhar no WhatsApp", 53], ["Checador · fora da área", 33], ["Raspadinha", 24], ["Card do Instagram", 22], ["Agenda (arquivo)", 17], ["Agenda Google", 12]],
+    "bairros": [["Fora da área", 97], ["Alcântara", 35], ["Trindade", 20], ["Mutondo", 16], ["Gradim", 14], ["Porto Novo", 14], ["Colubandê", 13], ["Barro Vermelho", 12], ["Paraíso", 11], ["Zé Garoto", 11], ["Boa Vista", 7], ["Estrela do Norte", 7], ["Mutuá", 7]]
+  },
+  "canais": {
+    "txt": "Anúncio traz gente e cadastro (454 dos 632 eventos principais), mas a compra vem do orgânico: Instagram, bio e o próprio site. Parte do que aparece como 'referência' é a passagem do site para o cardápio, que ainda apaga a origem real (correção pedida ao Databite).",
+    "linhas": [["Anúncios (Meta)", 950, 454, 1], ["Instagram orgânico", 925, 70, 35], ["Referência (site, bio, links)", 357, 49, 51], ["Direto", 206, 40, 11], ["Busca Google", 167, 2, 1], ["Sem origem", 31, 17, 0]]
+  },
+  "publico": {
+    "txt": "Rio e São Gonçalo concentram 82% das pessoas. Os 79 acessos de São Paulo não têm loja: são curiosos do conteúdo, não cliente.",
+    "cidades": [["Rio de Janeiro", 1067], ["São Gonçalo", 755], ["Niterói", 186], ["São Paulo", 79], ["Araruama", 19], ["Macaé", 18], ["Rio das Ostras", 10]]
+  },
+  "medicao": [
+    ["ok", "Burger com o nome do catálogo e clique contado uma vez", "No ar desde 04/12 (site, PR #36)."],
+    ["warn", "Origem perdida entre o site e o cardápio", "Correção é do Databite (marcador de origem depois do aceite de cookies)."],
+    ["warn", "Nomes duplicados no catálogo das lojas", "Mc Manis × McManis, Cabron × Cabrón: padronizar no Databite."],
+    ["warn", "Tráfego de teste nos relatórios", "Fazer QA só no modo de depuração e então ligar o filtro."],
+    ["info", "iFood e 99Food ficam fora do GA", "A venda total vem do Databite e do iFood, não daqui."]
+  ]
+}

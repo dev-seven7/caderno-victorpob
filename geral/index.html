@@ -214,6 +214,7 @@ footer a { color: var(--kraft); }
     <button type="button" class="tab" data-tab="inteligencia">Inteligência</button>
     <button type="button" class="tab" data-tab="desempenho">Desempenho</button>
     <button type="button" class="tab" data-tab="comparativo">Comparativo</button>
+    <button type="button" class="tab" data-tab="site-ga">Site e cardápio</button>
     <button type="button" class="tab" data-tab="demandas">Demandas</button>
     <span class="tab-grp">Planejar</span>
     <button type="button" class="tab" data-tab="metas">Metas</button>
@@ -317,6 +318,12 @@ footer a { color: var(--kraft); }
     <div class="chips" id="f-visao"><span class="lbl2">Visão</span><button type="button" class="chip on" data-visao="bi-ano" aria-pressed="true">Ano de 2026, mês a mês</button><button type="button" class="chip" data-visao="bi" aria-pressed="false">Setembro a novembro, dia a dia</button></div>
     <div id="bi-ano"></div>
     <div id="bi" hidden></div>
+  </section>
+
+  <section class="sec" id="site-ga" hidden>
+    <h2>Site e cardápio · Google Analytics</h2>
+    <p class="note">O que as pessoas fizeram no site, na LP de São Gonçalo e no Cardápio Digital: o que mais procuraram, onde clicaram, quais lojas convertem e de onde vem quem compra. Passe o mouse (ou toque) nas barras para ver o detalhe.</p>
+    <div id="ga-painel"></div>
   </section>
 
   <!-- ============ DEMANDAS ============ -->
@@ -491,7 +498,7 @@ footer a { color: var(--kraft); }
   </footer>
 </div>
 
-<script src="bi.js?v=8"></script><script src="bi-ano.js?v=5"></script>
+<script src="bi.js?v=8"></script><script src="bi-ano.js?v=5"></script><script src="ga.js?v=4"></script>
 <script>
 "use strict";
 const HOJE = new Date(); HOJE.setHours(0, 0, 0, 0);
@@ -860,6 +867,7 @@ function render() {
 
   // demandas
   renderComp();
+  if (window.GA) GA.inicia($("#ga-painel"));
   renderDemandas(abertas);
 
   // metas
