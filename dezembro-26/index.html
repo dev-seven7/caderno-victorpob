@@ -135,6 +135,50 @@ footer{border-top:1px solid var(--line)}
 .reg .grp{margin-top:18px;padding-bottom:6px;border-bottom:2px solid var(--kraft)}
 .reg .grp b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;color:var(--kraft);margin-right:10px}
 .reg .grp span{font-size:14px;color:var(--mute)}
+.ticket{background:var(--bg2)}
+.tkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:10px 0 8px}
+.tkgrid figure{margin:0}
+.tkgrid figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.tk{aspect-ratio:18/10;position:relative;overflow:hidden;container-type:inline-size;box-shadow:0 10px 30px #0008}
+.tk.f{background:var(--red);display:grid;grid-template-columns:42% minmax(0,1fr)}
+.tk.f .ph{position:relative;overflow:hidden}
+.tk.f .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.tk.f::before,.tk.f::after{content:"";position:absolute;background:var(--kraft);z-index:2}
+.tk.f::before{left:0;right:0;top:57%;height:2.2cqw}
+.tk.f::after{top:0;bottom:0;left:17%;width:2.2cqw}
+.tk .bow{position:absolute;left:17%;top:57%;width:20cqw;transform:translate(-44%,-56%);z-index:3}
+.stamp{margin:5cqw 4cqw 5cqw 3cqw;background:var(--bg);position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;padding:3cqw;
+ -webkit-mask:radial-gradient(circle at 50% 50%,transparent 1.1cqw,#000 1.2cqw) -1.5cqw -1.5cqw/3cqw 3cqw,linear-gradient(#000,#000) 1.5cqw 1.5cqw/calc(100% - 3cqw) calc(100% - 3cqw) no-repeat;
+ mask:radial-gradient(circle at 50% 50%,transparent 1.1cqw,#000 1.2cqw) -1.5cqw -1.5cqw/3cqw 3cqw,linear-gradient(#000,#000) 1.5cqw 1.5cqw/calc(100% - 3cqw) calc(100% - 3cqw) no-repeat}
+.stamp .ct{font-family:Anton,sans-serif;line-height:.92;color:var(--ink)}
+.stamp .ct i{display:block;font-style:normal;font-size:5.2cqw;color:var(--kraft);letter-spacing:.06em}
+.stamp .ct b{display:block;font-weight:400;font-size:10.5cqw;color:#e23a3a}
+.stamp .pill{background:var(--red2);color:#fff;font-weight:800;font-size:2.5cqw;padding:.8cqw 2.6cqw;border-radius:99px}
+.stamp .lg{display:flex;align-items:center;gap:2.4cqw;font-weight:800;font-size:2.6cqw;color:var(--kraft)}
+.stamp .lg img{width:17cqw}
+.stamp .lg s{width:2px;height:6cqw;background:var(--kraft)}
+.tk.v{background:var(--bg);display:grid;grid-template-columns:5% minmax(0,1fr) 24%;gap:3%;padding:4% 5% 4% 2%;align-items:center;outline:6px solid var(--red);outline-offset:-6px}
+.tk.v .fine{writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.7cqw;color:var(--mute);text-align:center}
+.tk.v h4{margin:0;font-family:Anton,sans-serif;font-weight:400;font-size:5.6cqw;line-height:1.02}
+.tk.v h4 em{font-style:normal;color:var(--kraft)}
+.tk.v p{font-size:2.3cqw;margin:1.6cqw 0;color:var(--mute);max-width:none}
+.tk.v .cp{display:inline-block;border:.5cqw dashed var(--kraft);padding:1cqw 3cqw;font-family:Anton,sans-serif;font-size:5.4cqw;letter-spacing:.04em}
+.tk.v .off{display:block;font-weight:800;font-size:2.8cqw;margin-top:1.4cqw}
+.tk.v .off b{color:#e23a3a;font-size:4cqw}
+.tk.v .qr{text-align:center;font-size:2cqw;color:var(--mute)}
+.tk.v .qr div{aspect-ratio:1;background:repeating-conic-gradient(var(--ink) 0 25%,var(--bg) 0 50%) 0 0/3.4cqw 3.4cqw;border:1.4cqw solid var(--ink);margin-bottom:1.4cqw;display:grid;place-items:center}
+.tk.v .qr div span{background:var(--ink);color:var(--bg);font-weight:800;font-size:1.8cqw;padding:.6cqw}
+.tkfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.tkfacts div{border-top:3px solid var(--kraft);padding-top:8px}
+.tkfacts b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
+.tkfacts span{font-size:14px;color:var(--mute)}
+.tkplans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tkplans article{border:1px solid var(--line);background:var(--bg);padding:16px}
+.tkplans .lt{font-family:Anton,sans-serif;font-size:34px;line-height:1;color:var(--kraft);margin-right:8px}
+.tkplans h3{display:inline;font-size:22px}
+.tkplans p{font-size:15px;margin:8px 0 0}
+.tkplans small{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+@media(max-width:900px){.tkgrid,.tkplans{grid-template-columns:minmax(0,1fr)}.tkfacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.gift{min-height:320px}.why,.acts,.three{grid-template-columns:minmax(0,1fr)}.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .arc{grid-template-columns:minmax(0,1fr)}
@@ -161,7 +205,7 @@ footer{border-top:1px solid var(--line)}
 </header>
 
 <nav aria-label="Seções"><div class="wrap">
- <a href="#arco">Arco</a><a href="#proposta">Propostas A, B e C</a><a href="#anuncios">Funil de anúncios</a><a href="#acoes">Ações</a><a href="#mes">O mês</a><a href="#cupons">Cupons e influs</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="../">Caderno</a>
+ <a href="#arco">Arco</a><a href="#proposta">Propostas A, B e C</a><a href="#ticket">Christmas Ticket</a><a href="#anuncios">Funil de anúncios</a><a href="#acoes">Ações</a><a href="#mes">O mês</a><a href="#cupons">Cupons e influs</a><a href="#verba">Verba</a><a href="#referencias">Referências</a><a href="../">Caderno</a>
 </div></nav>
 
 <section class="band" id="arco"><div class="wrap">
@@ -190,10 +234,60 @@ footer{border-top:1px solid var(--line)}
    <tr><td>Lojas com anúncio</td><td>as 14, mais nas que precisam</td><td>as 14, mais nas que precisam</td><td>as 14, mais nas que precisam</td></tr>
    <tr><td>Gente nova</td><td>média</td><td>alta</td><td>a mais alta, nas lojas certas</td></tr>
    <tr><td>Farm Frites ganha</td><td>marca no lacre de até 1.200 pedidos</td><td>marca no nome do combo, nos três canais</td><td>marca nos anúncios das 14 lojas</td></tr>
+   <tr><td>Christmas Ticket</td><td>dentro do lacre, com a batata</td><td>em todo pedido até acabar</td><td>mais cartões nas lojas do reforço</td></tr>
    <tr><td>Risco</td><td>loja esquecer a batata</td><td>combo caro demais e não vender</td><td>loja sem capacidade ou fechada</td></tr>
   </tbody>
  </table></div>
  <p class="verdict"><b>Nossa recomendação:</b> se a verba vier em produto, A. Se vier em dinheiro, C com o combo da B como oferta: a verba vira venda onde faltou em novembro, e o parceiro aparece em todos os anúncios.</p>
+</div></section>
+
+<section class="band ticket" id="ticket"><div class="wrap">
+ <span class="k">Entra junto com A, B ou C · enquanto durar o estoque</span>
+ <h2 style="margin-top:6px">Christmas Ticket do Ogro</h2>
+ <p class="mute" style="margin-top:-8px">Um cartão de Natal dentro de cada pedido, com cupom em reais para o próximo pedido. O presente de agora puxa a volta do cliente em janeiro, e a Farm Frites assina o cartão junto com o Ogro.</p>
+ <div class="sw" role="group" aria-label="Valor do cupom do ticket" style="margin-top:16px">
+  <button type="button" id="t30" aria-pressed="false">Cupom de R$ 30</button>
+  <button type="button" id="t50" aria-pressed="true">Cupom de R$ 50</button>
+ </div>
+ <div class="tkgrid">
+  <figure>
+   <div class="tk f" role="img" aria-label="Frente do ticket: Jimmy com laço de presente e o selo Christmas Ticket, Ogro Steaks e Farm Frites">
+    <div class="ph"><img src="ref-jimmy-tabua.jpg" alt=""></div>
+    <svg class="bow" viewBox="0 0 100 70" aria-hidden="true"><path d="M50 34C38 14 12 4 8 18s22 18 42 16zM50 34C62 14 88 4 92 18S70 36 50 34z" fill="none" stroke="#C4A46C" stroke-width="6" stroke-linejoin="round"/><path d="M50 34 36 66M50 34l14 32" stroke="#C4A46C" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="34" r="6" fill="#C4A46C"/></svg>
+    <div class="stamp">
+     <div class="ct"><i>CHRISTMAS</i><b>TICKET</b></div>
+     <span class="pill">Edição especial de Natal</span>
+     <div class="lg"><img src="logo.svg" alt="Ogro Steaks"><s></s><span>FARM FRITES</span></div>
+    </div>
+   </div>
+   <figcaption>Frente · o Jimmy entrega o presente (ele aparece em toda peça). A logo da Farm Frites entra se a parceria fechar.</figcaption>
+  </figure>
+  <figure>
+   <div class="tk v" role="img" aria-label="Verso do ticket com o cupom NATALOGRO">
+    <div class="fine" id="tkFine">Pedido mínimo de R$ 180 · válido até 31/01/2027</div>
+    <div>
+     <h4>O Jimmy preparou um presente de Natal <em>pra você…</em></h4>
+     <p>O Ogro e a Farm Frites fecharam 2026 com um presente pra quem sabe o que é bom. Ele vale no seu próximo pedido.</p>
+     <span class="cp">NATALOGRO</span>
+     <span class="off">no próximo pedido: <b id="tkOff">R$ 50 OFF</b></span>
+    </div>
+    <div class="qr"><div><span>QR</span></div>Peça no Cardápio Digital</div>
+   </div>
+   <figcaption>Verso · frase da Manu, cupom em destaque e QR para o Cardápio Digital. Nome do cupom e validade são sugestões.</figcaption>
+  </figure>
+ </div>
+ <div class="tkfacts">
+  <div><b>500 cartões</b><span>impressão inicial, para as 14 lojas</span></div>
+  <div><b>R$ 290</b><span>10 × 18 cm · R$ 0,58 por cartão (recomendado: cabe em qualquer sacola)</span></div>
+  <div><b>R$ 435</b><span>15 × 18 cm · R$ 0,87 por cartão</span></div>
+  <div><b id="tkMax">R$ 25 mil</b><span id="tkMaxS">desconto máximo se os 500 voltarem (o custo só existe com pedido novo)</span></div>
+ </div>
+ <div class="tkplans">
+  <article><span class="lt">A</span><h3>Presente em dobro</h3><p>O ticket vai dentro do lacre, junto com a batata grátis, de 10 a 20/12. O cliente ganha a batata agora e o cupom para a próxima vez.</p><small>Impressão sai da linha "Lacre + ticket" (6%).</small></article>
+  <article><span class="lt">B</span><h3>Todo pedido leva</h3><p>O ticket vai em todo pedido de dezembro, com ou sem combo, até acabar. Quem provou o combo Bells + batata tem motivo para voltar em janeiro.</p><small>Impressão sai da linha "Embalagem co-marca + ticket" (5%).</small></article>
+  <article><span class="lt">C</span><h3>Onde faltou venda</h3><p>Os 500 cartões são divididos na mesma proporção dos anúncios: Macaé e Copacabana 70 cada, Araruama 60, São Gonçalo 50, Ilha 40, Botafogo e Região Oceânica 30, Recreio e Barra da Tijuca 25, as outras 5 lojas 20 cada.</p><small>Impressão sai da linha "Co-marca nas peças + ticket" (5%).</small></article>
+ </div>
+ <p class="small" style="margin-top:14px">O cupom de valor fixo é uma exceção ao teto de 10%, como o OGROSG. Valor (R$ 30 ou R$ 50) e pedido mínimo dependem da Alline.</p>
 </div></section>
 
 <section class="band" id="anuncios"><div class="wrap">
@@ -237,7 +331,7 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band" id="cupons" style="background:var(--bg2)"><div class="wrap three">
- <div><h3>Cupons</h3><div class="chips" id="cup"></div><p class="small" style="margin-top:10px">Teto de 10% (OGROSG é exceção). Cupom nunca no vídeo.</p></div>
+ <div><h3>Cupons</h3><div class="chips" id="cup"></div><p class="small" style="margin-top:10px">Teto de 10%. Exceções: OGROSG e o Christmas Ticket. Cupom nunca no vídeo.</p></div>
  <div><h3>Influenciadores</h3><p>8 nomes de SG recebem desde 03/12, cada um com cupom próprio (nome + 10).</p><p>Kit de Natal com Bells e batata de 10 a 12/12 (proposta).</p></div>
  <div><h3>Extras</h3><div class="chips" id="ext"></div></div>
 </div></section>
@@ -256,9 +350,9 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band ff"><div class="wrap three">
- <div><h3>A Farm Frites ganha</h3><ul><li>A: marca no lacre de até 1.200 pedidos · B: no nome do combo · C: em todos os anúncios</li><li>Presença nos anúncios, nos stories e no kit dos influenciadores</li><li>Relatório com o efeito real nas vendas</li></ul></div>
- <div><h3>Perguntar à Farm Frites</h3><ul><li>A verba vem em dinheiro, produto ou mídia?</li><li>Aprovam a marca deles no lacre, no combo e nos anúncios?</li><li>Dão a batata do combo com bonificação?</li></ul></div>
- <div><h3>Perguntar à Alline</h3><ul><li>Qual o custo da porção?</li><li>Tem estoque nas lojas até 09/12?</li><li>Qual o preço do combo Bells + batata nos três canais?</li></ul></div>
+ <div><h3>A Farm Frites ganha</h3><ul><li>A: marca no lacre de até 1.200 pedidos · B: no nome do combo · C: em todos os anúncios</li><li>Presença nos anúncios, nos stories e no kit dos influenciadores</li><li>Logo no Christmas Ticket, que fica na casa do cliente</li><li>Relatório com o efeito real nas vendas</li></ul></div>
+ <div><h3>Perguntar à Farm Frites</h3><ul><li>A verba vem em dinheiro, produto ou mídia?</li><li>Aprovam a marca deles no lacre, no combo e nos anúncios?</li><li>Dão a batata do combo com bonificação?</li><li>Aprovam assinar o Christmas Ticket com o Ogro?</li></ul></div>
+ <div><h3>Perguntar à Alline</h3><ul><li>Qual o custo da porção?</li><li>Tem estoque nas lojas até 09/12?</li><li>Qual o preço do combo Bells + batata nos três canais?</li><li>Ticket: cupom de R$ 30 ou R$ 50, com qual pedido mínimo e até quando?</li></ul></div>
 </div></section>
 
 <section class="band" id="referencias"><div class="wrap">
@@ -283,6 +377,7 @@ const T=[
  ["até 07/12","Zona Sul 360 · Copacabana","junto com a Øliver's","Em fechamento",0],
  ["2ª semana","Gravação com Jimmy e Igor","dezembro e janeiro + especial de Natal","Decidir agenda",0],
  ["10 a 31/12","Farm Frites: proposta A, B ou C + funil de anúncios","A: presente de 10 a 20/12 · B e C: dezembro todo","Proposta",1],
+ ["10/12 em diante","Christmas Ticket nos pedidos","cupom de R$ 30 ou R$ 50 para o próximo pedido, até acabar","Proposta",1],
  ["10 a 20/12","O Sino do Ogro","stories todo dia","Proposta",1],
  ["10 a 23/12","Natal da Firma + Regiões em atenção","Zona Sul e unidades abaixo da meta","Proposta",1],
  ["11 a 23/12","Amigo Ogro","entregas de 21 a 23/12","Proposta",1],
@@ -291,14 +386,14 @@ const T=[
  ["26 a 28/12","SEMPASSAS","10% para quem cansou da sobra da ceia","Planejado",0]
 ];
 document.getElementById('tl').innerHTML=T.map(t=>`<div class="d">${t[0]}</div><div class="t">${t[1]}<small>${t[2]}</small></div><span class="tg${t[4]?' p':''}">${t[3]}</span>`).join('');
-const C=[["OGROSG","20% · SG"],["OGRO10","impressos SG"],["MCMANIS","LP de SG"],["Nome + 10","influs SG"],["SEMPASSAS","26 a 28/12"]];
+const C=[["OGROSG","20% · SG"],["OGRO10","impressos SG"],["MCMANIS","LP de SG"],["Nome + 10","influs SG"],["SEMPASSAS","26 a 28/12"],["NATALOGRO","Christmas Ticket"]];
 document.getElementById('cup').innerHTML=C.map(c=>`<span class="chip"><b>${c[0]}</b> ${c[1]}</span>`).join('');
 const E=["Giveaway de SG","Panfleto nos pedidos da Øliver's e da Temakeria","Vida de Ogro aos sábados","TikTok do Ogro","2 disparos de WhatsApp por semana"];
 document.getElementById('ext').innerHTML=E.map(e=>`<span class="chip">${e}</span>`).join('');
 const P={
- A:[["Batata de presente",36,"#C4A46C","#1a1a1a"],["Funil de anúncios",32,"#B22222","#fff"],["Kits Amigo Ogro",11,"#8B1A1A","#fff"],["Natal da Firma",10,"#5b3d24","#fff"],["Lacre",6,"#6b625a","#fff"],["Kit influs",5,"#3a322c","#fff"]],
- B:[["Funil de anúncios",60,"#B22222","#fff"],["Kits Amigo Ogro",12,"#8B1A1A","#fff"],["Criativos do combo",10,"#C4A46C","#1a1a1a"],["Kit influs",8,"#3a322c","#fff"],["Natal da Firma",5,"#5b3d24","#fff"],["Embalagem co-marca",5,"#6b625a","#fff"]],
- C:[["Meta Ads por região",85,"#B22222","#fff"],["Criativos por região",10,"#C4A46C","#1a1a1a"],["Co-marca nas peças",5,"#6b625a","#fff"]]
+ A:[["Batata de presente",36,"#C4A46C","#1a1a1a"],["Funil de anúncios",32,"#B22222","#fff"],["Kits Amigo Ogro",11,"#8B1A1A","#fff"],["Natal da Firma",10,"#5b3d24","#fff"],["Lacre + ticket",6,"#6b625a","#fff"],["Kit influs",5,"#3a322c","#fff"]],
+ B:[["Funil de anúncios",60,"#B22222","#fff"],["Kits Amigo Ogro",12,"#8B1A1A","#fff"],["Criativos do combo",10,"#C4A46C","#1a1a1a"],["Kit influs",8,"#3a322c","#fff"],["Natal da Firma",5,"#5b3d24","#fff"],["Embalagem co-marca + ticket",5,"#6b625a","#fff"]],
+ C:[["Meta Ads por região",85,"#B22222","#fff"],["Criativos por região",10,"#C4A46C","#1a1a1a"],["Co-marca nas peças + ticket",5,"#6b625a","#fff"]]
 };
 const ADS={A:32,B:60,C:85};
 const R=[
@@ -322,6 +417,14 @@ const show=k=>{
 };
 ['A','B','C'].forEach(k=>document.getElementById('b'+k).addEventListener('click',()=>show(k)));
 show('C');
+const tk=v=>{
+ document.getElementById('tkOff').textContent='R$ '+v+' OFF';
+ document.getElementById('tkFine').textContent='Pedido mínimo de R$ '+(v===30?120:180)+' · válido até 31/01/2027';
+ document.getElementById('tkMax').textContent='R$ '+(v*500/1000)+' mil';
+ ['30','50'].forEach(x=>document.getElementById('t'+x).setAttribute('aria-pressed',+x===v));
+};
+[30,50].forEach(v=>document.getElementById('t'+v).addEventListener('click',()=>tk(v)));
+tk(50);
 }
 </script>
 </body>
