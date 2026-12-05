@@ -1,4 +1,4 @@
-﻿/* Service worker do Cardápio Digital (protótipo · 25/11/2026)
+/* Service worker do Cardápio Digital (protótipo · 25/11/2026)
    Objetivo: a 2ª visita abre rápido, e o app instalado abre mesmo com a rede ruim.
    - Página (HTML): REDE PRIMEIRO. Toda atualização publicada aparece na hora; o cache só entra se a rede falhar.
    - Fotos (avif/webp/png/svg): cache primeiro, no máximo 160 arquivos (as mais antigas saem).
@@ -6,7 +6,7 @@
    - Nada de pedido, cupom ou dado do cliente passa por aqui: o protótipo não envia nada, e no produto final
      a API da Databite fica fora do cache (só GET de arquivo estático é guardado).
    Atualizar a versão abaixo invalida tudo de uma vez. */
-const VERSAO = "ogro-cd-2026-12-04-sg-aberta";
+const VERSAO = "ogro-cd-2026-12-05-chat-ajuda";
 const CASCA = ["./", "./index.html", "./manifest.webmanifest", "./img/ogro-horizontal-branco.svg", "./img/ogro-quadrado-cor-negativo.svg", "./img/icone-192.png"];
 const MAX_FOTOS = 160;
 

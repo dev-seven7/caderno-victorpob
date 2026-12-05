@@ -372,7 +372,7 @@ textarea.campo{min-height:70px;resize:vertical}
 /* PEDIDO */
 .ped{padding-top:20px;padding-bottom:40px;display:grid;gap:16px;max-width:720px;margin-inline:auto}
 [hidden]{display:none!important}
-.st{background:var(--preto);color:#fff;border-radius:20px;padding:16px 18px 18px;display:grid;gap:8px;justify-items:center;text-align:center}
+#st{background:var(--preto);color:#fff;border-radius:20px;padding:16px 18px 18px;display:grid;gap:8px;justify-items:center;text-align:center}
 .st__top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--concreto)}
 .st__vivo{display:inline-flex;align-items:center;gap:6px}
 .st__vivo i{width:8px;height:8px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 0 rgba(91,211,138,.6);animation:pulsoV 1.6s infinite}
@@ -383,7 +383,7 @@ textarea.campo{min-height:70px;resize:vertical}
 @keyframes respira{50%{transform:scale(1.07)}}
 .st h1{font-size:clamp(30px,8vw,46px);line-height:1}
 .st__sub{color:var(--concreto-100);font-size:15px;max-width:440px}
-.st.atraso .st__sub{color:#FFD08A}
+#st.atraso .st__sub{color:#FFD08A}
 .st__eta{background:var(--grafite-800);border-radius:14px;padding:8px 16px;display:grid;gap:0}
 .st__eta:empty{display:none}
 .st__eta small{font-size:12px;color:var(--concreto)}
@@ -686,6 +686,107 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
 .ped-pts.ok{background:#FFF7E3}
 .ped-pts .prog i{background:var(--amarelo)}
 .ped-pts .link{justify-self:start;font-size:13px}
+.lt li.cancel{color:var(--preto)}
+.lt li.cancel i{background:var(--barra);color:#fff}
+
+/* ---------- AJUDA · chat de atendimento (05/12) ---------- */
+/* botão flutuante: some quando a pessoa rola pra baixo (não tapa o cardápio) e volta ao rolar pra cima */
+.sac-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:36;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:99px;background:var(--preto);color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .25s ease,opacity .25s ease,bottom .25s ease}
+.sac-fab svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.sac-fab b{position:absolute;top:-5px;right:-5px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--barra);color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--concreto-50)}
+.sac-fab b:empty{display:none}
+.sac-fab i{position:absolute;left:30px;top:10px;width:10px;height:10px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 2px var(--preto)}
+.sac-fab i[hidden]{display:none}
+.sac-fab.some{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
+@media (hover:hover){.sac-fab:hover{background:var(--grafite-800)}}
+@media (max-width:959px){
+  body:has(.barra-sacola.on) .sac-fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(.toast.on) .sac-fab{opacity:0;pointer-events:none}
+}
+@media (min-width:960px){.sac-fab{right:24px;bottom:24px}}
+.sac-link{font-size:13px;justify-self:start}
+/* painel */
+.sac{background:var(--concreto-50)}
+.sac .gaveta__cab{gap:12px;padding:12px 12px 12px 16px}
+.sac-av{width:42px;height:42px;border-radius:12px;background:var(--grafite-800);display:grid;place-items:center;flex:none;position:relative}
+.sac-av img{width:30px;height:30px}
+.sac-av i{position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#5BD38A;box-shadow:0 0 0 2px var(--preto)}
+.sac-av i.espera{background:var(--amarelo)}
+.sac-av i.off{background:#8a8a8a}
+.sac-tit{flex:1;min-width:0}
+.sac-tit h2{font-size:24px;line-height:1}
+.sac-tit p{font-size:12px;color:var(--concreto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.sac-fim{font-size:13px;font-weight:700;color:var(--concreto);text-decoration:underline;text-underline-offset:3px;padding:10px 6px;flex:none}
+.sac-rolo{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 6px;position:relative;scroll-behavior:smooth}
+.sac-log{display:flex;flex-direction:column;gap:4px}
+.sac-sis{align-self:center;text-align:center;font-size:12px;color:var(--grafite-700);background:var(--concreto-100);border-radius:12px;padding:6px 12px;margin:8px 0;max-width:92%;line-height:1.4;animation:balIn .22s ease both}
+.bal-autor{font-size:11px;font-weight:800;color:var(--grafite-700);margin:10px 0 2px 4px;display:flex;gap:6px;align-items:center;letter-spacing:.02em}
+.bal-autor i{width:8px;height:8px;border-radius:50%;background:#5BD38A}
+.bal{max-width:86%;padding:9px 12px 6px;border-radius:18px;font-size:15px;line-height:1.42;overflow-wrap:anywhere;animation:balIn .22s ease both;position:relative}
+@keyframes balIn{from{opacity:0;transform:translateY(6px)}}
+.bal time{display:block;text-align:right;font-size:10px;line-height:1;margin-top:3px;opacity:.6;font-variant-numeric:tabular-nums}
+.bal--eu{align-self:flex-end;background:var(--preto);color:#fff;border-bottom-right-radius:6px}
+.bal--bot,.bal--loja{align-self:flex-start;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08);border-bottom-left-radius:6px}
+.bal--loja{box-shadow:inset 3px 0 0 var(--verde),0 1px 2px rgba(0,0,0,.08)}
+.bal small{display:block;font-size:13px;color:var(--grafite-700);margin-top:4px}
+.bal-foto{display:block;width:100%;max-width:220px;border-radius:12px;margin:-3px -6px 4px;width:calc(100% + 12px)}
+.sac-acoes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.sac-acoes .btn{padding:9px 12px;font-size:13px;border-radius:10px}
+/* cartões dentro da conversa (pedido ao vivo, lojas, produto) */
+.sac-ped{margin-top:8px;background:var(--concreto-50);border-radius:12px;padding:10px;display:grid;gap:6px;font-size:13px}
+.sac-ped__l{display:flex;gap:10px;align-items:center}
+.sac-ped__ic{width:36px;height:36px;border-radius:50%;background:var(--preto);display:grid;place-items:center;font-size:18px;flex:none}
+.sac-ped__l b{display:block;font-size:14px;line-height:1.2}
+.sac-ped__l small{margin:0;font-size:12px}
+.sac-ped p{color:var(--grafite-700);font-size:12px}
+.sac-ped.atraso .sac-ped__ic{background:#7a4a00}
+.sac-lojas{margin-top:8px;display:grid;gap:0;font-size:13px;list-style:none}
+.sac-lojas li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--concreto-200)}
+.sac-lojas li:last-child{border-bottom:0}
+.sac-lojas li.sua{font-weight:800}
+.sac-lojas .on{color:var(--verde);font-weight:700;white-space:nowrap}
+.sac-lojas .off{color:var(--grafite-700);white-space:nowrap}
+.sac-prod{margin-top:8px;display:grid;grid-template-columns:56px 1fr;gap:10px;align-items:center;background:var(--concreto-50);border-radius:12px;padding:8px}
+.sac-prod .item__img{width:56px;height:56px}
+.sac-prod b{display:block;font-size:14px;line-height:1.2}
+.sac-prod span{font-size:13px;font-weight:800;color:var(--barra)}
+/* respostas rápidas: ficam do lado de quem responde (a pessoa) */
+.sac-vivo{display:grid;gap:8px;padding:6px 0 4px}
+.sac-chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.sac-chip{border:2px solid var(--barra);color:var(--barra);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:700;min-height:42px;text-align:left;line-height:1.2;animation:balIn .25s ease both;transition:background .15s,color .15s}
+.sac-chip:nth-child(2){animation-delay:.04s}.sac-chip:nth-child(3){animation-delay:.08s}.sac-chip:nth-child(4){animation-delay:.12s}.sac-chip:nth-child(5){animation-delay:.16s}.sac-chip:nth-child(n+6){animation-delay:.2s}
+@media (hover:hover){.sac-chip:hover{background:var(--barra);color:#fff}}
+.sac-chip:active{transform:scale(.97)}
+.sac-chip--sec{border-color:var(--concreto-200);color:var(--grafite-700)}
+@media (hover:hover){.sac-chip--sec:hover{background:var(--concreto-100);color:var(--preto)}}
+.sac-chips--nota .sac-chip{min-width:48px;text-align:center;padding:8px 10px}
+.sac-multi{align-self:flex-end;background:#fff;border-radius:16px;padding:6px 12px 12px;box-shadow:0 1px 2px rgba(0,0,0,.08);display:grid;gap:2px;width:min(100%,320px);margin-left:auto;animation:balIn .22s ease both}
+.sac-multi label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--concreto-100);font-size:14px;cursor:pointer}
+.sac-multi label:last-of-type{border-bottom:0}
+.sac-multi input{width:20px;height:20px;accent-color:var(--barra);flex:none}
+.sac-multi .btn{margin-top:6px}
+.sac-dig{justify-self:start;width:max-content;background:#fff;border-radius:18px;border-bottom-left-radius:6px;padding:12px 14px;display:flex;gap:4px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.sac-dig i{width:7px;height:7px;border-radius:50%;background:var(--cinza);animation:dig 1.1s infinite}
+.sac-dig i:nth-child(2){animation-delay:.15s}.sac-dig i:nth-child(3){animation-delay:.3s}
+@keyframes dig{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.sac-dig-q{font-size:11px;color:var(--cinza);margin:2px 0 0 4px}
+.sac-novas{position:sticky;bottom:6px;margin:0 auto;display:flex;width:max-content;align-items:center;gap:6px;background:var(--preto);color:#fff;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sac-novas[hidden]{display:none}
+/* campo de mensagem */
+.sac-pe{padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--concreto-200)}
+.sac-form{display:flex;align-items:flex-end;gap:6px}
+.sac-form textarea{flex:1;min-width:0;resize:none;height:44px;max-height:124px;border:2px solid var(--concreto-200);border-radius:22px;padding:10px 14px;font-size:16px;line-height:1.3;background:var(--concreto-50);transition:border-color .15s}
+.sac-form textarea:focus{outline:0;border-color:var(--preto);background:#fff}
+.sac-ic-bt{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .15s,opacity .15s,transform .1s}
+.sac-ic-bt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sac-anexo{color:var(--grafite-700)}
+@media (hover:hover){.sac-anexo:hover{background:var(--concreto-100)}}
+.sac-anexo.chama{background:#FFF3D6;color:#5a4410;box-shadow:0 0 0 2px var(--kraft)}
+.sac-env{background:var(--barra);color:#fff}
+.sac-env:active{transform:scale(.94)}
+.sac-env[disabled]{background:var(--concreto-200);color:var(--grafite-700);opacity:1;pointer-events:none}
+.sac-nota{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:var(--cinza);margin-top:6px;padding:0 4px}
+.sac-nota .link{font-size:12px;padding:6px 0;margin:-6px 0}
 </style>
 </head>
 <body>
@@ -703,6 +804,9 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
   <symbol id="i-volta" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
   <symbol id="i-ponto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#E8B23A"/><circle cx="12" cy="12" r="7.6" fill="none" stroke="#8a6410" stroke-width="1.4"/><path d="M12 7.2l1.45 2.95 3.25.47-2.35 2.29.56 3.24L12 14.62l-2.91 1.53.56-3.24-2.35-2.29 3.25-.47Z" fill="#1A1A1A"/></symbol>
 </svg>
 
@@ -861,6 +965,7 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
         <div class="totais" id="rs-totais" style="padding:0"></div>
         <button class="btn btn--red btn--full" id="btn-confirmar" style="justify-content:space-between;padding:15px 18px;font-size:16px"><span>Confirmar pedido</span><span id="btn-confirmar-v"></span></button>
         <p class="seguro"><svg><use href="#i-cadeado"/></svg>Teus dados vão só pra loja que vai preparar o pedido.</p>
+        <button class="link sac-link" type="button" data-sac="checkout"><svg><use href="#i-chat"/></svg>Dúvida antes de pedir? Fala com a gente</button>
       </aside>
     </div>
   </div>
@@ -921,7 +1026,7 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
   <div class="wrap">
     <img src="img/ogro-horizontal-branco.svg" alt="Ogro Steaks" width="112" height="28" loading="lazy">
     <p>De um ogro pra outro. Só delivery, no Rio de Janeiro e região.</p>
-    <p><button class="link" id="abrir-cookies" style="color:var(--concreto)">Preferências de cookies</button></p>
+    <p style="display:flex;gap:18px;flex-wrap:wrap"><button class="link" data-sac="rodape" style="color:var(--concreto)">Ajuda e atendimento</button><button class="link" id="abrir-cookies" style="color:var(--concreto)">Preferências de cookies</button></p>
     <p style="opacity:.7">Protótipo de UX do Cardápio Digital · nenhum pedido é enviado.</p>
     <p style="opacity:.7;font-size:12px">Fotos de licença livre: Cookie de Chocolate por <a href="https://www.flickr.com/photos/22198928@N00/4013070232" target="_blank" rel="noopener">thebittenword.com</a> (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>), recortada; garrafas de Corona Extra por <a href="https://commons.wikimedia.org/wiki/File:Corona_Extra_beer_bottle_(2019).png" target="_blank" rel="noopener">Bruce The Deus</a> e de Stella Artois por <a href="https://commons.wikimedia.org/wiki/File:Stella_Artois_bottle.jpg" target="_blank" rel="noopener">Kimjon12</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>), recortadas e montadas sobre a cena do cardápio.</p>
     <p class="assina">Feito por Victor Pusanovsky Okada</p>
@@ -954,6 +1059,32 @@ picture{display:contents} /* <picture> AVIF/WebP: a <img> de dentro segue com o 
 <aside class="gaveta" id="pontos" role="dialog" aria-modal="true" aria-labelledby="h-pontos">
   <div class="gaveta__cab"><h2 class="disp" id="h-pontos">Pontos Ogro</h2><button class="fechar" id="pt-fechar" aria-label="Fechar pontos"><svg><use href="#i-x"/></svg></button></div>
   <div class="gaveta__corpo" id="pt-corpo"></div>
+</aside>
+
+<!-- AJUDA: chat de atendimento (05/12). Assistente resolve o que é dado; o resto vai pra loja com resumo e protocolo -->
+<button class="sac-fab" id="sac-fab" aria-haspopup="dialog" aria-label="Ajuda: falar com o atendimento"><svg aria-hidden="true"><use href="#i-chat"/></svg><i id="sac-fab-on" hidden></i><span>Ajuda</span><b id="sac-fab-n"></b></button>
+<aside class="gaveta sac" id="sac" role="dialog" aria-modal="true" aria-labelledby="h-sac" aria-describedby="sac-st">
+  <div class="gaveta__cab">
+    <div class="sac-av" aria-hidden="true"><img src="img/ogro-quadrado-cor-negativo.svg" alt="" width="30" height="30"><i id="sac-luz"></i></div>
+    <div class="sac-tit"><h2 class="disp" id="h-sac">Ajuda</h2><p id="sac-st">Assistente do Ogro · responde na hora</p></div>
+    <button class="sac-fim" id="sac-fim" hidden>Encerrar</button>
+    <button class="fechar" id="sac-x" aria-label="Fechar a ajuda"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sac-rolo" id="sac-rolo">
+    <div class="sac-log" id="sac-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversa com o atendimento"></div>
+    <div class="sac-vivo" id="sac-vivo"></div>
+    <button class="sac-novas" id="sac-novas" hidden>Mensagem nova ↓</button>
+  </div>
+  <div class="sac-pe">
+    <form class="sac-form" id="sac-form" autocomplete="off">
+      <button type="button" class="sac-ic-bt sac-anexo" id="sac-anexo" aria-label="Mandar foto"><svg aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <input type="file" id="sac-foto" accept="image/*" hidden>
+      <label for="sac-txt" class="sr">Tua mensagem</label>
+      <textarea id="sac-txt" rows="1" placeholder="Escreve tua mensagem" enterkeyhint="send" maxlength="600"></textarea>
+      <button type="submit" class="sac-ic-bt sac-env" id="sac-env" aria-label="Enviar" disabled><svg aria-hidden="true"><use href="#i-enviar"/></svg></button>
+    </form>
+    <p class="sac-nota"><span>Protótipo · loja simulada</span><button class="link" id="sac-wpp" type="button">Prefere WhatsApp?</button></p>
+  </div>
 </aside>
 
 <p class="sr" id="pts-sr" aria-live="polite"></p>
@@ -1082,7 +1213,9 @@ const MAPA_EVENTOS = [
   ["erro_tecnico", "Script quebrado ou foto/vídeo que não carregou (até 10 por sessão)", "", ""],
   ["completa_pedido", "Passo “Completa teu pedido?” antes do pagamento: mostrou (o que faltava) e seguiu (quantos itens entraram)", "", ""],
   ["pedido_status · pedido_avisar · pedido_falar_loja", "Acompanhamento: mudou de etapa (confirmado, na chapa, saiu, entregue, com minutos desde o pedido) · pediu aviso quando sair (permitiu ou não) · tocou em Falar com a loja", "", ""],
-  ["pontos_painel · pontos_usar · pontos_troca · pontos_creditados", "Pontos Ogro: abriu o painel (de onde) · ligou ou desligou o desconto (pontos e R$) · trocou pontos por produto · pontos entraram na entrega (saldo e nível). O purchase leva pontos_ganhos, pontos_usados, desconto_pontos e nivel_pontos", "", ""]
+  ["pontos_painel · pontos_usar · pontos_troca · pontos_creditados", "Pontos Ogro: abriu o painel (de onde) · ligou ou desligou o desconto (pontos e R$) · trocou pontos por produto · pontos entraram na entrega (saldo e nível). O purchase leva pontos_ganhos, pontos_usados, desconto_pontos e nivel_pontos", "", ""],
+  ["sac_abrir · sac_assunto · sac_atendente · sac_mensagem · sac_foto · sac_nota · sac_whatsapp", "Chat de ajuda: abriu (de onde, com pedido ativo?) · assunto (botão ou texto) · chamou a loja (motivo) · mandou mensagem (só a contagem, nunca o texto) · mandou foto · nota de 1 a 5 no fim · pediu WhatsApp", "", ""],
+  ["pedido_cancelado · refund", "Cancelou pelo chat (etapa e motivo) · refund do GA4 com o mesmo transaction_id, pra receita do purchase não ficar inflada", "", ""]
 ];
 function metaParams(ev) {
   const e = ev.ecommerce || {}, it = e.items || [];
@@ -1607,8 +1740,17 @@ const Pontos = (() => {
     W.ext.sort((a, b) => b.ts - a.ts); salvar();
   }
   function zerar() { W = { saldo: 0, ext: [], pedidos: [], pend: [], venc: 0 }; salvar(); }
+  // pedido cancelado (chat de ajuda): não pontua, e o que foi usado nele volta pro saldo
+  function cancelar(num, x) {
+    const tinha = W.pend.some(y => y.num === num);
+    W.pend = W.pend.filter(y => y.num !== num);
+    if (tinha || (x && x.usados)) W.pedidos = W.pedidos.slice(0, -1);
+    const dev = x && x.usados ? x.usados : 0;
+    if (dev) { W.saldo += dev; lancar(`Pedido ${num} cancelado: pontos devolvidos`, dev); }
+    salvar(); return dev;
+  }
   expirar(); creditarVelhos();
-  return { get W() { return W; }, nivel, proxNivel, pedidos90, disponivel, reservado, primeiro, aCaminho, ganho, creditar, fechar, conferirSacola, demo, zerar };
+  return { get W() { return W; }, nivel, proxNivel, pedidos90, disponivel, reservado, primeiro, aCaminho, ganho, creditar, fechar, conferirSacola, demo, zerar, cancelar };
 })();
 const lojaAtual = () => LOJAS.find(l => l.id === S.loja);
 function distLoja(l) {
@@ -2408,7 +2550,7 @@ $("#gaveta").addEventListener("keydown", e => { if (e.target.id === "cupom" && e
 
 /* ---------- abrir/fechar camadas ---------- */
 let ultimoFoco;
-const FUNDO = () => $$("header.topo, main, footer.rodape, #barra-sacola");
+const FUNDO = () => $$("header.topo, main, footer.rodape, #barra-sacola, #sac-fab");
 function prenderFoco(on) { FUNDO().forEach(x => { x.inert = on; }); }
 document.addEventListener("keydown", e => {
   if (e.key !== "Tab") return;
@@ -2553,7 +2695,8 @@ function estadoPedido(p) {
   return { ...e, at, ic: f.ic, curto: f.curto, h: f.h(p, e), s: atrasado ? "Tá levando mais que o previsto. A loja já foi avisada; se quiser, fala com ela aqui embaixo." : f.s(p, e), atrasado, etaTxt };
 }
 // pedido que ainda não chegou (ou chegou há pouco): aparece na entrada do site
-function pedidoAtivo() { const p = Store.get("ogro_pedido"); return p && (p.at ?? 1) < 4 && Date.now() - p.ts < 6 * 3600e3 ? p : null; }
+function pedidoAtivo() { const p = Store.get("ogro_pedido"); return p && !p.cancelado && (p.at ?? 1) < 4 && Date.now() - p.ts < 6 * 3600e3 ? p : null; }
+const pixCodigo = p => `00020126580014BR.GOV.BCB.PIX0136ogro-demo-${p.num}5204000053039865406${((p.t && p.t.total) || 0).toFixed(2)}5802BR5911OGRO STEAKS6014RIO DE JANEIRO`;
 const ETAPAS_PED = [
   { ic: "📥", t: "Pedido recebido", s: (p, h, l) => h ? `A loja ${l} recebeu às ${h}.` : "" },
   { ic: "💳", t: p => p.pag === "pix" ? "Pix confirmado" : "Pagamento na entrega", s: (p, h) => p.pag === "pix" ? (h ? `Pix recebido às ${h}. Pedido confirmado.` : "Esperando o Pix cair.") : `Confirmado às ${h}. Paga ${p.pag === "cartao" ? "no cartão, na maquininha" : "em dinheiro"} quando chegar.` },
@@ -2607,11 +2750,29 @@ function renderPedido() {
     <h3>Pagamento</h3><div class="l"><span>${p.pag === "pix" ? "Pix" : p.pag === "cartao" ? "Cartão na entrega" : "Dinheiro na entrega"}</span></div>
     <h3>Valores</h3><div class="l"><span>Produtos</span><span>${brl(t.sub || 0)}</span></div>${t.desc ? `<div class="l"><span>Cupom</span><span>− ${brl(t.desc)}</span></div>` : ""}${t.ptsDesc ? `<div class="l"><span>Pontos</span><span>− ${brl(t.ptsDesc)}</span></div>` : ""}
     <div class="l"><span>Entrega</span><span>${brl(t.taxa || 0)}</span></div><div class="l tot"><span>Total</span><span>${brl(t.total || 0)}</span></div>`;
+  clearInterval(ltTimer); clearInterval(pixTimer);
+  if (p.cancelado) { // cancelado pelo chat de ajuda: tela final, sem etapas andando
+    $("#st").classList.remove("atraso"); $("#st-ic").textContent = "✖"; $("#st-ic").classList.remove("vivo");
+    $("#h-ped").textContent = "Pedido cancelado";
+    $("#ped-sub").textContent = p.pag === "pix" && p.pago ? "O estorno do Pix volta pra mesma conta que pagou." : "Nada foi cobrado.";
+    $("#st-vivo").classList.add("fim"); $("#st-vivo span").textContent = "Finalizado";
+    $("#st-eta").innerHTML = `<small>Cancelado às</small><b>${hm(p.cancelado)}</b>`;
+    $$("#st-barra i").forEach(x => { x.className = ""; }); $("#st-barra").setAttribute("aria-valuenow", 0); $("#st-barra").setAttribute("aria-valuetext", "Cancelado");
+    $$(".st__rot li").forEach(x => x.classList.remove("on"));
+    $("#lt").innerHTML = `<li class="ok"><i>✓</i><div><time>${hm(p.ts)}</time>Pedido recebido<small>A loja ${esc(lojaN)} recebeu às ${hm(p.ts)}.</small></div></li><li class="cancel"><i>✖</i><div><time>${hm(p.cancelado)}</time>Cancelado<small>Pelo chat de ajuda${p.cancelProto ? ` · protocolo ${esc(p.cancelProto)}` : ""}.</small></div></li>`;
+    ["#ped-pix", "#ped-aval", "#ped-pts", "#btn-avisar", "#app-convite"].forEach(s => { $(s).hidden = true; });
+    $(".ajuda__bts").style.gridTemplateColumns = "1fr";
+    $("#btn-loja").innerHTML = `<span aria-hidden="true">💬</span> Falar com a gente`;
+    $("#ajuda-p").textContent = "Dúvida sobre o cancelamento? O chat tem o histórico da conversa.";
+    document.title = `✖ Pedido cancelado · ${p.num}`;
+    window.scrollTo(0, 0);
+    return;
+  }
+  $("#btn-loja").innerHTML = `<span aria-hidden="true">💬</span> Falar com a loja`;
   const pix = p.pag === "pix" && !p.pago;
   $("#ped-pix").hidden = !pix;
   const credVelho = p.at === 4 && p.pts ? Pontos.creditar(p.num) : 0; // reabriu um pedido já entregue
   desenhar(credVelho ? "credito" : "");
-  clearInterval(ltTimer); clearInterval(pixTimer);
   const passo = () => {
     if (p.at >= 4) return clearInterval(ltTimer);
     p.at++; Store.set("ogro_pedido", p);
@@ -2629,7 +2790,7 @@ function renderPedido() {
   const avancar = () => { clearInterval(ltTimer); if (p.at < 4) ltTimer = setInterval(passo, 4000); }; // demo acelerada
   if (pix) {
     $("#ped-qr").innerHTML = qrSvg(p.num);
-    $("#pix-code").value = `00020126580014BR.GOV.BCB.PIX0136ogro-demo-${p.num}5204000053039865406${(t.total || 0).toFixed(2)}5802BR5911OGRO STEAKS6014RIO DE JANEIRO`;
+    $("#pix-code").value = pixCodigo(p);
     let sg = 600; const tick = () => { $("#pix-timer").textContent = `O código vale por ${Math.floor(sg / 60)}:${String(sg % 60).padStart(2, "0")}`; if (sg-- <= 0) { clearInterval(pixTimer); $("#pix-timer").textContent = "O código venceu. Toca em Já paguei ou gera outro pedido."; } };
     tick(); pixTimer = setInterval(tick, 1000);
     $("#btn-paguei").onclick = () => { track("pix_paguei", { transaction_id: p.num, segundos_no_pix: 600 - Math.max(0, sg) }); p.pago = true; p.pagoEm = Date.now(); p.at = 1; Store.set("ogro_pedido", p); $("#ped-pix").hidden = true; clearInterval(pixTimer); desenhar(); avancar(); toast("Pix confirmado. A loja já começou."); };
@@ -2647,10 +2808,11 @@ $("#btn-avisar").onclick = async () => {
   $("#btn-avisar").classList.toggle("feito", ok);
   if (ok) $("#btn-avisar").innerHTML = `<span aria-hidden="true">✓</span> Vou te avisar`;
 };
+// "Falar com a loja" abre o chat de ajuda já no pedido (antes: toast mandando pro WhatsApp)
 $("#btn-loja").onclick = () => {
-  const p = Store.get("ogro_pedido"), l = p && LOJAS.find(x => x.id === p.loja);
+  const p = Store.get("ogro_pedido");
   track("pedido_falar_loja", { transaction_id: p && p.num, etapa: p && p.at });
-  toast(`Demonstração: no ar, abre o WhatsApp da loja ${l ? l.n : ""} já com o número ${p ? p.num : ""}.`, null, null, 4500);
+  Sac.abrir("pedido", "pedido");
 };
 $("#btn-copiar").onclick = async () => { try { await navigator.clipboard.writeText($("#pix-code").value); } catch (e) { $("#pix-code").select(); document.execCommand("copy"); } toast("Código Pix copiado. Cola no app do banco."); track("pix_copiar"); };
 $("#estrelas").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (!b) return; const n = +b.dataset.e; $$("#estrelas button").forEach((x, i) => x.classList.toggle("on", i < n)); $("#aval-msg").textContent = n >= 4 ? "Valeu. Isso faz o dia de quem tá na chapa." : "Valeu por avisar. A loja vai ver tua nota."; track("rating", { value: n }); });
@@ -2665,7 +2827,7 @@ function mostrarNudge(origem) {
   $("#nudge-mini").innerHTML = imgs.map(k => fotoTag(k, `alt=""`)).join("");
   const ck = location.hash === "#/checkout";
   $("#h-nudge").textContent = ck ? "Falta pouco." : "Tá guardado.";
-  $("#nudge-p").textContent = ck ? `Teu pedido de ${brl(totais().total)} tá a um toque. Se travou em alguma coisa, chama a loja no WhatsApp.` : "Teu pedido continua na sacola. Falta só dizer onde entregar.";
+  $("#nudge-p").textContent = ck ? `Teu pedido de ${brl(totais().total)} tá a um toque. Se travou em alguma coisa, toca em Ajuda que a gente resolve contigo.` : "Teu pedido continua na sacola. Falta só dizer onde entregar.";
   $("#nudge-ok").textContent = ck ? "Confirmar agora" : "Fechar meu pedido";
   abrir($("#nudge")); track("nudge_show", { origem });
 }
@@ -2806,6 +2968,508 @@ $("#pt-corpo").addEventListener("click", e => {
   if (e.target.closest("[data-pts-zerar]")) { Pontos.zerar(); S.cart = S.cart.filter(i => !i.sel.troca); S.usarPts = false; salvarCart(); atualizarSacola(); renderPainelPontos(); renderSeloPontos(); toast("Pontos zerados."); }
 });
 
+/* ---------- AJUDA · CHAT DE ATENDIMENTO (SAC · 05/12) ----------
+   Problema: hoje quem tem um problema sai do Cardápio Digital pro WhatsApp da loja e repete tudo do zero.
+   Como resolve:
+   - O assistente já sabe o contexto (pedido ativo e etapa, pedido entregue, loja, sacola, cupom, pontos)
+     e responde na hora o que é dado: onde tá o pedido, horário, taxa pelo CEP, pagamento, cupom, pontos e ingredientes.
+   - Cancelar antes da chapa e confirmar Pix pelo comprovante acontecem aqui mesmo (a tela do pedido muda junto).
+   - O resto vai pra loja com o RESUMO pronto e o protocolo: a pessoa nunca repete o que já disse.
+   - Botões pra quem tem pressa, texto livre pra quem prefere escrever (entende "cadê meu pedido", "tem glúten?").
+   - Foto pela câmera (item errado, comprovante), aviso de resposta com o chat fechado, nota de 1 a 5 no fim.
+   Regras: cupom NUNCA é passado no chat (só ajuda a fazer o cupom da pessoa funcionar). O texto das mensagens
+   não vai pro GA4, só a contagem. No ar, as mensagens da loja vêm do painel da Databite ou do WhatsApp Business
+   da loja; aqui são simuladas. A conversa fica neste aparelho (ogro_sac) por 24 h. */
+const Sac = (() => {
+  const K = "ogro_sac", VIDA = 24 * 3600e3, REABRE = 10 * 60e3;
+  const $s = id => document.getElementById(id);
+  const log = $s("sac-log"), vivo = $s("sac-vivo"), rolo = $s("sac-rolo"), txt = $s("sac-txt"), env = $s("sac-env"), fab = $s("sac-fab");
+  let C = null, gen = 0, fila = Promise.resolve();
+  const salvar = () => { if (C) Store.set(K, C); };
+  const aberto = () => $s("sac").classList.contains("on");
+  const nome = () => esc((perfil().nome || "").split(" ")[0] || (Store.get("ogro_pedido") || {}).nome || "");
+  const oi = () => `Oi${nome() ? `, ${nome()}` : ""}!`;
+  const lojaDe = id => LOJAS.find(l => l.id === id) || null;
+  const novo = () => ({ proto: "SAC-" + String(Date.now()).slice(-6), ts0: Date.now(), msgs: [], chips: null, multi: null, fase: "bot", esp: null, nl: 0, nMsg: 0 });
+
+  /* ----- contexto: o que o assistente já sabe sem perguntar ----- */
+  function ctx() {
+    const p = Store.get("ogro_pedido"), rec = p && Date.now() - p.ts < VIDA ? p : null;
+    const ativo = rec && !rec.cancelado && (rec.at ?? 1) < 4 ? rec : null;
+    const entregue = rec && !rec.cancelado && rec.at === 4 ? rec : null;
+    const l = lojaDe(rec && !rec.cancelado ? rec.loja : S.loja);
+    return { p: ativo || entregue, ativo, entregue, l, e: ativo || entregue ? estadoPedido(rec) : null };
+  }
+
+  /* ----- fila de mensagens: "digitando…" proporcional ao tamanho, uma de cada vez ----- */
+  function push(m) {
+    m.ts = Date.now(); C.msgs.push(m); if (C.msgs.length > 90) C.msgs = C.msgs.slice(-90);
+    if (m.de === "loja" && !aberto()) { C.nl = (C.nl || 0) + 1; atualizarFab(); toast(`${C.quem || "A loja"} respondeu no chat.`, "Ver", () => abrirSac("aviso"), 6000); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }
+    const perto = pertoFim(); salvar(); anexar(m, C.msgs.length - 1); rolarFim(m.de === "eu", perto);
+  }
+  function diz(de, h, extra = {}) {
+    const g = gen;
+    fila = fila.then(() => new Promise(ok => {
+      if (g !== gen) return ok();
+      const n = h.replace(/<[^>]+>/g, "").length, ms = semAnimacao ? 150 : de === "loja" ? Math.min(2600, 1100 + n * 12) : Math.min(1100, 380 + n * 5);
+      digitando(de); setTimeout(() => { if (g === gen) { digitando(null); push({ de, h, ...extra }); } ok(); }, ms);
+    }));
+  }
+  const depois = fn => { const g = gen; fila = fila.then(() => { if (g === gen) fn(); }); };
+  const espera = ms => { const g = gen; fila = fila.then(() => new Promise(ok => setTimeout(ok, g === gen && !semAnimacao ? ms : 0))); };
+  const sis = h => depois(() => push({ de: "sis", h }));
+  const chips = (lista, cls) => depois(() => { C.chips = lista.filter(Boolean).map(([v, t]) => ({ v, t })); C.chipsCls = cls || ""; salvar(); const perto = pertoFim(); renderVivo(); rolarFim(false, perto); });
+  const esperar = esp => depois(() => { C.esp = esp; salvar(); renderPe(); if (!matchMedia("(pointer:coarse)").matches) txt.focus({ preventScroll: true }); });
+  const fase = f => depois(() => { C.fase = f; salvar(); renderCab(); });
+
+  /* ----- desenho ----- */
+  const autor = de => de === "loja" ? `<p class="bal-autor"><i></i>${esc(C.quem || "Loja")}</p>` : `<p class="bal-autor">Assistente do Ogro</p>`;
+  function htmlMsg(m, i) {
+    if (m.de === "sis") return `<p class="sac-sis">${m.h}</p>`;
+    const ant = C.msgs[i - 1], grupo = !ant || ant.de !== m.de;
+    const corpo = m.de === "eu" ? `${m.foto && /^data:image\/jpeg;base64,/.test(m.foto) ? `<img class="bal-foto" src="${m.foto}" alt="Foto que tu mandou">` : ""}${m.t ? esc(m.t).replace(/\n/g, "<br>") : ""}` : m.h;
+    const card = m.tipo === "pedido" ? `<div data-card="pedido">${cardPedido()}</div>` : m.tipo === "lojas" ? cardLojas() : m.tipo === "produto" ? cardProduto(m.ref) : "";
+    const acoes = m.acoes ? `<div class="sac-acoes">${m.acoes.map(a => `<button class="btn btn--dark" type="button" data-sac-a="${esc(a.a)}">${esc(a.t)}</button>`).join("")}</div>` : "";
+    return `${grupo && m.de !== "eu" ? autor(m.de) : ""}<div class="bal bal--${m.de}">${corpo}${card}${acoes}<time>${hm(m.ts)}</time></div>`;
+  }
+  function anexar(m, i) { log.insertAdjacentHTML("beforeend", htmlMsg(m, i)); }
+  function renderTudo() {
+    log.setAttribute("aria-busy", "true");
+    log.innerHTML = C.msgs.map(htmlMsg).join("");
+    log.removeAttribute("aria-busy");
+    renderVivo(); renderCab(); renderPe();
+  }
+  function digitando(de) {
+    const perto = pertoFim(); C.dig = de; renderVivo(); if (de) rolarFim(false, perto);
+  }
+  function renderVivo() {
+    let h = "";
+    if (C.dig) h += `<div class="sac-dig" aria-hidden="true"><i></i><i></i><i></i></div><p class="sac-dig-q">${C.dig === "loja" ? `${esc(C.quem || "A loja")} tá escrevendo` : "Assistente escrevendo"}</p>`;
+    else if (C.multi) h += `<div class="sac-multi" role="group" aria-label="${esc(C.multi.q)}">${C.multi.ops.map((o, i) => `<label><input type="checkbox" value="${i}"><span>${esc(o)}</span></label>`).join("")}<button class="btn btn--red btn--full" type="button" data-sac-multi disabled>Confirmar</button></div>`;
+    else if (C.chips && C.chips.length) h += `<div class="sac-chips ${C.chipsCls || ""}" role="group" aria-label="Respostas rápidas">${C.chips.map(c => `<button class="sac-chip${/^(geral|ok|nova|humano)$/.test(c.v) && C.chips.length > 2 ? " sac-chip--sec" : ""}" type="button" data-sac-v="${esc(c.v)}"${C.chipsCls ? ` aria-label="Nota ${esc(c.v.slice(5))} de 5"` : ""}>${esc(c.t)}</button>`).join("")}</div>`;
+    vivo.innerHTML = h;
+  }
+  function renderCab() {
+    const f = C.fim ? "fim" : C.fase;
+    const st = { bot: "Assistente do Ogro · responde na hora", fila: `Chamando ${C.quem || "a loja"}…`, humano: `${C.quem} · online agora`, recado: `${C.quem || "Loja"} · fechada, recado guardado`, fim: `Conversa encerrada · ${C.proto}` }[f];
+    $s("sac-st").textContent = st;
+    $s("h-sac").textContent = f === "humano" ? "Atendimento" : "Ajuda";
+    $s("sac-luz").className = f === "humano" ? "" : f === "fila" ? "espera" : f === "fim" || f === "recado" ? "off" : "";
+    $s("sac-fim").hidden = !!C.fim || C.msgs.filter(m => m.de === "eu").length === 0;
+    atualizarFab();
+  }
+  function renderPe() {
+    const e = C.esp || {};
+    txt.placeholder = e.ph || (C.fase === "humano" ? `Escreve pra ${C.quem}` : C.fim ? "Escreve pra começar outra conversa" : "Escreve tua mensagem");
+    txt.inputMode = e.tipo === "cep" ? "numeric" : "text";
+    $s("sac-anexo").classList.toggle("chama", e.tipo === "foto");
+    env.disabled = !txt.value.trim();
+  }
+  function atualizarFab() {
+    const n = C ? C.nl || 0 : 0, h = C && !C.fim && C.fase === "humano";
+    $s("sac-fab-n").textContent = n || "";
+    $s("sac-fab-on").hidden = !h;
+    if (n) fab.classList.remove("some"); // resposta nova nunca fica escondida pela rolagem
+    fab.setAttribute("aria-label", n ? `Ajuda: ${n} mensage${n > 1 ? "ns novas" : "m nova"} da loja` : h ? "Ajuda: conversa com a loja aberta" : "Ajuda: falar com o atendimento");
+  }
+  let novas = false;
+  const pertoFim = () => rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight < 140;
+  function rolarFim(forca, perto = pertoFim()) {
+    if (forca || perto || !aberto()) { rolo.scrollTop = rolo.scrollHeight; novas = false; }
+    else novas = true;
+    $s("sac-novas").hidden = !novas;
+  }
+  rolo.addEventListener("scroll", () => { if (novas && rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight < 40) { novas = false; $s("sac-novas").hidden = true; } }, { passive: true });
+  $s("sac-novas").onclick = () => rolarFim(true);
+
+  /* ----- cartões ----- */
+  function cardPedido() {
+    const p = Store.get("ogro_pedido"); if (!p) return "";
+    const l = lojaDe(p.loja), itens = (p.itens || []).map(i => `${i.q}× ${PID[i.id] ? PID[i.id].n : ""}`).join(", ");
+    if (p.cancelado) return `<div class="sac-ped"><div class="sac-ped__l"><span class="sac-ped__ic">✖</span><div><b>Pedido cancelado</b><small>${esc(p.num)} · cancelado às ${hm(p.cancelado)}</small></div></div><p>${esc(itens)}</p></div>`;
+    const e = estadoPedido(p);
+    return `<div class="sac-ped${e.atrasado ? " atraso" : ""}"><div class="sac-ped__l"><span class="sac-ped__ic">${e.ic}</span><div><b>${esc(e.curto)}</b><small>${esc(p.num)} · Loja ${esc(l ? l.n : "")} · ${esc(e.etaTxt)}</small></div></div><p>${esc(itens)} · ${brl((p.t && p.t.total) || 0)}</p></div>`;
+  }
+  function cardLojas() {
+    const c = ctx(), ls = LOJAS.filter(l => !l.breve).map(l => ({ l, d: distLoja(l), st: statusLoja(l.id) }))
+      .sort((a, b) => (c.l && b.l.id === c.l.id) - (c.l && a.l.id === c.l.id) || (a.d ?? 99) - (b.d ?? 99) || b.st.on - a.st.on || a.l.n.localeCompare(b.l.n));
+    return `<ul class="sac-lojas">${ls.map(({ l, st }) => `<li class="${c.l && l.id === c.l.id ? "sua" : ""}"><span>${esc(l.n)}</span><span class="${st.on ? "on" : "off"}">${esc(st.txt)}</span></li>`).join("")}</ul>`;
+  }
+  function cardProduto(id) {
+    const p = PID[id]; if (!p) return "";
+    return `<div class="sac-prod"><div class="item__img">${p.img ? fotoTag(p.img, `alt="" loading="lazy" width="56" height="56"`) : ""}</div><div><b>${esc(p.n)}</b><span>${brl(precoMin(p))}</span></div></div>`;
+  }
+  // o cartão do pedido é "ao vivo": muda de etapa junto com a tela do pedido
+  setInterval(() => { if (aberto()) $$('[data-card="pedido"]', log).forEach(x => { x.innerHTML = cardPedido(); }); }, 2000);
+
+  /* ----- menus ----- */
+  const MENU_GERAL = [["horario", "Horário das lojas"], ["entrega", "Taxa e área de entrega"], ["pagamento", "Formas de pagamento"], ["cupom", "Meu cupom não funcionou"], ["pontos", "Pontos Ogro"], ["ingred", "Ingredientes e alergias"], ["humano", "Falar com atendente"]];
+  const FECHO = [["ok", "Resolveu, valeu"], ["humano", "Falar com atendente"], ["geral", "Outra dúvida"]];
+  const menuPedido = c => [["onde", "Onde tá meu pedido?"], c.p.at === 0 ? ["pix", "Problema com o Pix"] : null, c.p.at < 3 ? ["mudar", "Mudar algo no pedido"] : null, c.p.at < 3 ? ["cancelar", "Cancelar o pedido"] : null, c.p.at >= 3 ? ["humano", "Falar com a loja"] : null, ["geral", "É outro assunto"]];
+  const MENU_ENTREGUE = [["faltou", "Veio faltando item"], ["errado", "Veio item errado"], ["frio", "Chegou frio ou atrasado"], ["elogio", "Quero elogiar"], ["geral", "É outro assunto"]];
+  function menuDoMomento() { const c = ctx(); return c.ativo ? menuPedido(c) : c.entregue ? MENU_ENTREGUE : MENU_GERAL; }
+
+  function saudar(assunto) {
+    const c = ctx(); C.num = c.p ? c.p.num : null;
+    sis(`Protocolo <b>${C.proto}</b> · fica salvo aqui e vale no WhatsApp da loja`);
+    diz("bot", `${oi()} Sou o assistente do Ogro. Resolvo na hora o que der e, se precisar, chamo a loja com tudo anotado.`);
+    if (c.ativo) { diz("bot", `Teu pedido <b>${esc(c.p.num)}</b>, agora:`, { tipo: "pedido" }); diz("bot", "É sobre ele?"); chips(menuPedido(c)); }
+    else if (c.entregue) { diz("bot", `Como foi o pedido <b>${esc(c.p.num)}</b>?`, { tipo: "pedido" }); chips(MENU_ENTREGUE); }
+    else { diz("bot", "Sobre o que é?"); chips(MENU_GERAL); }
+    if (assunto && assunto !== "pedido") depois(() => escolher(assunto, (MENU_GERAL.find(x => x[0] === assunto) || [])[1] || assunto));
+  }
+
+  /* ----- assuntos ----- */
+  function escolher(v, rot, via = "botao") {
+    C.chips = null; C.multi = null; renderVivo();
+    if (rot) push({ de: "eu", t: rot });
+    if (!/^nota_/.test(v)) track("sac_assunto", { assunto: v, via, fase: C.fase });
+    acao(v);
+  }
+  function acao(v) {
+    const c = ctx(), p = c.p, e = c.e, l = c.l;
+    switch (v) {
+      case "geral": diz("bot", "Sobre o que é?"); chips(MENU_GERAL); break;
+      case "pedido": if (c.ativo) { diz("bot", `Sobre o pedido <b>${esc(p.num)}</b>, me diz:`, { tipo: "pedido" }); chips(menuPedido(c)); } else if (c.entregue) { diz("bot", `Sobre o pedido <b>${esc(p.num)}</b>, o que aconteceu?`, { tipo: "pedido" }); chips(MENU_ENTREGUE); } else acao("geral"); break;
+
+      case "onde":
+        if (!c.ativo) {
+          if (c.entregue) { diz("bot", `O pedido <b>${esc(p.num)}</b> já consta como entregue às ${hm(e.marcos[4])}. Não chegou?`); chips([["humano_naochegou", "Não chegou"], ["ok", "Chegou, valeu"]]); break; }
+          diz("bot", "Não achei pedido em andamento neste aparelho. Se foi pelo iFood ou pelo 99Food, o atendimento é pelo app deles. Se foi aqui, por outro celular, me passa o número do pedido (começa com OG).");
+          esperar({ tipo: "texto", motivo: "num_pedido", ph: "Número do pedido, ex.: OG-123456" }); chips([["geral", "Outra dúvida"]]); break;
+        }
+        diz("bot", `<b>${esc(e.h)}.</b> ${esc(e.s)}`, { tipo: "pedido" });
+        if (e.atrasado) { diz("bot", "Passou do horário previsto. Quer que eu chame a loja agora?"); chips([["humano_atraso", "Chamar a loja"], ["ok", "Tudo bem, espero"]]); }
+        else { diz("bot", "Cada etapa aparece ao vivo na tela do pedido e também chega no teu WhatsApp."); chips([["ver_pedido", "Abrir acompanhamento"], ["ok", "Resolveu, valeu"], ["humano", "Falar com a loja"]]); }
+        break;
+      case "ver_pedido": if (p) { fecharTudo(); if (location.hash !== "#/pedido/" + p.num) location.hash = "#/pedido/" + p.num; } break;
+
+      case "mudar":
+        if (!c.ativo) return acao("geral");
+        if (p.at >= 3) { diz("bot", "Teu pedido já saiu pra entrega, então qualquer mudança agora passa pelo entregador. Vou te passar pra loja."); humano("mudar_rota"); break; }
+        diz("bot", "O que tu quer mudar?"); chips([["mudar_end", "Endereço"], ["mudar_item", "Tirar ou trocar item"], ["mudar_pag", "Forma de pagamento"], ["mudar_obs", "Uma observação"]]); break;
+      case "mudar_end": diz("bot", "Me manda o endereço certo, com número e complemento."); esperar({ tipo: "texto", motivo: v, ph: "Rua, número, complemento" }); break;
+      case "mudar_item": diz("bot", "Me diz o que tirar ou trocar."); esperar({ tipo: "texto", motivo: v, ph: "Ex.: tirar a cebola do McManis" }); break;
+      case "mudar_pag": diz("bot", "Vai pagar como? Se for em dinheiro, já me diz o troco."); chips([["mudar_pag_cartao", "Cartão na entrega"], ["mudar_pag_dinheiro", "Dinheiro"], p.pag !== "pix" ? ["mudar_pag_pix", "Pix agora"] : null]); break;
+      case "mudar_pag_cartao": case "mudar_pag_pix": humano("mudar_pag", v === "mudar_pag_pix" ? "Quer pagar no Pix" : "Vai pagar no cartão, na entrega"); break;
+      case "mudar_pag_dinheiro": diz("bot", "Troco pra quanto?"); esperar({ tipo: "texto", motivo: "mudar_pag", pre: "Vai pagar em dinheiro, troco pra ", ph: "Ex.: R$ 100" }); break;
+      case "mudar_obs": diz("bot", "Manda a observação que eu repasso pra cozinha."); esperar({ tipo: "texto", motivo: v, ph: "Ex.: carne bem passada" }); break;
+
+      case "cancelar":
+        if (!c.ativo) return acao("geral");
+        if (p.at === 0) { diz("bot", "Nada foi cobrado ainda: o Pix não foi pago. Cancelo agora, ou tu ainda vai pagar?"); chips([["cancelar_ok", "Cancelar o pedido"], ["pix", "Vou pagar o Pix"]]); }
+        else if (p.at === 1 && p.pag !== "pix") { diz("bot", `A loja ainda não começou a preparar e o pagamento seria na entrega: dá pra cancelar agora, sem custo nenhum.`); chips([["cancelar_ok", "Cancelar o pedido"], ["ok", "Deixa seguir"]]); }
+        else if (p.at === 1) { diz("bot", "A loja ainda não começou, mas o Pix já caiu, então o cancelamento sai com estorno. Te passo pra loja, que faz os dois."); humano("cancelar_estorno"); }
+        else { diz("bot", "Teu pedido já tá na chapa. Te passo pra loja ver o que dá pra fazer."); humano("cancelar_chapa"); }
+        break;
+      case "cancelar_ok": { const r = cancelarPedido("chat_assistente"); if (!r) { diz("bot", "Esse pedido já não pode ser cancelado por aqui. Te passo pra loja."); humano("cancelar_chapa"); break; }
+        diz("bot", `Pronto: pedido <b>${esc(r.p.num)}</b> cancelado. ${r.p.pag === "pix" && r.p.pago ? "O estorno do Pix volta pra mesma conta que pagou." : "Nada foi cobrado."}${r.dev ? ` Os ${fmtPts(r.dev)} pontos que tu usou voltaram pra tua conta.` : ""}`, { tipo: "pedido" });
+        chips([["refazer", "Fazer outro pedido"], ["ok", "Era só isso"]]); break; }
+      case "refazer": { const id = (Store.get("ogro_pedido") || {}).loja || S.loja; fecharTudo(); location.hash = id ? "#/loja/" + id : "#/"; break; }
+
+      case "pix":
+        if (c.ativo && p.pag === "pix" && !p.pago) { diz("bot", "O código Pix vale 10 minutos. Copia e cola no app do teu banco: assim que cair, a loja começa.", { acoes: [{ t: "Copiar código Pix", a: "pix_copiar" }] }); chips([["ok", "Paguei, valeu"], ["pix_nao", "Paguei e não confirmou"], ["cancelar", "Quero cancelar"]]); }
+        else if (c.ativo && p.pag === "pix") { diz("bot", "Teu Pix já caiu e o pedido tá confirmado."); chips(FECHO); }
+        else acao("pagamento");
+        break;
+      case "pix_nao": diz("bot", "Se o dinheiro já saiu da tua conta, manda o print do comprovante aqui pela câmera que a loja confere na hora."); esperar({ tipo: "foto", motivo: "pix_comprovante", resumo: "Pagou o Pix e não confirmou", ph: "Ou descreve o que aconteceu" }); chips([["humano_pix", "Sem comprovante, falar com a loja"]]); break;
+
+      case "faltou": case "errado":
+        if (!p) return acao("geral");
+        diz("bot", v === "faltou" ? "Poxa. Qual item faltou? Pode marcar mais de um." : "Poxa. Qual item veio errado? Pode marcar mais de um.");
+        depois(() => { C.multi = { motivo: v, q: v === "faltou" ? "Itens que faltaram" : "Itens que vieram errados", ops: (p.itens || []).map(i => `${i.q}× ${PID[i.id] ? PID[i.id].n : ""}`), ids: (p.itens || []).map(i => i.k || i.id) }; salvar(); renderVivo(); rolarFim(); });
+        break;
+      case "frio": diz("bot", "Não era pra ser assim. O que aconteceu?"); chips([["frio_f", "Chegou frio"], ["frio_a", "Chegou atrasado"], ["frio_fa", "Os dois"]]); break;
+      case "frio_f": case "frio_a": case "frio_fa": humano("frio", { frio_f: "Chegou frio", frio_a: "Chegou atrasado", frio_fa: "Chegou frio e atrasado" }[v]); break;
+      case "elogio": diz("bot", `Boa! Escreve o recado que eu entrego pra equipe da loja ${esc(l ? l.n : "")}.`); esperar({ tipo: "texto", motivo: "elogio", ph: "Teu recado pra equipe" }); break;
+
+      case "horario":
+        diz("bot", c.l ? `A loja <b>${esc(c.l.n)}</b> tá ${esc(statusLoja(c.l.id).txt.toLowerCase())}. Agora, em todas:` : "Agora, em todas as lojas:", { tipo: "lojas" });
+        chips(FECHO); break;
+      case "entrega":
+        if (S.cep || S.geo) { respEntrega(); break; }
+        diz("bot", "Me passa teu CEP que eu te digo a loja que chega mais rápido, a taxa e o tempo."); esperar({ tipo: "cep", ph: "Teu CEP · 00000-000" }); break;
+      case "pagamento":
+        diz("bot", "Pelo Cardápio Digital tu paga no <b>Pix</b>, que aprova na hora e a loja já começa, ou na entrega: <b>cartão de crédito ou débito</b> na maquininha, ou <b>dinheiro</b>, com troco."); chips(FECHO); break;
+      case "cupom": {
+        const cp = S.cupom && CUPONS[S.cupom], t = totais();
+        if (cp && S.cart.length && t.falta > 0) diz("bot", `Teu cupom <b>${esc(S.cupom)}</b> tá guardado na sacola, mas só vale a partir de ${brl(cp.min)} em produtos. Faltam <b>${brl(t.falta)}</b>.`, { acoes: [{ t: "Abrir a sacola", a: "sacola" }] });
+        else if (cp && S.cart.length) diz("bot", `Teu cupom <b>${esc(S.cupom)}</b> já tá aplicado: − ${brl(t.desc)} na sacola.`, { acoes: [{ t: "Abrir a sacola", a: "sacola" }] });
+        else if (cp) diz("bot", `Teu cupom <b>${esc(S.cupom)}</b> tá guardado: entra sozinho quando tu montar o pedido, a partir de ${brl(cp.min)} em produtos.`);
+        else diz("bot", "O cupom entra na sacola, no campo <b>Cupom</b>. Quando não aceita, quase sempre é: valor mínimo do cupom ainda não atingido, cupom vencido ou letra trocada (O e 0, I e 1).<small>Por aqui eu não passo código de cupom, mas te ajudo a fazer o teu funcionar.</small>", S.cart.length ? { acoes: [{ t: "Abrir a sacola", a: "sacola" }] } : {});
+        chips(FECHO); break; }
+      case "pontos": {
+        const W = Pontos.W, cam = Pontos.aCaminho();
+        diz("bot", (W.saldo ? `Tu tem <b>${fmtPts(W.saldo)} pontos</b> = ${ptsEmR(W.saldo)} de desconto${W.venc ? `, valendo até ${dataCurta(W.venc)}` : ""}.` : `Cada R$ 1 em produto vira 1 ponto, e 100 pontos = R$ 5 de desconto. No 1º pedido ainda vem +${PTS.boasVindas} de presente.`) + (cam ? ` E tem +${fmtPts(cam)} a caminho: entram quando o pedido chegar.` : ""), { acoes: [{ t: "Ver meus pontos", a: "pontos" }] });
+        chips(FECHO); break; }
+      case "ingred": diz("bot", "Me diz o nome do produto que eu te mostro o que vai nele."); esperar({ tipo: "produto", ph: "Ex.: McManis, nuggets, batata" }); break;
+
+      case "ok": encerrar(); break;
+      case "ainda": diz("loja", "Me conta o que falta que eu resolvo."); esperar({ tipo: "texto", motivo: "ainda", ph: `Escreve pra ${C.quem || "a loja"}` }); break;
+      case "nova": novaConversa(); break;
+      case "rep_envio": diz("loja", `Fechado: ${C.motivo === "faltou" ? "o que faltou" : C.motivo === "errado" ? "o certo" : "um novo"} já vai pra chapa e sai numa entrega só pra ti, sem custo. Te aviso aqui quando sair.`); chips([["ok", "Resolveu, valeu"], ["ainda", "Ainda preciso de ajuda"]]); break;
+      case "rep_estorno": diz("loja", `Fechado: o estorno${C.valor ? ` de <b>${brl(C.valor)}</b>` : ""} volta pela mesma forma de pagamento do pedido.`); chips([["ok", "Resolveu, valeu"], ["ainda", "Ainda preciso de ajuda"]]); break;
+      case "loja_cancela": { const r = cancelarPedido("chat_loja"); diz("loja", r ? `Cancelado. ${r.p.pag === "pix" && r.p.pago ? "O estorno do Pix volta pra mesma conta que pagou." : "Nada foi cobrado."}` : "Esse pedido já tinha sido encerrado por aqui."); chips([["ok", "Resolveu, valeu"], ["ainda", "Ainda preciso de ajuda"]]); break; }
+      default:
+        // "Seguir sem foto" / "Sem comprovante": vai pra loja com o resumo que a pessoa já deu
+        if (/^humano_(faltou|errado|pix)$/.test(v) && C.esp && C.esp.tipo === "foto") { const esp = C.esp; C.esp = null; renderPe(); humano(esp.motivo === "pix_comprovante" ? "pix" : esp.motivo, esp.resumo); break; }
+        if (/^humano/.test(v)) { humano(v.replace(/^humano_?/, "") || "geral"); break; }
+        if (/^nota_\d$/.test(v)) { nota(+v.slice(5)); break; }
+        acao("geral");
+    }
+  }
+  function respEntrega() {
+    const ls = LOJAS.filter(l => !l.breve).map(l => ({ l, d: distLoja(l) })).filter(x => x.d != null).sort((a, b) => a.d - b.d), top = ls[0];
+    if (!top) { diz("bot", "Não achei esse CEP no mapa das lojas. Confere os números?"); esperar({ tipo: "cep", ph: "Teu CEP · 00000-000" }); return; }
+    if (top.d > RAIO) { diz("bot", `Por enquanto nenhuma loja do Ogro chega no teu endereço. A mais perto é a <b>${esc(top.l.n)}</b>.`); chips(FECHO); return; }
+    const st = statusLoja(top.l.id);
+    diz("bot", `Quem chega mais rápido em ti é a loja <b>${esc(top.l.n)}</b>: entrega por <b>${brl(taxaKm(top.d))}</b>, em ${tempoKm(top.d)}. ${st.on ? "Tá aberta agora." : `Tá fechada agora e ${esc(quandoAbre(top.l.id))}.`}`, { acoes: [{ t: `Ver o cardápio da ${top.l.n}`, a: "loja:" + top.l.id }] });
+    chips(FECHO);
+  }
+  function acharProdutos(t) {
+    const q = norm(t).replace(/[?!.,]/g, " ").trim(); if (q.length < 2) return [];
+    let ps = P.filter(p => buscaHit(p, q));
+    if (!ps.length) { // frase inteira ("tem glúten no mcmanis?"): tenta palavra por palavra, só no nome
+      const pal = q.split(/\s+/).filter(w => w.length >= 4 && !/^(tem|esse|essa|qual|quais|como|pode|leva|vai|isso|algum|alguma|produto|lanche|alergia|gluten|lactose|ingrediente[s]?|quero|saber)$/.test(w));
+      ps = P.filter(p => pal.some(w => normBusca(p.n).includes(" " + w)));
+    }
+    return ps.slice(0, 3);
+  }
+  function mostrarProduto(ps) {
+    const p = ps[0];
+    diz("bot", `<b>${esc(p.n)}</b>: ${esc(p.d)}${p.a ? `<small>Dá pra ajustar: ${esc(p.a)}</small>` : ""}`, { tipo: "produto", ref: p.id, acoes: [{ t: "Ver no cardápio", a: "prod:" + p.id }] });
+    diz("bot", "Pra alergia ou restrição, confirma com a loja antes de pedir: ela fala com a cozinha.");
+    chips([["humano_alergia", "Perguntar pra loja"], ps[1] ? ["prod_" + ps[1].id, ps[1].n] : null, ["ingred", "Ver outro produto"], ["ok", "Resolveu, valeu"]]);
+  }
+
+  /* ----- respostas a texto livre ----- */
+  const INTENCOES = [
+    [/\b(atendente|humano|pessoa|gerente|reclama)/, "humano"],
+    [/\bcancel/, "cancelar"], [/\b(horario|abre|fecha|aberto|aberta|funciona)/, "horario"],
+    [/\b(cade|demor|atras|andamento|status|nao chegou|meu pedido|onde (esta|ta) (o )?(meu )?(pedido|lanche|burger|entregador))/, "onde"],
+    [/\b(faltou|faltando|veio sem|nao veio)/, "faltou"], [/\b(errad|trocad|diferente|veio outro)/, "errado"], [/\b(frio|fria|gelad)/, "frio"],
+    [/\b(pix|qr|copia e cola|comprovante)/, "pix"], [/\b(mudar|alterar|trocar endereco|endereco errado)/, "mudar"],
+    [/\b(taxa|frete|entrega(m)? (no|na|em)|cep|bairro|atende(m)?)/, "entrega"],
+    [/\b(pagar|pagamento|cartao|dinheiro|troco|debito|credito)/, "pagamento"], [/\b(cupom|desconto|promo)/, "cupom"], [/\b(ponto|cashback)/, "pontos"],
+    [/\b(alergi|gluten|lactose|ingrediente|vegan|vegetarian|leva o que|tem o que)/, "ingred"], [/\b(elogi|parabens|amei|perfeito|delicia|top demais)/, "elogio"],
+    [/\b(obrigad|valeu|resolvid|era so isso|tudo certo)/, "ok"] // por último: "valeu, mas cadê meu pedido?" é sobre o pedido
+  ];
+  function processa(t) {
+    if (C.esp) { const esp = C.esp; C.esp = null; salvar(); renderPe(); return resposta(esp, t); }
+    if (C.fase === "humano" || C.fase === "fila") return respostaLoja(t);
+    const nt = norm(t), it = INTENCOES.find(([re]) => re.test(nt));
+    if (it && it[1] === "ingred") { const ps = acharProdutos(t); if (ps.length) return mostrarProduto(ps); }
+    if (it) { track("sac_assunto", { assunto: it[1], via: "texto", fase: C.fase }); return acao(it[1]); }
+    const ps = acharProdutos(t); if (ps.length) { track("sac_assunto", { assunto: "produto", via: "texto" }); return mostrarProduto(ps); }
+    diz("bot", "Não peguei direito. Escolhe uma das opções, ou te passo pra um atendente.");
+    chips(menuDoMomento().filter(x => x && x[0] !== "humano").concat([["humano", "Falar com atendente"]]));
+  }
+  async function resposta(esp, t) {
+    if (esp.tipo === "cep") {
+      const cep = t.replace(/\D/g, "");
+      if (cep.length !== 8) { diz("bot", "O CEP tem 8 números. Manda de novo?"); esperar(esp); return; }
+      if (!cepCoord(cep)) { diz("bot", "Esse CEP fica fora da área das lojas do Ogro por enquanto."); chips(FECHO); return; }
+      S.cep = cep; S.geo = null; Store.setC("ogro_cep", cep); respEntrega(); return;
+    }
+    if (esp.tipo === "produto") { const ps = acharProdutos(t); if (ps.length) mostrarProduto(ps); else { diz("bot", "Não achei esse no cardápio. Tenta outro nome?"); esperar(esp); } return; }
+    if (esp.tipo === "foto") return humano(esp.motivo, `${esp.resumo} · ${t}`);
+    // texto
+    if (esp.motivo === "elogio") { diz("bot", `Recado entregue pra loja ${esc((ctx().l || {}).n || "")}. Isso faz o dia de quem tá na chapa.`); track("sac_atendente", { motivo: "elogio" }); encerrar(); return; }
+    if (esp.motivo === "recado") { diz("bot", `Recado guardado com o protocolo <b>${C.proto}</b>. A resposta chega aqui e no teu WhatsApp assim que a loja abrir.`); chips([["ok", "Fechou"], ["geral", "Outra dúvida"]]); fase("bot"); return; }
+    if (esp.motivo === "ainda") return respostaLoja(t);
+    humano(esp.motivo, (esp.pre || "") + t);
+  }
+
+  /* ----- passar pra loja: com resumo, sem a pessoa repetir nada ----- */
+  const MOTIVOS = { mudar_end: "Mudar o endereço", mudar_item: "Mudar item", mudar_pag: "Mudar o pagamento", mudar_obs: "Observação", mudar_rota: "Mudar o pedido já em rota", cancelar_estorno: "Cancelar com estorno do Pix", cancelar_chapa: "Cancelar (já na chapa)", faltou: "Faltou item", errado: "Item errado", frio: "Problema na entrega", atraso: "Atraso", naochegou: "Pedido não chegou", pix: "Pix sem confirmar", pix_comprovante: "Pix sem confirmar", alergia: "Alergia ou restrição", num_pedido: "Pedido de outro aparelho", geral: "Atendimento" };
+  function humano(motivo, resumo) {
+    const c = ctx(), l = c.l;
+    C.motivo = motivo; C.quem = l ? `Loja ${l.n}` : "Atendimento Ogro"; if (resumo) C.resumo = resumo; C.nResp = 0;
+    track("sac_atendente", { motivo, loja: l ? l.id : undefined, com_pedido: !!c.p, etapa: c.p ? c.p.at : undefined });
+    salvar(); renderCab();
+    if (l && !c.ativo && !aberta(l.id)) {
+      diz("bot", `A loja ${esc(l.n)} tá fechada agora e ${esc(quandoAbre(l.id))}. Deixa teu recado: ele fica com o protocolo <b>${C.proto}</b>, e a resposta chega aqui e no teu WhatsApp.`);
+      fase("recado"); esperar({ tipo: "texto", motivo: "recado", ph: "Teu recado pra loja" }); return;
+    }
+    const linhas = [c.p ? `Pedido ${esc(c.p.num)}` : "", MOTIVOS[motivo] || "Atendimento", resumo ? `“${esc(resumo)}”` : ""].filter(Boolean).join(" · ");
+    diz("bot", `Chamei a ${esc(C.quem)}. Ela já recebe o resumo, ninguém vai te pedir pra repetir nada:<small>${linhas}</small>`);
+    fase("fila"); espera(1800);
+    sis(`<b>${esc(C.quem)}</b> entrou na conversa`); fase("humano");
+    abertura(motivo, c, resumo);
+  }
+  function abertura(motivo, c, resumo) {
+    const p = c.p, e = c.e, l = c.l, ola = `${oi()} Aqui é da ${esc(C.quem)}.`;
+    switch (motivo) {
+      case "atraso": case "geral_atraso":
+        diz("loja", `${ola} Já vi o ${esc(p.num)}: ${esc(e.curto.charAt(0).toLowerCase() + e.curto.slice(1))}. Desculpa a demora. Tô em cima e te aviso aqui assim que o entregador estiver chegando.`); chips([["ok", "Valeu"], ["ainda", "Preciso de mais coisa"]]); break;
+      case "naochegou": diz("loja", `${ola} Vi que o ${esc(p.num)} consta como entregue e não chegou aí. Desculpa. Já tô falando com o entregador: tu prefere que eu mande outro ou o estorno?`); C.motivo = "naochegou"; C.valor = p.t && p.t.total; chips([["rep_envio", "Manda outro"], ["rep_estorno", "Prefiro o estorno"]]); break;
+      case "mudar_end": case "mudar_item": case "mudar_pag": case "mudar_obs":
+        diz("loja", `${ola} Recebi: ${esc(resumo || "")}. ${p && p.at <= 1 ? "Ainda dá tempo: já ajustei aqui no teu pedido." : "Já passei pra cozinha e confirmo aqui em instantes."}`); chips([["ok", "Resolveu, valeu"], ["ainda", "Preciso de mais coisa"]]); break;
+      case "mudar_rota": diz("loja", `${ola} Teu pedido já tá com o entregador. O que precisa mudar? Eu aviso ele agora.`); esperar({ tipo: "texto", motivo: "ainda", ph: "O que precisa mudar" }); break;
+      case "cancelar_estorno": diz("loja", `${ola} Ainda não comecei o ${esc(p.num)}, então consigo cancelar e estornar o Pix. Confirma?`); chips([["loja_cancela", "Pode cancelar"], ["ok", "Deixa seguir"]]); break;
+      case "cancelar_chapa": diz("loja", `${ola} O ${esc(p.num)} já tá na chapa. Me conta o motivo que eu vejo o que dá pra fazer.`); esperar({ tipo: "texto", motivo: "ainda", ph: "O motivo" }); break;
+      case "faltou": case "errado":
+        diz("loja", `${ola} Vi que ${motivo === "faltou" ? "faltou" : "veio errado"}: ${esc(resumo || "")}. Desculpa por isso. Mando ${motivo === "faltou" ? "o que faltou" : "o certo"} numa nova entrega, sem custo, ou tu prefere o estorno?`); chips([["rep_envio", motivo === "faltou" ? "Manda o que faltou" : "Manda o certo"], ["rep_estorno", "Prefiro o estorno"]]); break;
+      case "frio": diz("loja", `${ola} ${esc(resumo || "")}: não é assim que o Ogro tem que chegar, desculpa. Mando um novo, sem custo, ou tu prefere o estorno?`); C.valor = p && p.t && p.t.total; chips([["rep_envio", "Manda um novo"], ["rep_estorno", "Prefiro o estorno"]]); break;
+      case "pix": case "pix_comprovante":
+        if (C.temFoto) { const pp = Store.get("ogro_pedido"), ok = !!(pp && !pp.cancelado && pp.pag === "pix" && !pp.pago);
+          diz("loja", `${ola} Recebi teu comprovante e conferi: ${ok ? "o Pix caiu. Teu pedido tá confirmado e já vai pra chapa." : "tá tudo certo por aqui."}`); depois(confirmarPix); chips([["ok", "Resolveu, valeu"], ["ainda", "Preciso de mais coisa"]]); }
+        else { diz("loja", `${ola} Vou conferir teu Pix por aqui. Se tiver o comprovante, manda pela câmera que agiliza.`); esperar({ tipo: "texto", motivo: "ainda", ph: `Escreve pra ${C.quem}` }); }
+        break;
+      case "alergia": diz("loja", `${ola} Me diz qual é a alergia ou restrição que eu confirmo com a cozinha o que dá pra pedir.`); esperar({ tipo: "texto", motivo: "ainda", ph: "Ex.: alergia a lactose" }); C.motivo = "alergia"; break;
+      default: diz("loja", `${ola} ${p && c.ativo ? `Já tô com o teu pedido ${esc(p.num)} aberto aqui. ` : ""}Em que posso te ajudar?`); C.motivo = "geral";
+    }
+    C.temFoto = false;
+  }
+  function respostaLoja(t) {
+    C.nResp = (C.nResp || 0) + 1;
+    if (C.motivo === "alergia" && C.nResp === 1) { diz("loja", "Valeu por avisar. Vou confirmar com a cozinha cada item do teu pedido e te respondo aqui antes de ir pra chapa."); chips([["ok", "Fechou, valeu"], ["ainda", "Preciso de mais coisa"]]); return; }
+    if (C.nResp === 1) { diz("loja", `Entendi${nome() ? `, ${nome()}` : ""}. Deixa eu ver aqui com a cozinha.`); espera(1500); diz("loja", "Pronto, resolvido do lado de cá. Qualquer novidade eu te aviso por aqui e no teu WhatsApp."); chips([["ok", "Resolveu, valeu"], ["ainda", "Ainda não"]]); return; }
+    diz("loja", "Anotado. Já passei pra equipe e te respondo aqui em instantes."); chips([["ok", "Resolveu, valeu"]]);
+  }
+
+  /* ----- ações dentro das mensagens ----- */
+  function confirmarPix() {
+    const p = Store.get("ogro_pedido"); if (!p || p.cancelado || p.pag !== "pix" || p.pago) return false;
+    p.pago = true; p.pagoEm = Date.now(); p.at = 1; Store.set("ogro_pedido", p);
+    track("pix_paguei", { transaction_id: p.num, via: "chat_comprovante" });
+    if ($("#v-pedido").classList.contains("on")) renderPedido();
+    return true;
+  }
+  function cancelarPedido(origem) {
+    const p = Store.get("ogro_pedido"); if (!p || p.cancelado || (p.at ?? 1) >= 2) return null;
+    p.cancelado = Date.now(); p.cancelProto = C.proto; Store.set("ogro_pedido", p);
+    const dev = Pontos.cancelar(p.num, p.pts);
+    clearInterval(ltTimer); clearInterval(pixTimer);
+    track("pedido_cancelado", { transaction_id: p.num, etapa: p.at, origem });
+    track("refund", { motivo: "cancelado_" + origem }, { transaction_id: p.num, value: +((p.t && p.t.total) || 0).toFixed(2) });
+    if ($("#v-pedido").classList.contains("on")) { renderPedido(); }
+    renderSeloPontos();
+    return { p, dev };
+  }
+  log.addEventListener("click", e => {
+    const b = e.target.closest("[data-sac-a]"); if (!b) return;
+    const a = b.dataset.sacA; track("sac_acao", { acao: a.split(":")[0] });
+    if (a === "pix_copiar") { const p = Store.get("ogro_pedido"); if (!p) return; const cod = pixCodigo(p); (navigator.clipboard ? navigator.clipboard.writeText(cod) : Promise.reject()).catch(() => {}).finally(() => toast("Código Pix copiado. Cola no app do banco.")); return; }
+    if (a === "pontos") { abrirPontos("ajuda"); return; }
+    if (a === "sacola") { fecharTudo(); abrirGaveta(); return; }
+    if (a.startsWith("loja:")) { fecharTudo(); location.hash = "#/loja/" + a.slice(5); return; }
+    if (a.startsWith("prod:")) {
+      const id = a.slice(5), loja = S.loja || (ctx().l || {}).id; fecharTudo();
+      if (loja && location.hash.startsWith("#/loja/" + loja)) setTimeout(() => abrirProduto(id, null, "ajuda"), 250);
+      else if (loja) { S.abrirDepois = id; location.hash = "#/loja/" + loja; }
+      else { S.pendente = id; if (location.hash === "#/" || !location.hash) rota(); else location.hash = "#/"; }
+    }
+  });
+  vivo.addEventListener("click", e => {
+    const c = e.target.closest("[data-sac-v]");
+    if (c) { const v = c.dataset.sacV; if (v.startsWith("prod_")) { C.chips = null; renderVivo(); push({ de: "eu", t: c.textContent }); mostrarProduto([PID[v.slice(5)]]); return; } escolher(v, c.textContent); return; }
+    if (e.target.closest("[data-sac-multi]")) {
+      const sel = $$(".sac-multi input:checked", vivo).map(x => C.multi.ops[+x.value]); if (!sel.length) return;
+      const m = C.multi, p = ctx().p; C.multi = null; renderVivo();
+      push({ de: "eu", t: sel.join("\n") }); track("sac_assunto", { assunto: m.motivo + "_itens", via: "botao", itens: sel.length });
+      if (p) C.valor = (p.itens || []).filter((i, k) => sel.includes(m.ops[k])).reduce((a, i) => a + (i.u || 0) * i.q, 0);
+      diz("bot", "Uma foto ajuda a loja a resolver mais rápido. Manda pela câmera aqui embaixo, ou segue sem.");
+      esperar({ tipo: "foto", motivo: m.motivo, resumo: sel.join(", "), ph: "Ou descreve o que aconteceu" });
+      chips([["humano_" + m.motivo, "Seguir sem foto"]]);
+    }
+  });
+  vivo.addEventListener("change", e => { if (e.target.matches(".sac-multi input")) $(".sac-multi [data-sac-multi]", vivo).disabled = !$$(".sac-multi input:checked", vivo).length; });
+
+  /* ----- foto: reduz no aparelho (máx. 640 px, JPEG) antes de mostrar e guardar ----- */
+  $s("sac-anexo").onclick = () => $s("sac-foto").click();
+  $s("sac-foto").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (!/^image\//.test(f.type)) return toast("Manda uma foto (JPG, PNG ou HEIC).");
+    let url;
+    try {
+      const bmp = await createImageBitmap(f), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height));
+      const cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+      cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height); url = cv.toDataURL("image/jpeg", .72);
+    } catch (er) { return toast("Não consegui abrir essa foto. Tenta outra?"); }
+    if (C.fim) novaConversa(true);
+    C.chips = null; renderVivo();
+    push({ de: "eu", foto: url, t: "" }); track("sac_foto", { fase: C.fase, motivo: C.esp ? C.esp.motivo : undefined });
+    if (C.esp && C.esp.tipo === "foto") { const esp = C.esp; C.esp = null; renderPe(); C.temFoto = true; return humano(esp.motivo === "pix_comprovante" ? "pix" : esp.motivo, `${esp.resumo} · com foto`); }
+    if (C.fase === "humano") { diz("loja", "Recebi a foto, valeu. Já tô vendo aqui."); return; }
+    diz("bot", "Recebi a foto. É sobre o quê?"); chips(menuDoMomento());
+  });
+
+  /* ----- campo de texto ----- */
+  const ajustar = () => { txt.style.height = "44px"; txt.style.height = Math.min(124, txt.scrollHeight + 4) + "px"; env.disabled = !txt.value.trim(); };
+  txt.addEventListener("input", ajustar);
+  txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $s("sac-form").requestSubmit(); } });
+  $s("sac-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const t = txt.value.trim(); if (!t) return;
+    txt.value = ""; ajustar();
+    if (C.fim) novaConversa(true);
+    C.chips = null; C.multi = null; renderVivo();
+    C.nMsg = (C.nMsg || 0) + 1;
+    push({ de: "eu", t }); track("sac_mensagem", { fase: C.fase, n: C.nMsg }); // só a contagem: o texto nunca vai pro GA4
+    processa(t);
+  });
+
+  /* ----- fim, nota e nova conversa ----- */
+  function encerrar() {
+    if (C.fim) return;
+    depois(() => { C.fim = Date.now(); C.esp = null; salvar(); renderCab(); renderPe(); });
+    sis(`Conversa encerrada · protocolo <b>${C.proto}</b>`);
+    diz("bot", "Como foi esse atendimento?");
+    chips([1, 2, 3, 4, 5].map(n => ["nota_" + n, "★".repeat(n)]).reverse(), "sac-chips--nota");
+  }
+  function nota(n) {
+    track("sac_nota", { nota: n, motivo: C.motivo || "assistente", com_loja: !!C.quem });
+    diz("bot", n >= 4 ? "Valeu! De um ogro pra outro." : `Valeu pela sinceridade. ${C.quem ? `A ${esc(C.quem)} vê tua nota e o protocolo pra melhorar.` : "A equipe vê tua nota pra melhorar."}`);
+    chips([["nova", "Começar outra conversa"]]);
+  }
+  function novaConversa(silenciosa) {
+    gen++; fila = Promise.resolve();
+    C = novo(); salvar(); renderTudo();
+    if (!silenciosa) saudar(); else { const c = ctx(); C.num = c.p ? c.p.num : null; sis(`Protocolo <b>${C.proto}</b> · fica salvo aqui e vale no WhatsApp da loja`); }
+  }
+
+  /* ----- abrir / fechar ----- */
+  function carregar() {
+    const c = Store.get(K), p = Store.get("ogro_pedido");
+    const velha = !c || !c.msgs || Date.now() - c.ts0 > VIDA || (c.fim && Date.now() - c.fim > REABRE) || (p && !p.cancelado && Date.now() - p.ts < VIDA && c.num !== p.num);
+    return velha ? null : Object.assign(c, { dig: null });
+  }
+  function abrirSac(origem, assunto) {
+    if ($(".sheet.on, .gaveta.on, .nudge.on")) fecharTudo();
+    C = carregar(); // relê sempre: pedido novo desde a última conversa começa outra
+    const nova = !C; if (nova) { gen++; fila = Promise.resolve(); C = novo(); }
+    renderTudo(); abrir($s("sac")); ajustarTeclado();
+    const nl = C.nl; C.nl = 0; salvar(); atualizarFab();
+    track("sac_abrir", { origem, tem_pedido: !!ctx().ativo, retomou: !nova || undefined, nao_lidas: nl || undefined });
+    if (nova) saudar(assunto);
+    else if (assunto === "pedido" && !C.fim && C.fase === "bot" && ctx().p) { C.chips = null; renderVivo(); acao("pedido"); }
+    else if (C.fim && assunto) novaConversa();
+    // no computador o cursor já vai pro campo; no celular não (o teclado tamparia as opções)
+    setTimeout(() => { rolarFim(true); (matchMedia("(pointer:coarse)").matches ? $s("sac-x") : txt).focus({ preventScroll: true }); }, 300);
+  }
+  fab.onclick = () => abrirSac("botao");
+  $s("sac-x").onclick = fecharTudo;
+  $s("sac-fim").onclick = () => { C.chips = null; C.multi = null; renderVivo(); track("sac_assunto", { assunto: "encerrar", via: "cabecalho" }); encerrar(); };
+  $s("sac-wpp").onclick = () => { const l = ctx().l; track("sac_whatsapp", { fase: C ? C.fase : "bot" }); toast(`No ar, abre o WhatsApp da ${l ? "loja " + l.n : "Central do Ogro"} já com o protocolo ${C ? C.proto : ""} e o resumo da conversa.`, null, null, 5000); };
+  document.addEventListener("click", e => { const a = e.target.closest("[data-sac]"); if (a) { e.preventDefault(); abrirSac(a.dataset.sac); } });
+  // teclado do celular: o painel encolhe junto com a área visível (o campo nunca fica atrás do teclado)
+  function ajustarTeclado() {
+    const vv = window.visualViewport, el = $s("sac"); if (!vv) return;
+    if (!aberto()) { el.style.height = el.style.top = ""; return; }
+    const cheio = vv.height >= innerHeight - 1;
+    el.style.top = cheio ? "" : vv.offsetTop + "px"; el.style.height = cheio ? "" : vv.height + "px";
+    if (!cheio) rolarFim();
+  }
+  if (window.visualViewport) { visualViewport.addEventListener("resize", ajustarTeclado); visualViewport.addEventListener("scroll", ajustarTeclado); }
+  // botão flutuante some ao rolar pra baixo e volta ao rolar pra cima
+  let ultY = scrollY;
+  addEventListener("scroll", () => { const y = scrollY, d = y - ultY; if (Math.abs(d) < 8) return; fab.classList.toggle("some", d > 0 && y > 220 && !(C && C.nl)); ultY = y; }, { passive: true });
+  // resposta da loja chegou com o painel fechado e a página recarregou: o selo continua
+  C = carregar(); atualizarFab();
+  return { abrir: abrirSac, get conversa() { return C; } };
+})();
+
 /* ---------- ROTEADOR ---------- */
 /* ---------- LINK DIRETO (disparo de WhatsApp, direct do "comenta OGRO", bio, QR) ----------
    #/loja/<loja>/<produto>?cupom=OGRO10&utm_source=whatsapp&utm_campaign=...  → abre a loja, a ficha do produto e guarda o cupom
@@ -2839,6 +3503,8 @@ function lerLinkDireto() {
 
 let telaAnt = null;
 function rota() {
+  // #/ajuda (bio, disparo, QR no saco): abre o início com o chat de ajuda aberto; utm_* continuam valendo
+  if (/^#\/ajuda\b/.test(location.hash)) { const q = location.hash.split("?")[1]; history.replaceState(null, "", location.pathname + location.search + "#/" + (q ? "?" + q : "")); S.abrirSac = true; }
   lerLinkDireto();
   const h = location.hash || "#/";
   if (h.startsWith("#cat-")) { $("#v-loja").classList.add("on"); return; }
@@ -2877,6 +3543,7 @@ function rota() {
   if (S.pendente && $("#v-home").classList.contains("on")) { const p = PID[S.pendente]; setTimeout(() => chamarLojas(`Escolhe tua loja: o ${p.n} tem em todas.`), 300); }
   // aviso do cupom depois do "escolhe tua loja" (um toast não cobre o outro)
   if (S.avisoCupom) { const m = S.avisoCupom; S.avisoCupom = null; setTimeout(() => toast(m, null, null, 5500), S.pendente && $("#v-home").classList.contains("on") ? 3700 : 900); }
+  if (S.abrirSac) { S.abrirSac = false; setTimeout(() => Sac.abrir("link_direto"), 450); }
 }
 // Ficha com URL própria: o "voltar" fecha a ficha (sem redesenhar a loja nem perder a rolagem); o "avançar" reabre.
 // A rolagem é nossa: o navegador não pode "restaurar" uma posição velha ao voltar da ficha.
